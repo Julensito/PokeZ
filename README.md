@@ -1,0 +1,2 @@
+# PokeZ
+Pokémon Copmpetitive APP
