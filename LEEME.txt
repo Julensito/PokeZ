@@ -1,0 +1,15 @@
+SHOWDOWN TRACKER EDGE · BETA 0.1.7 · CORRECCIÓN DE CONTEXTO
+Esta versión declara explícitamente tracker.js en MAIN y bridge.js en ISOLATED. El puente necesita el contexto aislado para disponer de chrome.runtime.sendMessage.
+Actualización:
+1. Descomprime en una carpeta nueva.
+2. En edge://extensions elimina Showdown Tracker 0.1.6.
+3. Carga la carpeta de esta versión.
+4. Recarga play.pokemonshowdown.com.
+5. Haz una partida de prueba.
+Mensajes esperados:
+- RESULTADO DETECTADO
+- ENVIANDO RESULTADO A LA APP LOCAL
+- RESULTADO GUARDADO EN LA APP
+- COMANDO /savereplay ENVIADO
+- REPLAY GUARDADO EN EL HISTORIAL
+No necesitas modificar la aplicación si ya tienes la versión preparada para replays.

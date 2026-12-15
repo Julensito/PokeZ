@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pokémon Champions · Inicio</title>
+<link rel="icon" type="image/svg+xml" href="img/icon.svg"><link rel="alternate icon" type="image/png" href="img/favicon.png">
+<style>
+:root{--bg:#050608;--panel:#14171c;--panel2:#1c2027;--line:#2a2f37;--text:#f2eee6;--muted:#a39d93;--green:#c3ff3a;--blue:#58e1ff;--gold:#ff9a3c}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--text);font:15px/1.5 Barlow,system-ui,sans-serif}
+a{color:inherit}
+.app{max-width:1280px;margin:auto;padding:22px clamp(16px,3vw,40px) 46px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:46px;height:46px;display:grid;place-items:center;font-size:20px;font-weight:900}
+.brand-title{font-size:20px}
+.menu-wrap{position:relative}
+.menu-button{width:44px;height:42px;background:var(--panel2);border:1px solid var(--line);color:var(--text);font-size:22px;cursor:pointer}
+.home-language-control{margin-left:auto}
+
+/* ---------- Hero: arena ---------- */
+.hx-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);min-height:440px;border:1px solid var(--line);overflow:hidden;
+  background:
+    linear-gradient(100deg,#0c0d11 0,#0c0d11f0 46%,#0c0d1100 72%),
+    radial-gradient(90% 120% at 82% 105%,#ff7a2e3d 0,#b53b4a26 30%,#3a1f4a14 52%,transparent 70%),
+    linear-gradient(180deg,#121419,#0a0b0e)}
+.hx-hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(115deg,transparent 0 22px,#ffffff05 22px 23px);
+  -webkit-mask-image:linear-gradient(90deg,transparent 40%,#000 80%);mask-image:linear-gradient(90deg,transparent 40%,#000 80%)}
+.hx-corner{position:absolute;width:22px;height:22px;border:2px solid var(--gold);pointer-events:none}
+.hx-corner.tl{left:-1px;top:-1px;border-right:0;border-bottom:0}
+.hx-corner.br{right:-1px;bottom:-1px;border-left:0;border-top:0;border-color:var(--green)}
+.hx-copy{position:relative;z-index:2;padding:clamp(28px,5vw,62px) clamp(22px,4vw,56px);display:flex;flex-direction:column;justify-content:center}
+.hx-tag{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font:400 12px/1 "Share Tech Mono",monospace;letter-spacing:.18em;text-transform:uppercase}
+.hx-tag::before{content:"";width:28px;height:2px;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.hx-hero h1{font:700 clamp(38px,5.6vw,74px)/.98 "Chakra Petch",sans-serif;letter-spacing:-.01em!important;text-transform:uppercase;margin:20px 0 18px}
+.hx-hero h1 span{display:block;color:transparent;-webkit-text-stroke:1.2px var(--green);text-shadow:0 0 28px #c3ff3a40}
+.hx-hero p{max-width:520px;color:#c9c3b8;font-size:16px;margin:0 0 30px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;text-decoration:none;font:600 14px/1 "Chakra Petch",sans-serif}
+.btn .ico{width:18px;height:18px;--cx-ico-accent:currentColor}
+
+.hx-visual{position:relative;z-index:1;min-height:320px}
+.hx-visual svg.ring{position:absolute;right:-12%;top:50%;width:118%;max-width:620px;transform:translateY(-50%)}
+.ring .spin-a{transform-origin:300px 300px;animation:hx-spin 60s linear infinite}
+.ring .spin-b{transform-origin:300px 300px;animation:hx-spin 36s linear infinite reverse}
+.ring .pulse{animation:hx-pulse 3.2s ease-in-out infinite}
+@keyframes hx-spin{to{transform:rotate(360deg)}}
+@keyframes hx-pulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.ring .spin-a,.ring .spin-b,.ring .pulse{animation:none}}
+.hx-readout{position:absolute;font:400 11px/1.5 "Share Tech Mono",monospace;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.hx-readout b{display:block;color:var(--blue);font-weight:400;font-size:13px}
+.hx-readout.r1{right:24px;top:22px;text-align:right}
+.hx-readout.r2{left:8px;bottom:22px}
+
+/* ---------- Lecturas ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-top:0;background:#0b0c10}
+.stat{position:relative;padding:16px 22px;border-right:1px solid var(--line);display:flex;align-items:baseline;gap:14px;border-radius:0!important}
+.stat:last-child{border-right:0}
+.stat strong{font:400 34px/1 "Share Tech Mono",monospace;color:var(--green);min-width:2ch}
+.stat:nth-child(2) strong{color:var(--blue)}
+.stat:nth-child(3) strong{color:var(--gold)}
+.stat span{font:600 12px/1.2 "Chakra Petch",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.stat::after{content:"";position:absolute;left:22px;bottom:0;width:36px;height:2px;background:currentColor;opacity:.0}
+
+/* ---------- Selección de modo ---------- */
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:42px 0 16px}
+.section-head h2{margin:0;font-size:22px;text-transform:uppercase;letter-spacing:.06em!important}
+.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.section-head .idx{font:400 12px/1 "Share Tech Mono",monospace;color:var(--dim,#6f6a62);letter-spacing:.2em}
+.modules{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.module{--accent:var(--green);grid-column:span 3;position:relative;display:flex;flex-direction:column;min-height:214px;padding:22px 22px 18px;text-decoration:none;overflow:hidden;
+  background:linear-gradient(180deg,#15181d,#0e1014);border:1px solid var(--line);
+  clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));transition:transform .18s,border-color .18s,background .18s}
+.module.feature{grid-column:span 6;min-height:250px}
+.module::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s;
+  background:radial-gradient(120% 80% at 100% 0,color-mix(in srgb,var(--accent) 16%,transparent),transparent 60%)}
+.module::after{content:"";position:absolute;right:0;top:0;width:31px;height:2px;background:var(--accent);transform-origin:right;transform:rotate(45deg) translate(-4px,10px)}
+.module:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.module:hover::before{opacity:1}
+.module:nth-child(2){--accent:var(--gold)}
+.module:nth-child(3){--accent:var(--blue)}
+.module:nth-child(4){--accent:#ffd84a}
+.module:nth-child(5){--accent:#c58bff}
+.module:nth-child(6){--accent:#ff6f7f}
+.module .num{position:absolute;right:22px;bottom:-14px;font:700 96px/1 "Chakra Petch",sans-serif;color:transparent;-webkit-text-stroke:1px #ffffff12;pointer-events:none}
+.module-icon{position:relative;width:48px;height:48px;display:grid;place-items:center;margin-bottom:20px;color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 10%,#0c0e12);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);
+  clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
+.module-icon .ico{width:26px;height:26px;--cx-ico-accent:#f2eee6}
+.module h3{position:relative;margin:0 0 6px;font-size:19px;font-weight:700;text-transform:uppercase;letter-spacing:.04em!important}
+.module p{position:relative;margin:0;color:var(--muted);font-size:14px;max-width:420px}
+.module .go{position:relative;margin-top:auto;padding-top:18px;color:var(--accent);font:600 12px/1 "Chakra Petch",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.bottom{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:#6f6a62;font:400 12px/1.4 "Share Tech Mono",monospace;letter-spacing:.06em}
+
+@media(max-width:1000px){.modules{grid-template-columns:repeat(2,minmax(0,1fr))}.module,.module.feature{grid-column:span 1}}
+@media(max-width:760px){
+  .hx-hero{grid-template-columns:1fr;min-height:0}
+  .hx-visual{position:absolute;inset:0;opacity:.35;min-height:0}
+  .hx-readout{display:none}
+  .stats{grid-template-columns:1fr 1fr 1fr}.stat{flex-direction:column;gap:6px;padding:12px}.stat strong{font-size:26px}.stat span{font-size:10px}
+  .modules{grid-template-columns:1fr}.module{min-height:170px}
+  .section-head{flex-direction:column;align-items:flex-start}
+}
+</style>
+<style>.app-language-control{display:flex;align-items:center;gap:8px;color:var(--muted);font:400 11px/1.2 "Share Tech Mono",monospace;letter-spacing:.1em;text-transform:uppercase}.app-language-control select{width:auto;min-width:110px;background:#0a0c10;color:var(--text);border:1px solid var(--line);padding:8px 10px;font:500 14px Barlow,sans-serif}.home-language-control{padding:6px 8px;border:1px solid var(--line);background:#0c0e12}.menu-drawer .app-language-control{display:flex!important}</style>
+<link rel="stylesheet" href="css/cx-theme.css">
+</head>
+<body data-language-home><main class="app">
+<header class="top">
+  <div class="brand"><div class="logo"></div><div><div class="eyebrow">TU CENTRO DE ESTRATEGIA</div><div class="brand-title">POKÉMON CHAMPIONS</div></div></div>
+  <div class="menu-wrap"><button class="menu-button" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button><nav class="menu-drawer" id="mainMenu" aria-label="Navegación principal"></nav></div>
+</header>
+
+<section class="hx-hero">
+  <span class="hx-corner tl"></span><span class="hx-corner br"></span>
+  <div class="hx-copy">
+    <div class="hx-tag">Pokémon Champions · Regulación M-D</div>
+    <h1>Prepara tu equipo.<span>Domina el combate.</span></h1>
+    <p>Tu espacio para construir equipos, estudiar enfrentamientos y guardar los cálculos importantes. Todo organizado en una sola aplicación.</p>
+    <div class="actions">
+      <a class="btn primary" href="index.html"><span class="ico" data-cx-icon="team"></span><span>Abrir Team Builder</span></a>
+      <a class="btn" href="calculadora.html"><span class="ico" data-cx-icon="calc"></span><span>Ir a la calculadora</span></a>
+    </div>
+  </div>
+  <div class="hx-visual" aria-hidden="true">
+    <svg class="ring" viewBox="0 0 600 600" fill="none">
+      <defs>
+        <radialGradient id="core" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff9a3c" stop-opacity=".55"/><stop offset=".55" stop-color="#c2465a" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="300" cy="300" r="210" fill="url(#core)"/>
+      <g class="spin-a">
+        <circle cx="300" cy="300" r="268" stroke="#ff9a3c" stroke-opacity=".35"/>
+        <circle cx="300" cy="300" r="250" stroke="#c3ff3a" stroke-opacity=".55" stroke-width="2" stroke-dasharray="120 18 6 18"/>
+        <rect x="294" y="26" width="12" height="12" fill="#ff9a3c" transform="rotate(45 300 32)"/>
+        <rect x="296" y="564" width="8" height="8" fill="#58e1ff" transform="rotate(45 300 568)"/>
+      </g>
+      <g class="spin-b">
+        <circle cx="300" cy="300" r="205" stroke="#58e1ff" stroke-opacity=".5" stroke-dasharray="2 8"/>
+        <circle cx="300" cy="300" r="184" stroke="#58e1ff" stroke-opacity=".25"/>
+        <path d="M300 96v26M300 478v26M96 300h26M478 300h26" stroke="#58e1ff" stroke-width="2"/>
+      </g>
+      <circle cx="300" cy="300" r="140" stroke="#ffffff" stroke-opacity=".12"/>
+      <circle cx="300" cy="300" r="118" fill="#0b0c10" stroke="#ff9a3c" stroke-opacity=".7" stroke-width="2"/>
+      <path d="M234 268c14-22 38-34 66-34s52 12 66 34" stroke="#ff9a3c" stroke-width="3" opacity=".8"/>
+      <path d="M246 256v12M264 244v13M282 237v13M318 237v13M336 244v13M354 256v12" stroke="#ff9a3c" stroke-width="2.4" opacity=".55"/>
+      <path class="pulse" d="M339 280A50 50 0 1 0 339 352" stroke="#c3ff3a" stroke-width="30" stroke-opacity=".35" stroke-linecap="square"/>
+      <path d="M339 280A50 50 0 1 0 339 352" stroke="#c3ff3a" stroke-width="22" stroke-linecap="square"/>
+      <path d="m334 316 16-16 16 16-16 16z" fill="#58e1ff"/>
+      <path d="m300 196 4.5 9.2 10.1 1.4-7.3 7.1 1.7 10-9-4.7-9 4.7 1.7-10-7.3-7.1 10.1-1.4z" fill="#ffd36b"/>
+    </svg>
+    <div class="hx-readout r1">Arena<b>ONLINE</b></div>
+    <div class="hx-readout r2">Formato<b>VGC · Dobles</b></div>
+  </div>
+</section>
+<div class="stats">
+  <div class="stat"><strong id="teamCount">—</strong><span>Equipos creados</span></div>
+  <div class="stat"><strong id="calcCount">—</strong><span>Cálculos guardados</span></div>
+  <div class="stat"><strong>6</strong><span>Pokémon por equipo</span></div>
+</div>
+
+<div class="section-head"><div><h2>Tu espacio de trabajo</h2><p>Accede directamente a cada herramienta.</p></div><span class="idx">06 / MÓDULOS</span></div>
+<section class="modules">
+  <a class="module feature" href="index.html"><span class="num">01</span><div class="module-icon"><span class="ico" data-cx-icon="team"></span></div><h3>Team Builder</h3><p>Crea tus equipos, configura Pokémon, habilidades, objetos, naturalezas y movimientos.</p><div class="go">Gestionar equipos →</div></a>
+  <a class="module feature" href="calculadora.html"><span class="num">02</span><div class="module-icon"><span class="ico" data-cx-icon="calc"></span></div><h3>Calculadora</h3><p>Comprueba el daño de tus movimientos y analiza enfrentamientos con las condiciones del combate.</p><div class="go">Calcular daño →</div></a>
+  <a class="module" href="calculos-guardados.html"><span class="num">03</span><div class="module-icon"><span class="ico" data-cx-icon="saved"></span></div><h3>Cálculos guardados</h3><p>Guarda resultados por equipo, revisa configuraciones, duplica pruebas y compara escenarios.</p><div class="go">Ver biblioteca →</div></a>
+  <a class="module" href="velocidades.html"><span class="num">04</span><div class="module-icon"><span class="ico" data-cx-icon="speed"></span></div><h3>Tabla de velocidades</h3><p>Busca Pokémon, ordena sus velocidades y compara los valores de la tabla.</p><div class="go">Consultar velocidades →</div></a>
+  <a class="module" href="analizador-combates.html"><span class="num">05</span><div class="module-icon"><span class="ico" data-cx-icon="scan"></span></div><h3>Analizador de combates</h3><p>Consulta equipos del meta y prepara enfrentamientos.</p><div class="go">Preparar enfrentamientos →</div></a>
+  <a class="module" href="registros-combate.html"><span class="num">06</span><div class="module-icon"><span class="ico" data-cx-icon="trophy"></span></div><h3>Registros de combate</h3><p>Tu historial de Showdown: resultados, replays y series BO3.</p><div class="go">Ver historial →</div></a>
+</section>
+<footer class="bottom"><span>Pokémon Champions · Herramientas de equipo y combate</span><span>Los datos se guardan en este navegador.</span></footer>
+</main><script>
+(()=>{const $=id=>document.getElementById(id);try{const teams=JSON.parse(localStorage.getItem('champions-team-builder-v2')||'null');$('teamCount').textContent=Array.isArray(teams?.teams)?teams.teams.length:0;const calcs=JSON.parse(localStorage.getItem('champions-saved-calculations-v1')||'[]');$('calcCount').textContent=Array.isArray(calcs)?calcs.length:0}catch(e){$('teamCount').textContent='0';$('calcCount').textContent='0'}const b=$('menuToggle'),m=$('mainMenu');b.addEventListener('click',()=>{const open=m.classList.toggle('open');b.setAttribute('aria-expanded',String(open))});document.addEventListener('click',e=>{if(!e.target.closest('.menu-wrap')){m.classList.remove('open');b.setAttribute('aria-expanded','false')}})})();
+</script><script src="js/cx-shell.js"></script><script src="js/app-i18n.js"></script></body></html>

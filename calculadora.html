@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Pokémon Champions · Damage Calculator</title>
+<style>
+:root{--bg:#101113;--panel:#1a1c1f;--panel2:#222429;--well:#141518;--line:#313338;--text:#f9f7f3;--muted:#aaa399;--green:#baff31;--blue:#70e7ff;--orange:#ffb36b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:12px/1.3 Inter,system-ui,Segoe UI,sans-serif}.app{width:100%;padding:10px 12px 18px}.top{height:44px;display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;position:relative}.brand{display:flex;align-items:center;gap:9px}.logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--green),var(--blue));color:#0f1113;display:grid;place-items:center;font-size:18px;font-weight:900}.eyebrow{font-size:9px;letter-spacing:.14em;color:var(--green);font-weight:800}.title{font-size:19px;font-weight:900}.menu-wrap{position:relative;z-index:1000}.menu-button{width:42px;height:38px;border-radius:10px;background:#1f2126;border:1px solid #3f4248;color:#f9f7f3;font-size:22px;display:grid;place-items:center}.menu-drawer{display:none;position:absolute;right:0;top:44px;width:245px;padding:9px;background:#181a1d;border:1px solid #3b3d44;border-radius:14px;box-shadow:0 18px 45px #0009}.menu-drawer.open{display:grid;gap:6px}.menu-drawer a{display:flex;align-items:center;gap:10px;padding:12px;border-radius:9px;text-decoration:none;color:#f9f7f3;background:#212328;font-weight:750}.menu-drawer a:hover,.menu-drawer a.active{background:#293118;color:#c2ff48}.menu-drawer small{display:block;color:#b3ada4;font-weight:400;font-size:10px}
+.summaries{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-bottom:1px solid var(--line);padding:4px 2px 10px;margin-bottom:10px}.summary h3{font-size:11px;margin:0 0 5px;color:#f1ede5}.summaryline{display:grid;grid-template-columns:minmax(110px,150px) 1fr;gap:8px;align-items:center;margin:2px 0}.summary-move{display:block;width:100%;font-family:inherit;cursor:pointer;background:linear-gradient(#2c2e33,#1e2025);border:1px solid #404248;color:var(--text);border-radius:5px;padding:4px 7px;text-align:center;font-size:11px}.summaryline span{color:#eee9e0;font-size:11px}.headline-result{font-weight:800;font-size:12px;margin-top:6px;color:#f7f4ef}.subnote{font-size:9px;color:var(--muted);margin-top:3px}
+.main-grid{display:grid;grid-template-columns:minmax(330px,1fr) minmax(270px,.82fr) minmax(330px,1fr);gap:10px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:9px;min-width:0;box-shadow:0 6px 16px #0002}.panel legend{font-weight:800;padding:0 5px;color:#f6f3ee}.panelhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}.panelhead h2{margin:0;font-size:13px}.tag{font-size:9px;letter-spacing:.07em;font-weight:800;color:var(--green);background:#242b15;border:1px solid #434f29;padding:3px 7px;border-radius:20px}.tag.orange{color:var(--orange);background:#39291b;border-color:#64452b}.field{min-width:0;display:grid;gap:3px}.field label,.tinylabel{font-size:9px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.04em}.field input,.field select,.move input,.move select,.mini-input{width:100%;min-width:0;background:var(--well);color:var(--text);border:1px solid var(--line);border-radius:5px;padding:5px 6px;font:inherit}.field input:focus,.field select:focus,.move input:focus,.move select:focus{outline:1px solid var(--blue)}.monselect{margin-bottom:5px}.monrow{display:grid;grid-template-columns:58px 1fr;gap:7px;align-items:center;background:var(--well);border:1px solid var(--line);border-radius:7px;padding:5px;margin-bottom:6px}.monrow img{width:56px;height:48px;object-fit:contain}.monrow strong{display:block;font-size:13px}.monrow small{color:var(--muted);font-size:9px}.triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:5px 0}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:5px 0}.stats-table{width:100%;border-collapse:separate;border-spacing:2px;font-size:10px}.stats-table th{color:var(--muted);font-size:9px;font-weight:800}.stats-table td{padding:1px}.stats-table .statname{font-weight:800;color:#f0ece3;width:58px}.stats-table input{width:100%;min-width:0;background:var(--well);border:1px solid var(--line);border-radius:4px;color:var(--text);padding:3px 4px;font:inherit}.stats-table .total{color:var(--green);font-weight:900;text-align:center;min-width:34px}.stats-table .stat-stage{width:100%;min-width:42px;background:var(--well);border:1px solid var(--line);border-radius:4px;color:var(--text);padding:3px 1px;font:inherit;font-size:9px}.stats-table .no-stage{display:block;text-align:center;color:var(--muted)}.stats-table th{white-space:nowrap}.stats-table td{padding:1px 2px}.section{font-size:9px;color:var(--green);font-weight:900;letter-spacing:.1em;margin:8px 0 4px}.moves{display:grid;gap:4px}.move{display:grid;grid-template-columns:minmax(0,1fr) 42px 64px 64px;gap:4px;align-items:center}.move input,.move select{padding:4px;font-size:10px}.move .move-name{font-weight:700}.center-panel{padding:8px}.center-panel .panelhead{justify-content:center}.mode-buttons,.pillrow{display:flex;justify-content:center;flex-wrap:wrap;gap:3px;margin:5px 0}.pill{border:1px solid #43454b;background:#222429;color:#f0ece4;border-radius:14px;padding:4px 8px;font-size:9px;font-weight:700}.pill.active{background:#303a19;border-color:#64763b;color:#c8ff5a}.field-buttons{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:5px 0}.field-buttons button,.sidebuttons button{background:linear-gradient(#2c2e33,#1e2025);border:1px solid #404248;color:var(--text);border-radius:6px;padding:4px 5px;font:inherit;font-size:9px}.sidebuttons{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:5px 0}.sidebuttons .side{display:grid;gap:3px}.sidebuttons button{width:100%}.center-sep{height:1px;background:var(--line);margin:7px 0}.importbox{margin-top:7px;border:1px solid var(--line);padding:7px;border-radius:7px}.importbox h3{text-align:center;margin:-13px auto 5px;background:var(--panel);width:max-content;padding:0 7px;font-size:10px}.importbox input,.importbox textarea{width:100%;background:var(--well);border:1px solid var(--line);border-radius:5px;color:var(--text);padding:5px;font:inherit}.importbox textarea{height:65px;resize:vertical}.pokemon-moves{margin-top:9px;padding-top:8px;border-top:1px solid var(--line)}.pokemon-moves-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.pokemon-moves-head h3{font-size:10px;letter-spacing:.08em;color:var(--green);margin:0}.pokemon-moves .move{grid-template-columns:minmax(0,1fr) 42px 64px 64px}.pokemon-moves .move input,.pokemon-moves .move select{padding:5px;font-size:10px}.bottomnote{font-size:9px;color:var(--muted);margin-top:5px}
+@media(max-width:1050px){.main-grid{grid-template-columns:1fr 1fr}.center-panel{grid-column:1/-1;grid-row:2}.summaries{gap:8px}}@media(max-width:700px){.app{padding:8px}.summaries,.main-grid{grid-template-columns:1fr}.center-panel{grid-column:auto;grid-row:auto}.top{height:auto}.summaryline{grid-template-columns:125px 1fr}.move{grid-template-columns:minmax(0,1fr) 40px 58px 58px}}
+
+.hp-control{margin-top:5px}.hp-readout{display:flex;justify-content:space-between;align-items:center;color:var(--green);font-size:11px}.hp-number-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:3px}.hp-number-row label{font-size:9px;color:var(--muted);font-weight:800}.hp-percent-number{width:62px;background:var(--well);color:var(--text);border:1px solid var(--line);border-radius:5px;padding:3px 5px;font:inherit;text-align:right}.hp-percent{width:100%;accent-color:var(--green);margin:5px 0 0}
+
+/* v33: balanced side panels and paired field controls */
+.main-grid{align-items:stretch}.main-grid>.panel:not(.center-panel){display:flex;flex-direction:column}.main-grid>.panel:not(.center-panel)>.pokemon-moves{margin-top:auto}.paired-sidebuttons{display:grid;grid-template-columns:1fr;gap:3px;margin:6px 0}.effect-row{display:grid;grid-template-columns:1fr 1fr;gap:5px}.effect-row button{width:100%;min-height:23px}.center-panel .pillrow{margin:4px 0}.center-panel .center-sep{margin:8px 0}.center-panel .importbox{margin-top:9px}
+@media(max-width:1050px){.main-grid{align-items:start}.main-grid>.panel:not(.center-panel)>.pokemon-moves{margin-top:9px}}
+
+/* v34: center field layout replicated from the supplied Showdown reference */
+.center-panel{padding:9px 10px}.center-panel .panelhead{justify-content:center;margin-bottom:4px}
+.field-reference-mode,.field-reference-row{display:flex;justify-content:center;align-items:center;gap:3px;margin:5px auto;flex-wrap:nowrap}
+.field-reference-mode .pill,.field-reference-row .pill{min-height:23px;padding:4px 11px}
+.field-reference-effects{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start;margin-top:6px}
+.field-side{display:grid;grid-template-columns:1fr;gap:3px;min-width:0;padding:7px;border:1px solid var(--line);border-radius:8px;background:rgba(16,17,20,.22)}
+.field-side-title{font-size:10px;font-weight:700;color:var(--muted);text-align:center;padding:1px 0 4px;border-bottom:1px solid var(--line);margin-bottom:2px}
+.field-group-label{font-size:9px;color:var(--muted);padding:4px 2px 1px;border-top:1px solid var(--line);margin-top:2px}
+.field-global-label{font-size:9px;color:var(--muted);text-align:center;margin:3px 0 -2px}
+.field-side>button,.spikes-control button,.dual-effect button,.boost-control button{min-width:0;min-height:23px;padding:3px 5px;border:1px solid #404248;border-radius:6px;background:linear-gradient(#2c2e33,#1e2025);color:var(--text);font:inherit;font-size:9px;text-align:center}
+.field-side button.active,.spikes-control button.active{background:#303a19;border-color:#64763b;color:#c8ff5a}
+.spikes-control,.dual-effect,.boost-control{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+.dual-effect,.boost-control{grid-template-columns:repeat(2,minmax(0,1fr))}
+.field-side .export-side{justify-self:start;width:48%;margin-top:1px}
+.center-panel .importbox{margin-top:8px;padding:7px}.center-panel .importbox textarea{height:92px}
+@media(max-width:500px){.field-reference-row{flex-wrap:wrap}.field-reference-effects{gap:6px}.field-side>button,.spikes-control button,.dual-effect button,.boost-control button{font-size:8px}}
+
+
+.saved-calc-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 2px 14px;padding:12px 14px;border:2px solid #64763b;border-radius:10px;background:#202611;position:relative;z-index:2}.saved-calc-bar label{font-size:12px;color:#c9ff5c;font-weight:900}.saved-calc-bar select{min-width:190px;background:var(--well);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:7px}.saved-calc-bar button{background:#42521c;border:1px solid #b0ff11;color:#fff;border-radius:7px;padding:10px 15px;font-size:12px;font-weight:900;cursor:pointer}.saved-calc-bar button:disabled{opacity:.45;cursor:not-allowed}#saveCalcStatus{font-size:11px;color:#c9ff5c;font-weight:800}@media(max-width:600px){.saved-calc-bar{align-items:stretch}.saved-calc-bar select,.saved-calc-bar button{width:100%}}
+
+/* Navegación principal siempre visible */
+@media(max-width:600px){}
+
+.menu-drawer{max-height:min(80vh,520px);overflow-y:auto;z-index:2000}
+.menu-drawer a{display:flex;align-items:center;gap:10px;min-height:48px}
+.menu-drawer .menu-icon{flex:0 0 22px;text-align:center}
+</style><style>.app-language-control{display:flex;align-items:center;gap:7px;color:var(--muted,#b3ada4);font:700 11px/1.2 Inter,system-ui,sans-serif}.app-language-control label{white-space:nowrap}.app-language-control select{width:auto;min-width:104px;background:#141518;color:var(--text,#f9f7f3);border:1px solid var(--line,#32343a);border-radius:9px;padding:7px 9px;font:inherit}.menu-language-control{padding:9px 10px;border-top:1px solid #3b3d44;margin-top:4px}.home-language-control{padding:7px 9px;border:1px solid var(--line,#32343a);border-radius:10px;background:#17181c}.menu-drawer .app-language-control{display:flex!important}.floating-language-control{position:fixed;right:14px;top:14px;z-index:5000;padding:8px 10px;border-radius:10px;background:#17181c;border:1px solid #3b3d44}</style><style id="app-mobile-responsive">
+/* Responsive móvil/tablet: navegación táctil, columnas fluidas y sin desbordamiento horizontal. */
+*,*::before,*::after{box-sizing:border-box}
+html{width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{width:100%;max-width:100%;overflow-x:hidden}
+img,svg,canvas,video{max-width:100%;height:auto}
+input,select,textarea,button{max-width:100%;font-size:16px}
+button,a,[role="button"]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media(max-width:900px){
+  body{overflow-y:auto!important}
+  .app{width:100%!important;max-width:100%!important;height:auto!important;min-height:100vh!important;min-height:100dvh!important;overflow:visible!important;padding-left:clamp(10px,3vw,18px)!important;padding-right:clamp(10px,3vw,18px)!important}
+  .layout,.builder-layout,.builder-workspace,.dashboard-grid,.tool-grid,.content-grid{grid-template-columns:minmax(0,1fr)!important;min-width:0!important;height:auto!important;min-height:0!important;overflow:visible!important}
+  .panel,.card,.section,.config-panel,.stats-panel,.roster-panel{min-width:0!important;max-width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important}
+  .top{min-width:0!important;flex-wrap:wrap!important;gap:10px!important}
+  .top-actions{flex-wrap:wrap!important;max-width:100%}
+  .top-actions button{flex:1 1 auto}
+  .builder-workspace{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+  .roster-panel{display:block!important}
+  #roster{overflow:visible!important}
+  #roster .cards,.cards{grid-template-columns:repeat(3,minmax(0,1fr))!important;height:auto!important}
+  #roster .mon-card,.mon-card{height:auto!important;min-height:110px!important}
+  .team-meta-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .team-meta-actions{grid-column:1/-1!important;flex-wrap:wrap!important}
+  .config-panel .moves{grid-template-columns:minmax(0,1fr)!important}
+  .stat-preview-layout,.detail-grid,.analysis-grid,.two-column{grid-template-columns:minmax(0,1fr)!important}
+  .stat-radar{max-width:340px!important;margin:auto!important}
+  .table-wrap,.table-scroll,.results-table,.data-table-wrap{max-width:100%;overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+  table{min-width:560px}
+  .menu-drawer{position:absolute!important;max-width:calc(100vw - 24px)!important}
+  .nav,.champions-app-nav,.tabs{max-width:100%;overflow-x:auto!important;flex-wrap:nowrap!important;-webkit-overflow-scrolling:touch}
+  .nav a,.champions-app-nav a,.tabs button{flex:0 0 auto}
+}
+@media(max-width:600px){
+  .app{padding:10px 10px 24px!important;gap:10px!important}
+  .top{display:flex!important;align-items:center!important;justify-content:space-between!important}
+  .brand{min-width:0!important;flex:1 1 190px}
+  .brand .title,.top .title{font-size:clamp(20px,6vw,27px)!important;overflow-wrap:anywhere}
+  .top .sub{font-size:10px!important}
+  .logo{width:40px!important;height:40px!important;flex-basis:40px!important}
+  .top-actions{width:100%!important;display:flex!important;gap:7px!important}
+  .top-actions button{min-height:42px!important;padding:9px 10px!important}
+  .panel{padding:12px!important;border-radius:15px!important}
+  .panel-head{flex-wrap:wrap!important;align-items:flex-start!important}
+  .panel h2{font-size:16px!important}
+  input,select,textarea{min-height:42px!important;padding:9px 10px!important}
+  button{min-height:42px!important;padding:9px 12px!important}
+  .cards,#roster .cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  .mon-card,#roster .mon-card{min-height:104px!important;padding:8px!important}
+  .mon-card img,#roster .mon-card img{height:74px!important;max-height:74px!important}
+  .team-meta-row{grid-template-columns:minmax(0,1fr)!important}
+  .team-meta-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .team-meta-actions button{width:100%!important;white-space:normal!important}
+  .config-panel .move-field{grid-template-columns:22px 50px minmax(0,1fr) 46px 24px!important;gap:4px!important}
+  .config-panel .move-field input{min-width:0!important;font-size:16px!important}
+  .move-results,.ability-results,.results{max-width:calc(100vw - 48px)!important;max-height:40vh!important;overflow-y:auto!important}
+  .stat-preview-row{grid-template-columns:65px minmax(40px,1fr) 38px!important}
+  .analysis-summary{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .analysis-table,.data-table{font-size:11px!important}
+  .footer-actions{flex-wrap:wrap!important}
+  .footer-actions button{flex:1 1 130px}
+}
+@media(max-width:380px){
+  .app{padding-left:8px!important;padding-right:8px!important}
+  .panel{padding:10px!important}
+  .cards,#roster .cards{gap:6px!important}
+  .mon-card .mon-name{font-size:10px!important}
+  .config-panel .move-field{grid-template-columns:20px minmax(0,1fr) 42px 22px!important}
+  .config-panel .move-number{display:none!important}
+  .config-panel .move-category{font-size:8px!important}
+  .analysis-summary{grid-template-columns:1fr 1fr!important}
+}
+</style><link rel="icon" type="image/svg+xml" href="img/icon.svg"><link rel="alternate icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="css/cx-theme.css">
+</head><body><main class="app">
+<header class="top"><div class="brand"><div class="logo">⚔</div><div><div class="eyebrow">POKÉMON CHAMPIONS · REGULACIÓN M-D</div><div class="title">Damage Calculator</div></div></div><div class="menu-wrap"><button aria-expanded="false" aria-label="Abrir menú" class="menu-button" id="menuToggle">☰</button><nav class="menu-drawer" id="mainMenu" aria-label="Navegación principal"><a href="inicio.html"><span class="menu-icon">⌂</span><span>Inicio<small>Portada principal</small></span></a><a href="index.html"><span class="menu-icon">▦</span><span>Team Builder<small>Crear y editar equipos</small></span></a><a href="calculadora.html" class="active" aria-current="page"><span class="menu-icon">⚔</span><span>Calculadora<small>Calcular daños y enfrentamientos</small></span></a><a href="calculos-guardados.html"><span class="menu-icon">▤</span><span>Cálculos guardados<small>Consultar tus pruebas</small></span></a><a href="velocidades.html"><span class="menu-icon">⚡</span><span>Velocidades<small>Tabla y comparación</small></span></a></nav></div></header>
+<section class="summaries">
+<div class="summary"><h3>Pokémon 1's Moves (select one to show detailed results)</h3><div class="summaryline"><button type="button" class="summary-move">Movimiento 1</button><span>— %</span></div><div class="summaryline"><button type="button" class="summary-move">Movimiento 2</button><span>— %</span></div><div class="summaryline"><button type="button" class="summary-move">Movimiento 3</button><span>— %</span></div><div class="summaryline"><button type="button" class="summary-move">Movimiento 4</button><span>— %</span></div><div class="headline-result">Selecciona un movimiento para ver el daño detallado.</div><div class="subnote">Daño calculado automáticamente con las estadísticas y el set actual.</div></div>
+<div class="summary"><h3>Pokémon 2's Moves (select one to show detailed results)</h3><div class="summaryline"><button type="button" class="summary-move">Movimiento 1</button><span>— %</span></div><div class="summaryline"><button type="button" class="summary-move">Movimiento 2</button><span>— %</span></div><div class="summaryline"><button type="button" class="summary-move">Movimiento 3</button><span>— %</span></div><div class="summaryline"><button type="button" class="summary-move">Movimiento 4</button><span>— %</span></div><div class="headline-result">Selecciona un movimiento para ver el daño detallado.</div><div class="subnote">Daño calculado automáticamente con las estadísticas y el set actual.</div></div>
+</section>
+<div id="damage-detail" class="damage-detail" aria-live="polite"></div>
+<div class="saved-calc-bar" id="savedCalcBar"><label for="saveCalcTeam">Guardar el cálculo seleccionado en:</label><select id="saveCalcTeam"><option value="">Selecciona un equipo…</option></select><button type="button" id="saveCalcBtn">＋ Guardar cálculo</button><span id="saveCalcStatus" role="status"></span></div>
+<div class="main-grid">
+<section class="panel"><div class="panelhead"><h2>Pokémon 1</h2><span class="tag">ATACANTE</span></div>
+<div class="field monselect"><label>Pokémon</label><input autocomplete="off" class="pokemon-search" list="champions-pokemon-list" placeholder="Escribe el nombre del Pokémon…"/><datalist id="champions-pokemon-list"></datalist></div><div class="triple"><div class="field"><label>Tipo</label><select><option>Eléctrico</option><option>Normal</option></select></div><div class="field"><label>Tipo tera</label><select><option>—</option><option>Eléctrico</option></select></div><div class="field"><label>Forma</label><select><option>Normal</option></select></div></div><div class="two"><div class="field"><label>Género</label><select><option>—</option><option>Macho</option><option>Hembra</option></select></div><div class="field"><label>Nivel</label><input value="50"/></div></div>
+<table class="stats-table"><thead><tr><th></th><th>Base</th><th>SP</th><th>Etapa</th><th>Total</th></tr></thead><tbody><tr><td class="statname">PS</td><td><input aria-label="Base PS" class="stat-base" min="1" type="number" value="183"/></td><td><input aria-label="SP PS" class="stat-sp" max="66" min="0" type="number" value="0"/></td><td><span class="no-stage">—</span></td><td class="total" data-base-total="183">183</td></tr><tr><td class="statname">Ataque</td><td><input aria-label="Base Ataque" class="stat-base" min="1" type="number" value="170"/></td><td><input aria-label="SP Ataque" class="stat-sp" max="66" min="0" type="number" value="0"/></td><td><select aria-label="Etapa Ataque" class="stat-stage" data-stat="1"><option selected="" value="0">±0</option><option value="-6">-6</option><option value="-5">-5</option><option value="-4">-4</option><option value="-3">-3</option><option value="-2">-2</option><option value="-1">-1</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option><option value="4">+4</option><option value="5">+5</option><option value="6">+6</option></select></td><td class="total" data-base-total="170">170</td></tr><tr><td class="statname">Defensa</td><td><input aria-label="Base Defensa" class="stat-base" min="1" type="number" value="115"/></td><td><input aria-label="SP Defensa" class="stat-sp" max="66" min="0" type="number" value="0"/></td><td><select aria-label="Etapa Defensa" class="stat-stage" data-stat="2"><option selected="" value="0">±0</option><option value="-6">-6</option><option value="-5">-5</option><option value="-4">-4</option><option value="-3">-3</option><option value="-2">-2</option><option value="-1">-1</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option><option value="4">+4</option><option value="5">+5</option><option value="6">+6</option></select></td><td class="total" data-base-total="115">115</td></tr><tr><td class="statname">At. Esp.</td><td><input aria-label="Base At. Esp." class="stat-base" min="1" type="number" value="90"/></td><td><input aria-label="SP At. Esp." class="stat-sp" max="66" min="0" type="number" value="0"/></td><td><select aria-label="Etapa At. Esp." class="stat-stage" data-stat="3"><option selected="" value="0">±0</option><option value="-6">-6</option><option value="-5">-5</option><option value="-4">-4</option><option value="-3">-3</option><option value="-2">-2</option><option value="-1">-1</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option><option value="4">+4</option><option value="5">+5</option><option value="6">+6</option></select></td><td class="total" data-base-total="90">90</td></tr><tr><td class="statname">Def. Esp.</td><td><input aria-label="Base Def. Esp." class="stat-base" min="1" type="number" value="105"/></td><td><input aria-label="SP Def. Esp." class="stat-sp" max="66" min="0" type="number" value="0"/></td><td><select aria-label="Etapa Def. Esp." class="stat-stage" data-stat="4"><option selected="" value="0">±0</option><option value="-6">-6</option><option value="-5">-5</option><option value="-4">-4</option><option value="-3">-3</option><option value="-2">-2</option><option value="-1">-1</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option><option value="4">+4</option><option value="5">+5</option><option value="6">+6</option></select></td><td class="total" data-base-total="105">105</td></tr><tr><td class="statname">Velocidad</td><td><input aria-label="Base Velocidad" class="stat-base" min="1" type="number" value="145"/></td><td><input aria-label="SP Velocidad" class="stat-sp" max="66" min="0" type="number" value="0"/></td><td><select aria-label="Etapa Velocidad" class="stat-stage" data-stat="5"><option selected="" value="0">±0</option><option value="-6">-6</option><option value="-5">-5</option><option value="-4">-4</option><option value="-3">-3</option><option value="-2">-2</option><option value="-1">-1</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option><option value="4">+4</option><option value="5">+5</option><option value="6">+6</option></select></td><td class="total" data-base-total="145">145</td></tr></tbody></table>
+<div class="two"><div class="field"><label>Naturaleza</label><select aria-label="Seleccionar naturaleza" class="nature-select"><option value="Adamant">Firme (↑ Ataque, ↓ Ataque Especial)</option><option value="Bashful">Tímida (neutral)</option><option value="Bold">Osada (↑ Defensa, ↓ Ataque)</option><option value="Brave">Audaz (↑ Ataque, ↓ Velocidad)</option><option value="Calm">Serena (↑ Defensa Especial, ↓ Ataque)</option><option value="Careful">Cauta (↑ Defensa Especial, ↓ Ataque Especial)</option><option value="Docile">Dócil (neutral)</option><option value="Gentle">Amable (↑ Defensa Especial, ↓ Defensa)</option><option value="Hardy">Fuerte (neutral)</option><option value="Hasty">Activa (↑ Velocidad, ↓ Defensa)</option><option value="Impish">Agitada (↑ Defensa, ↓ Ataque Especial)</option><option value="Jolly">Alegre (↑ Velocidad, ↓ Ataque Especial)</option><option value="Lax">Floja (↑ Defensa, ↓ Defensa Especial)</option><option value="Lonely">Huraña (↑ Ataque, ↓ Defensa)</option><option value="Mild">Afable (↑ Ataque Especial, ↓ Defensa)</option><option value="Modest">Modesta (↑ Ataque Especial, ↓ Ataque)</option><option value="Naive">Ingenua (↑ Velocidad, ↓ Defensa Especial)</option><option value="Naughty">Pícara (↑ Ataque, ↓ Defensa Especial)</option><option value="Quiet">Mansa (↑ Ataque Especial, ↓ Velocidad)</option><option value="Quirky">Rara (neutral)</option><option value="Rash">Alocada (↑ Ataque Especial, ↓ Defensa Especial)</option><option value="Relaxed">Plácida (↑ Defensa, ↓ Velocidad)</option><option value="Sassy">Grosera (↑ Defensa Especial, ↓ Velocidad)</option><option value="Serious">Seria (neutral)</option><option value="Timid">Miedosa (↑ Velocidad, ↓ Ataque)</option></select></div><div class="field"><label>Habilidad</label><select aria-label="Seleccionar habilidad" class="ability-select"><option value="">Selecciona un Pokémon</option></select></div><div class="field"><label>Objeto</label><select aria-label="Seleccionar objeto" class="item-select"><option value="">Sin objeto</option><option value="Abomasite">Abomasite</option><option value="Absolite">Absolite</option><option value="Absolite Z">Absolite Z</option><option value="Adrenaline Orb">Adrenaline Orb</option><option value="Aerodactylite">Aerodactylite</option><option value="Aggronite">Aggronite</option><option value="Air Balloon">Air Balloon</option><option value="Alakazite">Alakazite</option><option value="Altarianite">Altarianite</option><option value="Ampharosite">Ampharosite</option><option value="Aspear Berry">Aspear Berry</option><option value="Assault Vest">Assault Vest</option><option value="Audinite">Audinite</option><option value="Babiri Berry">Babiri Berry</option><option value="Banettite">Banettite</option><option value="Barbaracleite">Barbaracleite</option><option value="Baxcalibrite">Baxcalibrite</option><option value="Beedrillite">Beedrillite</option><option value="Big Root">Big Root</option><option value="Binding Band">Binding Band</option><option value="Black Belt">Black Belt</option><option value="Black Glasses">Black Glasses</option><option value="Blastoisinite">Blastoisinite</option><option value="Blazikenite">Blazikenite</option><option value="BrightPowder">BrightPowder</option><option value="Cameruptite">Cameruptite</option><option value="Chandelurite">Chandelurite</option><option value="Charcoal">Charcoal</option><option value="Charizardite X">Charizardite X</option><option value="Charizardite Y">Charizardite Y</option><option value="Charti Berry">Charti Berry</option><option value="Cheri Berry">Cheri Berry</option><option value="Chesnaughtite">Chesnaughtite</option><option value="Chesto Berry">Chesto Berry</option><option value="Chilan Berry">Chilan Berry</option><option value="Chimechite">Chimechite</option><option value="Choice Band">Choice Band</option><option value="Choice Scarf">Choice Scarf</option><option value="Choice Specs">Choice Specs</option><option value="Chople Berry">Chople Berry</option><option value="Clefablite">Clefablite</option><option value="Coba Berry">Coba Berry</option><option value="Colbur Berry">Colbur Berry</option><option value="Crabominite">Crabominite</option><option value="Damp Rock">Damp Rock</option><option value="Delphoxite">Delphoxite</option><option value="Dragalgeite">Dragalgeite</option><option value="Dragon Fang">Dragon Fang</option><option value="Dragoninite">Dragoninite</option><option value="Drampanite">Drampanite</option><option value="Eelektrossite">Eelektrossite</option><option value="Eject Button">Eject Button</option><option value="Electric Seed">Electric Seed</option><option value="Emboarite">Emboarite</option><option value="Excadrite">Excadrite</option><option value="Expert Belt">Expert Belt</option><option value="Fairy Feather">Fairy Feather</option><option value="Falinksite">Falinksite</option><option value="Feraligite">Feraligite</option><option value="Flame Orb">Flame Orb</option><option value="Floettite">Floettite</option><option value="Focus Band">Focus Band</option><option value="Focus Sash">Focus Sash</option><option value="Froslassite">Froslassite</option><option value="Galladite">Galladite</option><option value="Garchompite">Garchompite</option><option value="Garchompite Z">Garchompite Z</option><option value="Gardevoirite">Gardevoirite</option><option value="Gengarite">Gengarite</option><option value="Glalitite">Glalitite</option><option value="Glimmoranite">Glimmoranite</option><option value="Golisopite">Golisopite</option><option value="Golurkite">Golurkite</option><option value="Grassy Seed">Grassy Seed</option><option value="Greninjite">Greninjite</option><option value="Gyaradosite">Gyaradosite</option><option value="Haban Berry">Haban Berry</option><option value="Hard Stone">Hard Stone</option><option value="Hawluchanite">Hawluchanite</option><option value="Heat Rock">Heat Rock</option><option value="Heracronite">Heracronite</option><option value="Houndoominite">Houndoominite</option><option value="Icy Rock">Icy Rock</option><option value="Iron Ball">Iron Ball</option><option value="Kangaskhanite">Kangaskhanite</option><option value="Kasib Berry">Kasib Berry</option><option value="Kebia Berry">Kebia Berry</option><option value="King's Rock">King's Rock</option><option value="Leek">Leek</option><option value="Leftovers">Leftovers</option><option value="Leppa Berry">Leppa Berry</option><option value="Life Orb">Life Orb</option><option value="Light Ball">Light Ball</option><option value="Light Clay">Light Clay</option><option value="Lopunnite">Lopunnite</option><option value="Lucarionite">Lucarionite</option><option value="Lucarionite Z">Lucarionite Z</option><option value="Lum Berry">Lum Berry</option><option value="Magnet">Magnet</option><option value="Malamarite">Malamarite</option><option value="Manectite">Manectite</option><option value="Mawileite">Mawileite</option><option value="Medichamite">Medichamite</option><option value="Meganiumite">Meganiumite</option><option value="Mental Herb">Mental Herb</option><option value="Meowsticite">Meowsticite</option><option value="Metagrossite">Metagrossite</option><option value="Metal Coat">Metal Coat</option><option value="Metronome">Metronome</option><option value="Miracle Seed">Miracle Seed</option><option value="Mirror Herb">Mirror Herb</option><option value="Misty Seed">Misty Seed</option><option value="Muscle Band">Muscle Band</option><option value="Mystic Water">Mystic Water</option><option value="Never-Melt Ice">Never-Melt Ice</option><option value="Normal Gem">Normal Gem</option><option value="Occa Berry">Occa Berry</option><option value="Oran Berry">Oran Berry</option><option value="Passho Berry">Passho Berry</option><option value="Payapa Berry">Payapa Berry</option><option value="Pecha Berry">Pecha Berry</option><option value="Persim Berry">Persim Berry</option><option value="Pidgeotite">Pidgeotite</option><option value="Pinsirite">Pinsirite</option><option value="Poison Barb">Poison Barb</option><option value="Psychic Seed">Psychic Seed</option><option value="Pyroarite">Pyroarite</option><option value="Quick Claw">Quick Claw</option><option value="Raichunite X">Raichunite X</option><option value="Raichunite Y">Raichunite Y</option><option value="Rawst Berry">Rawst Berry</option><option value="Red Card">Red Card</option><option value="Rindo Berry">Rindo Berry</option><option value="Rocky Helmet">Rocky Helmet</option><option value="Roseli Berry">Roseli Berry</option><option value="Sablenite">Sablenite</option><option value="Salamencite">Salamencite</option><option value="Sceptileite">Sceptileite</option><option value="Scizorite">Scizorite</option><option value="Scolipedeite">Scolipedeite</option><option value="Scope Lens">Scope Lens</option><option value="Scovillainite">Scovillainite</option><option value="Scraftyite">Scraftyite</option><option value="Sharp Beak">Sharp Beak</option><option value="Sharpedonite">Sharpedonite</option><option value="Shed Shell">Shed Shell</option><option value="Shell Bell">Shell Bell</option><option value="Shuca Berry">Shuca Berry</option><option value="Silk Scarf">Silk Scarf</option><option value="SilverPowder">SilverPowder</option><option value="Sitrus Berry">Sitrus Berry</option><option value="Skarmorite">Skarmorite</option><option value="Slowbronite">Slowbronite</option><option value="Smooth Rock">Smooth Rock</option><option value="Soft Sand">Soft Sand</option><option value="Spell Tag">Spell Tag</option><option value="Staraptorite">Staraptorite</option><option value="Starminite">Starminite</option><option value="Steelixite">Steelixite</option><option value="Swampertite">Swampertite</option><option value="Tanga Berry">Tanga Berry</option><option value="Terrain Extender">Terrain Extender</option><option value="Toxic Orb">Toxic Orb</option><option value="TwistedSpoon">TwistedSpoon</option><option value="Tyranitarite">Tyranitarite</option><option value="Venusaurite">Venusaurite</option><option value="Victreebelite">Victreebelite</option><option value="Wacan Berry">Wacan Berry</option><option value="Weakness Policy">Weakness Policy</option><option value="White Herb">White Herb</option><option value="Wide Lens">Wide Lens</option><option value="Wise Glasses">Wise Glasses</option><option value="Yache Berry">Yache Berry</option><option value="Zoom Lens">Zoom Lens</option></select></div><div class="field"><label>Estado</label><select><option>Sano</option><option>Quemado</option><option>Paralizado</option></select></div></div><div class="field hp-control"><label>PS actuales / máximos</label><div class="hp-readout"><strong class="hp-current">155 / 155 PS</strong><strong class="hp-percent-label">100%</strong></div><input aria-label="Porcentaje de salud actual" class="hp-percent" max="100" min="0" step="1" type="range" value="100"/><div class="hp-number-row"><label>Porcentaje de salud</label><input aria-label="Porcentaje de salud" class="hp-percent-number" max="100" min="0" step="1" type="number" value="100"/></div></div><div class="section">SALUD</div><div aria-label="Salud actual" aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" class="hp-track" role="progressbar" style="height:8px;background:#2d2f34;border-radius:8px;margin:4px 0 7px;overflow:hidden"><div class="hp-fill" style="height:8px;width:100%;background:var(--green);border-radius:8px;transition:width .15s"></div></div>
+<section class="pokemon-moves"><div class="pokemon-moves-head"><h3>MOVIMIENTOS</h3><span class="tag">4 SLOTS</span></div><div class="moves">
+<div class="move"><input aria-label="Movimiento 1 atacante" class="move-name" list="champions-moves-list" value="Thunderbolt"><input aria-label="Potencia movimiento 1" class="move-power" readonly="" value="90"><select aria-label="Tipo movimiento 1" class="move-type"><option>Eléctrico</option><option>Normal</option><option>Fuego</option><option>Agua</option><option>Planta</option><option>Hielo</option><option>Lucha</option><option>Veneno</option><option>Tierra</option><option>Volador</option><option>Psíquico</option><option>Bicho</option><option>Roca</option><option>Fantasma</option><option>Dragón</option><option>Siniestro</option><option>Acero</option><option>Hada</option></select><select aria-label="Clase movimiento 1" class="move-category"><option>Especial</option><option>Físico</option><option>Estado</option></select></input></input></div>
+<div class="move"><input class="move-name" list="champions-moves-list" placeholder="Busca un movimiento…"><input class="move-power" placeholder="Potencia" readonly=""><select class="move-type"><option>Tipo</option></select><select class="move-category"><option>Clase</option><option>Físico</option><option>Especial</option><option>Estado</option></select></input></input></div>
+<div class="move"><input class="move-name" list="champions-moves-list" placeholder="Busca un movimiento…"><input class="move-power" placeholder="Potencia" readonly=""><select class="move-type"><option>Tipo</option></select><select class="move-category"><option>Clase</option><option>Físico</option><option>Especial</option><option>Estado</option></select></input></input></div>
+<div class="move"><input class="move-name" list="champions-moves-list" placeholder="Busca un movimiento…"><input class="move-power" placeholder="Potencia" readonly=""><select class="move-type"><option>Tipo</option></select><select class="move-category"><option>Clase</option><option>Físico</option><option>Especial</option><option>Estado</option></select></input></input></div>
+</div></section></section>
+<section class="panel center-panel">
+<div class="panelhead"><h2>Field</h2></div>
+<div class="field-global-label">Formato de combate</div><div class="field-reference-mode"><button class="pill active" data-group="battle-mode">Singles</button><button class="pill" data-group="battle-mode">Doubles</button></div>
+<div class="field-global-label">Terreno (compartido por ambos Pokémon)</div><div class="field-reference-row terrain-row"><button class="pill" data-group="terrain">Electric</button><button class="pill" data-group="terrain">Grassy</button><button class="pill" data-group="terrain">Misty</button><button class="pill" data-group="terrain">Psychic Terrain</button></div>
+<div class="field-global-label">Clima (compartido por ambos Pokémon)</div><div class="field-reference-row weather-row"><button class="pill active" data-group="weather">None</button><button class="pill" data-group="weather">Sun</button><button class="pill" data-group="weather">Rain</button><button class="pill" data-group="weather">Sand</button><button class="pill" data-group="weather">Snow</button></div>
+<div class="field-global-label">Salas y gravedad (efectos globales)</div><div class="field-reference-row room-row"><button class="pill" data-group="room">Magic Room</button><button class="pill" data-group="room">Wonder Room</button></div>
+<div class="field-reference-row gravity-row"><button class="pill" data-group="gravity">Gravity</button></div>
+<div class="center-sep"></div>
+<div class="field-reference-effects">
+ <div class="field-side">
+  <div class="field-side-title">Lado izquierdo · afecta al rival que entra aquí</div>
+  <button data-toggle="stealth-rock">Stealth Rock</button>
+  <div class="field-group-label">Peligros de entrada</div><div class="spikes-control"><button data-spikes="0" class="active">0</button><button data-spikes="1">1</button><button data-spikes="2">2</button><button data-spikes="3">3 Spikes</button></div>
+  <div class="field-group-label">Pantallas</div><div class="dual-effect"><button data-toggle="reflect">Reflect</button><button data-toggle="light-screen">Light Screen</button></div>
+  <div class="field-group-label">Otros efectos de combate</div><button data-toggle="protect">Protect</button><button data-toggle="leech-seed">Leech Seed</button><button data-toggle="nightmare">Nightmare</button><button data-toggle="salt-cure">Salt Cure</button><button data-toggle="charge">Charge</button><button data-toggle="flash-fire">Flash Fire</button><button data-toggle="helping-hand">Helping Hand</button><button data-toggle="tailwind">Tailwind</button><button data-toggle="power-trick">Power Trick</button><button data-toggle="friend-guard">Friend Guard</button><button data-toggle="aurora-veil">Aurora Veil</button>
+  <div class="boost-control"><button data-boost="1">+1</button><button data-boost="2">+2 All Stats</button></div>
+  <button data-toggle="switch-out">Switching Out</button>
+  <button class="export-side">Export</button>
+ </div>
+ <div class="field-side">
+  <div class="field-side-title">Lado derecho · afecta al rival que entra aquí</div>
+  <button data-toggle="stealth-rock">Stealth Rock</button>
+  <div class="field-group-label">Peligros de entrada</div><div class="spikes-control reverse"><button data-spikes="3">3 Spikes</button><button data-spikes="2">2</button><button data-spikes="1">1</button><button data-spikes="0" class="active">0</button></div>
+  <div class="field-group-label">Pantallas</div><div class="dual-effect reverse"><button data-toggle="light-screen">Light Screen</button><button data-toggle="reflect">Reflect</button></div>
+  <div class="field-group-label">Otros efectos de combate</div><button data-toggle="protect">Protect</button><button data-toggle="leech-seed">Leech Seed</button><button data-toggle="nightmare">Nightmare</button><button data-toggle="salt-cure">Salt Cure</button><button data-toggle="charge">Charge</button><button data-toggle="flash-fire">Flash Fire</button><button data-toggle="helping-hand">Helping Hand</button><button data-toggle="tailwind">Tailwind</button><button data-toggle="power-trick">Power Trick</button><button data-toggle="friend-guard">Friend Guard</button><button data-toggle="aurora-veil">Aurora Veil</button>
+  <div class="boost-control reverse"><button data-boost="2">+2 All Stats</button><button data-boost="1">+1</button></div>
+  <button data-toggle="switch-out">Switching Out</button>
+  <button class="export-side">Export</button>
+ </div>
+</div>
+<div class="importbox"><h3>Import / Export</h3><input value="Custom Set"><textarea placeholder=""></textarea></div>
+</section>
+<section class="panel"><div class="panelhead"><h2>Pokémon 2</h2><span class="tag orange">DEFENSOR</span></div>
+<div class="field monselect"><label>Pokémon</label><input autocomplete="off" class="pokemon-search" list="champions-pokemon-list" placeholder="Escribe el nombre del Pokémon…"/></div><div class="triple"><div class="field"><label>Tipo</label><select><option>Dragón</option><option>Normal</option></select></div><div class="field"><label>Tipo tera</label><select><option>—</option><option>Acero</option></select></div><div class="field"><label>Forma</label><select><option>Normal</option></select></div></div><div class="two"><div class="field"><label>Género</label><select><option>—</option><option>Macho</option><option>Hembra</option></select></div><div class="field"><label>Nivel</label><input value="50"/></div></div>
+<table class="stats-table"><thead><tr><th></th><th>Base</th><th>SP</th><th>Etapa</th><th>Total</th></tr></thead><tbody><tr><td class="statname">PS</td><td><input aria-label="Base PS defensor" class="stat-base" min="1" type="number" value="183"/></td><td><input aria-label="SP PS defensor" class="stat-sp" max="66" min="0" type="number" value="0"/></td><td><span class="no-stage">—</span></td><td class="total" data-base-total="183">183</td></tr><tr><td class="statname">Ataque</td><td><input aria-label="Base Ataque" class="stat-base" min="1" type="number" value="170"/></td><td><input aria-label="SP Ataque" class="stat-sp" max="66" min="0" type="number" value="0"/></td><td><select aria-label="Etapa Ataque defensor" class="stat-stage" data-stat="1"><option selected="" value="0">±0</option><option value="-6">-6</option><option value="-5">-5</option><option value="-4">-4</option><option value="-3">-3</option><option value="-2">-2</option><option value="-1">-1</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option><option value="4">+4</option><option value="5">+5</option><option value="6">+6</option></select></td><td class="total" data-base-total="170">170</td></tr><tr><td class="statname">Defensa</td><td><input aria-label="Base Defensa" class="stat-base" min="1" type="number" value="115"/></td><td><input aria-label="SP Defensa" class="stat-sp" max="66" min="0" type="number" value="0"/></td><td><select aria-label="Etapa Defensa defensor" class="stat-stage" data-stat="2"><option selected="" value="0">±0</option><option value="-6">-6</option><option value="-5">-5</option><option value="-4">-4</option><option value="-3">-3</option><option value="-2">-2</option><option value="-1">-1</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option><option value="4">+4</option><option value="5">+5</option><option value="6">+6</option></select></td><td class="total" data-base-total="115">115</td></tr><tr><td class="statname">At. Esp.</td><td><input aria-label="Base At. Esp." class="stat-base" min="1" type="number" value="90"/></td><td><input aria-label="SP At. Esp." class="stat-sp" max="66" min="0" type="number" value="0"/></td><td><select aria-label="Etapa At. Esp. defensor" class="stat-stage" data-stat="3"><option selected="" value="0">±0</option><option value="-6">-6</option><option value="-5">-5</option><option value="-4">-4</option><option value="-3">-3</option><option value="-2">-2</option><option value="-1">-1</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option><option value="4">+4</option><option value="5">+5</option><option value="6">+6</option></select></td><td class="total" data-base-total="90">90</td></tr><tr><td class="statname">Def. Esp.</td><td><input aria-label="Base Def. Esp." class="stat-base" min="1" type="number" value="105"/></td><td><input aria-label="SP Def. Esp." class="stat-sp" max="66" min="0" type="number" value="0"/></td><td><select aria-label="Etapa Def. Esp. defensor" class="stat-stage" data-stat="4"><option selected="" value="0">±0</option><option value="-6">-6</option><option value="-5">-5</option><option value="-4">-4</option><option value="-3">-3</option><option value="-2">-2</option><option value="-1">-1</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option><option value="4">+4</option><option value="5">+5</option><option value="6">+6</option></select></td><td class="total" data-base-total="105">105</td></tr><tr><td class="statname">Velocidad</td><td><input aria-label="Base Velocidad" class="stat-base" min="1" type="number" value="145"/></td><td><input aria-label="SP Velocidad" class="stat-sp" max="66" min="0" type="number" value="0"/></td><td><select aria-label="Etapa Velocidad defensor" class="stat-stage" data-stat="5"><option selected="" value="0">±0</option><option value="-6">-6</option><option value="-5">-5</option><option value="-4">-4</option><option value="-3">-3</option><option value="-2">-2</option><option value="-1">-1</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option><option value="4">+4</option><option value="5">+5</option><option value="6">+6</option></select></td><td class="total" data-base-total="145">145</td></tr></tbody></table>
+<div class="two"><div class="field"><label>Naturaleza</label><select aria-label="Seleccionar naturaleza" class="nature-select"><option value="Adamant">Firme (↑ Ataque, ↓ Ataque Especial)</option><option value="Bashful">Tímida (neutral)</option><option value="Bold">Osada (↑ Defensa, ↓ Ataque)</option><option value="Brave">Audaz (↑ Ataque, ↓ Velocidad)</option><option value="Calm">Serena (↑ Defensa Especial, ↓ Ataque)</option><option value="Careful">Cauta (↑ Defensa Especial, ↓ Ataque Especial)</option><option value="Docile">Dócil (neutral)</option><option value="Gentle">Amable (↑ Defensa Especial, ↓ Defensa)</option><option value="Hardy">Fuerte (neutral)</option><option value="Hasty">Activa (↑ Velocidad, ↓ Defensa)</option><option value="Impish">Agitada (↑ Defensa, ↓ Ataque Especial)</option><option value="Jolly">Alegre (↑ Velocidad, ↓ Ataque Especial)</option><option value="Lax">Floja (↑ Defensa, ↓ Defensa Especial)</option><option value="Lonely">Huraña (↑ Ataque, ↓ Defensa)</option><option value="Mild">Afable (↑ Ataque Especial, ↓ Defensa)</option><option value="Modest">Modesta (↑ Ataque Especial, ↓ Ataque)</option><option value="Naive">Ingenua (↑ Velocidad, ↓ Defensa Especial)</option><option value="Naughty">Pícara (↑ Ataque, ↓ Defensa Especial)</option><option value="Quiet">Mansa (↑ Ataque Especial, ↓ Velocidad)</option><option value="Quirky">Rara (neutral)</option><option value="Rash">Alocada (↑ Ataque Especial, ↓ Defensa Especial)</option><option value="Relaxed">Plácida (↑ Defensa, ↓ Velocidad)</option><option value="Sassy">Grosera (↑ Defensa Especial, ↓ Velocidad)</option><option value="Serious">Seria (neutral)</option><option value="Timid">Miedosa (↑ Velocidad, ↓ Ataque)</option></select></div><div class="field"><label>Habilidad</label><select aria-label="Seleccionar habilidad" class="ability-select"><option value="">Selecciona un Pokémon</option></select></div><div class="field"><label>Objeto</label><select aria-label="Seleccionar objeto" class="item-select"><option value="">Sin objeto</option><option value="Abomasite">Abomasite</option><option value="Absolite">Absolite</option><option value="Absolite Z">Absolite Z</option><option value="Adrenaline Orb">Adrenaline Orb</option><option value="Aerodactylite">Aerodactylite</option><option value="Aggronite">Aggronite</option><option value="Air Balloon">Air Balloon</option><option value="Alakazite">Alakazite</option><option value="Altarianite">Altarianite</option><option value="Ampharosite">Ampharosite</option><option value="Aspear Berry">Aspear Berry</option><option value="Assault Vest">Assault Vest</option><option value="Audinite">Audinite</option><option value="Babiri Berry">Babiri Berry</option><option value="Banettite">Banettite</option><option value="Barbaracleite">Barbaracleite</option><option value="Baxcalibrite">Baxcalibrite</option><option value="Beedrillite">Beedrillite</option><option value="Big Root">Big Root</option><option value="Binding Band">Binding Band</option><option value="Black Belt">Black Belt</option><option value="Black Glasses">Black Glasses</option><option value="Blastoisinite">Blastoisinite</option><option value="Blazikenite">Blazikenite</option><option value="BrightPowder">BrightPowder</option><option value="Cameruptite">Cameruptite</option><option value="Chandelurite">Chandelurite</option><option value="Charcoal">Charcoal</option><option value="Charizardite X">Charizardite X</option><option value="Charizardite Y">Charizardite Y</option><option value="Charti Berry">Charti Berry</option><option value="Cheri Berry">Cheri Berry</option><option value="Chesnaughtite">Chesnaughtite</option><option value="Chesto Berry">Chesto Berry</option><option value="Chilan Berry">Chilan Berry</option><option value="Chimechite">Chimechite</option><option value="Choice Band">Choice Band</option><option value="Choice Scarf">Choice Scarf</option><option value="Choice Specs">Choice Specs</option><option value="Chople Berry">Chople Berry</option><option value="Clefablite">Clefablite</option><option value="Coba Berry">Coba Berry</option><option value="Colbur Berry">Colbur Berry</option><option value="Crabominite">Crabominite</option><option value="Damp Rock">Damp Rock</option><option value="Delphoxite">Delphoxite</option><option value="Dragalgeite">Dragalgeite</option><option value="Dragon Fang">Dragon Fang</option><option value="Dragoninite">Dragoninite</option><option value="Drampanite">Drampanite</option><option value="Eelektrossite">Eelektrossite</option><option value="Eject Button">Eject Button</option><option value="Electric Seed">Electric Seed</option><option value="Emboarite">Emboarite</option><option value="Excadrite">Excadrite</option><option value="Expert Belt">Expert Belt</option><option value="Fairy Feather">Fairy Feather</option><option value="Falinksite">Falinksite</option><option value="Feraligite">Feraligite</option><option value="Flame Orb">Flame Orb</option><option value="Floettite">Floettite</option><option value="Focus Band">Focus Band</option><option value="Focus Sash">Focus Sash</option><option value="Froslassite">Froslassite</option><option value="Galladite">Galladite</option><option value="Garchompite">Garchompite</option><option value="Garchompite Z">Garchompite Z</option><option value="Gardevoirite">Gardevoirite</option><option value="Gengarite">Gengarite</option><option value="Glalitite">Glalitite</option><option value="Glimmoranite">Glimmoranite</option><option value="Golisopite">Golisopite</option><option value="Golurkite">Golurkite</option><option value="Grassy Seed">Grassy Seed</option><option value="Greninjite">Greninjite</option><option value="Gyaradosite">Gyaradosite</option><option value="Haban Berry">Haban Berry</option><option value="Hard Stone">Hard Stone</option><option value="Hawluchanite">Hawluchanite</option><option value="Heat Rock">Heat Rock</option><option value="Heracronite">Heracronite</option><option value="Houndoominite">Houndoominite</option><option value="Icy Rock">Icy Rock</option><option value="Iron Ball">Iron Ball</option><option value="Kangaskhanite">Kangaskhanite</option><option value="Kasib Berry">Kasib Berry</option><option value="Kebia Berry">Kebia Berry</option><option value="King's Rock">King's Rock</option><option value="Leek">Leek</option><option value="Leftovers">Leftovers</option><option value="Leppa Berry">Leppa Berry</option><option value="Life Orb">Life Orb</option><option value="Light Ball">Light Ball</option><option value="Light Clay">Light Clay</option><option value="Lopunnite">Lopunnite</option><option value="Lucarionite">Lucarionite</option><option value="Lucarionite Z">Lucarionite Z</option><option value="Lum Berry">Lum Berry</option><option value="Magnet">Magnet</option><option value="Malamarite">Malamarite</option><option value="Manectite">Manectite</option><option value="Mawileite">Mawileite</option><option value="Medichamite">Medichamite</option><option value="Meganiumite">Meganiumite</option><option value="Mental Herb">Mental Herb</option><option value="Meowsticite">Meowsticite</option><option value="Metagrossite">Metagrossite</option><option value="Metal Coat">Metal Coat</option><option value="Metronome">Metronome</option><option value="Miracle Seed">Miracle Seed</option><option value="Mirror Herb">Mirror Herb</option><option value="Misty Seed">Misty Seed</option><option value="Muscle Band">Muscle Band</option><option value="Mystic Water">Mystic Water</option><option value="Never-Melt Ice">Never-Melt Ice</option><option value="Normal Gem">Normal Gem</option><option value="Occa Berry">Occa Berry</option><option value="Oran Berry">Oran Berry</option><option value="Passho Berry">Passho Berry</option><option value="Payapa Berry">Payapa Berry</option><option value="Pecha Berry">Pecha Berry</option><option value="Persim Berry">Persim Berry</option><option value="Pidgeotite">Pidgeotite</option><option value="Pinsirite">Pinsirite</option><option value="Poison Barb">Poison Barb</option><option value="Psychic Seed">Psychic Seed</option><option value="Pyroarite">Pyroarite</option><option value="Quick Claw">Quick Claw</option><option value="Raichunite X">Raichunite X</option><option value="Raichunite Y">Raichunite Y</option><option value="Rawst Berry">Rawst Berry</option><option value="Red Card">Red Card</option><option value="Rindo Berry">Rindo Berry</option><option value="Rocky Helmet">Rocky Helmet</option><option value="Roseli Berry">Roseli Berry</option><option value="Sablenite">Sablenite</option><option value="Salamencite">Salamencite</option><option value="Sceptileite">Sceptileite</option><option value="Scizorite">Scizorite</option><option value="Scolipedeite">Scolipedeite</option><option value="Scope Lens">Scope Lens</option><option value="Scovillainite">Scovillainite</option><option value="Scraftyite">Scraftyite</option><option value="Sharp Beak">Sharp Beak</option><option value="Sharpedonite">Sharpedonite</option><option value="Shed Shell">Shed Shell</option><option value="Shell Bell">Shell Bell</option><option value="Shuca Berry">Shuca Berry</option><option value="Silk Scarf">Silk Scarf</option><option value="SilverPowder">SilverPowder</option><option value="Sitrus Berry">Sitrus Berry</option><option value="Skarmorite">Skarmorite</option><option value="Slowbronite">Slowbronite</option><option value="Smooth Rock">Smooth Rock</option><option value="Soft Sand">Soft Sand</option><option value="Spell Tag">Spell Tag</option><option value="Staraptorite">Staraptorite</option><option value="Starminite">Starminite</option><option value="Steelixite">Steelixite</option><option value="Swampertite">Swampertite</option><option value="Tanga Berry">Tanga Berry</option><option value="Terrain Extender">Terrain Extender</option><option value="Toxic Orb">Toxic Orb</option><option value="TwistedSpoon">TwistedSpoon</option><option value="Tyranitarite">Tyranitarite</option><option value="Venusaurite">Venusaurite</option><option value="Victreebelite">Victreebelite</option><option value="Wacan Berry">Wacan Berry</option><option value="Weakness Policy">Weakness Policy</option><option value="White Herb">White Herb</option><option value="Wide Lens">Wide Lens</option><option value="Wise Glasses">Wise Glasses</option><option value="Yache Berry">Yache Berry</option><option value="Zoom Lens">Zoom Lens</option></select></div><div class="field"><label>Estado</label><select><option>Sano</option><option>Quemado</option><option>Envenenado</option></select></div></div><div class="field hp-control"><label>PS actuales / máximos</label><div class="hp-readout"><strong class="hp-current">155 / 155 PS</strong><strong class="hp-percent-label">100%</strong></div><input aria-label="Porcentaje de salud actual" class="hp-percent" max="100" min="0" step="1" type="range" value="100"/><div class="hp-number-row"><label>Porcentaje de salud</label><input aria-label="Porcentaje de salud" class="hp-percent-number" max="100" min="0" step="1" type="number" value="100"/></div></div><div class="section">SALUD</div><div aria-label="Salud actual" aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" class="hp-track" role="progressbar" style="height:8px;background:#2d2f34;border-radius:8px;margin:4px 0 7px;overflow:hidden"><div class="hp-fill" style="height:8px;width:100%;background:var(--green);border-radius:8px;transition:width .15s"></div></div>
+<section class="pokemon-moves"><div class="pokemon-moves-head"><h3>MOVIMIENTOS</h3><span class="tag orange">4 SLOTS</span></div><div class="moves">
+<div class="move"><input class="move-name" list="champions-moves-list" placeholder="Busca un movimiento…"><input class="move-power" placeholder="Potencia" readonly=""><select class="move-type"><option>Tipo</option></select><select class="move-category"><option>Clase</option><option>Físico</option><option>Especial</option><option>Estado</option></select></input></input></div>
+<div class="move"><input class="move-name" list="champions-moves-list" placeholder="Busca un movimiento…"><input class="move-power" placeholder="Potencia" readonly=""><select class="move-type"><option>Tipo</option></select><select class="move-category"><option>Clase</option><option>Físico</option><option>Especial</option><option>Estado</option></select></input></input></div>
+<div class="move"><input class="move-name" list="champions-moves-list" placeholder="Busca un movimiento…"><input class="move-power" placeholder="Potencia" readonly=""><select class="move-type"><option>Tipo</option></select><select class="move-category"><option>Clase</option><option>Físico</option><option>Especial</option><option>Estado</option></select></input></input></div>
+<div class="move"><input class="move-name" list="champions-moves-list" placeholder="Busca un movimiento…"><input class="move-power" placeholder="Potencia" readonly=""><select class="move-type"><option>Tipo</option></select><select class="move-category"><option>Clase</option><option>Físico</option><option>Especial</option><option>Estado</option></select></input></input></div>
+</div></section></section>
+</div>
+<div class="bottomnote">Distribución de la calculadora de daño. Las estadísticas se calculan al nivel seleccionado con IV 31, SP directos y naturaleza; las etapas se aplican como modificadores de combate. El detalle de daño aparece debajo de los resúmenes superiores.</div>
+<datalist id="champions-moves-list"></datalist>
+</main>
+<script>
+(function(){
+ const mult = stage => stage >= 0 ? (2 + stage) / 2 : 2 / (2 - stage);
+ const natureMods={"Adamant":[1,1.1,1,0.9,1,1],"Bold":[1,0.9,1.1,1,1,1],"Brave":[1,1.1,1,1,1,0.9],"Calm":[1,0.9,1,1,1.1,1],"Careful":[1,1,1,0.9,1.1,1],"Gentle":[1,1,0.9,1,1.1,1],"Hasty":[1,1,0.9,1,1,1.1],"Impish":[1,1,1.1,0.9,1,1],"Jolly":[1,1,1,0.9,1,1.1],"Lax":[1,1,1.1,1,0.9,1],"Lonely":[1,1.1,0.9,1,1,1],"Mild":[1,1,0.9,1.1,1,1],"Modest":[1,0.9,1,1.1,1,1],"Naive":[1,1,1,1,0.9,1.1],"Naughty":[1,1.1,1,1,0.9,1],"Quiet":[1,1,1,1.1,1,0.9],"Rash":[1,1,1,1.1,0.9,1],"Relaxed":[1,1,1.1,1,1,0.9],"Sassy":[1,1,1,1,1.1,0.9],"Timid":[1,0.9,1,1,1,1.1]}
+ document.querySelectorAll('.stats-table').forEach(table => {
+   table.querySelectorAll('tbody tr').forEach(row => {
+     const base=row.querySelector('.stat-base'), sp=row.querySelector('.stat-sp'), stage=row.querySelector('.stat-stage'), total=row.querySelector('.total');
+     const update=()=>{
+       const baseValue=Math.max(0,Number(base?.value||0));
+       const spValue=Math.max(0,Number(sp?.value||0));
+       const st=Number(stage?.value||0);
+       const panel=table.closest('.panel');
+       const level=Math.max(1,Math.min(100,Number(panel?.querySelector('.two input')?.value||50)));
+       const nature=panel?.querySelector('.nature-select')?.value||'';
+       const rowIndex=[...row.parentElement.children].indexOf(row);
+       const isHP=rowIndex===0;
+       const modifier=isHP?1:(natureMods[nature]?.[rowIndex]||1);
+       // Fórmula de nivel 50 con IV perfecto (31); SP se suma como puntos directos.
+       const core=Math.floor(((2*baseValue+31)*level)/100);
+       const preNature=isHP?core+level+10+spValue:core+5+spValue;
+       const natureValue=isHP?preNature:Math.floor(preNature*modifier);
+       const result=stage?Math.floor(natureValue*mult(st)):natureValue;
+       total.textContent=String(result);
+       // Guardar siempre el valor calculado sin objetos (especialmente Velocidad).
+       // Así, al cambiar de Pokémon, no se reutiliza el total efectivo del anterior.
+       if(rowIndex===5) total.dataset.rawValue=String(result);
+       total.title=`Base ${baseValue}; nivel ${level}; IV 31; SP +${spValue}; `+(isHP?'PS sin naturaleza ni etapas':`naturaleza ${nature||'neutral'} (${modifier.toFixed(2)}×); etapa ${st>0?'+'+st:st}; multiplicador ${mult(st).toFixed(2)}×`);
+       if(stage){stage.style.borderColor=st>0?'#64763b':st<0?'#a65353':'var(--line)';}
+     };
+     [base,sp,stage].filter(Boolean).forEach(el=>el.addEventListener('input',update));
+     [base,sp,stage].filter(Boolean).forEach(el=>el.addEventListener('change',update));
+     update();
+   });
+   const levelInput=table.closest('.panel')?.querySelector('.two input');
+   levelInput?.addEventListener('input',()=>table.querySelectorAll('.stat-base').forEach(el=>el.dispatchEvent(new Event('input',{bubbles:true}))));
+   levelInput?.addEventListener('change',()=>table.querySelectorAll('.stat-base').forEach(el=>el.dispatchEvent(new Event('input',{bubbles:true}))));
+ });
+})();
+</script>
+<script>
+(function(){
+ const summaries=[...document.querySelectorAll('.summary')];
+ const editors=[...document.querySelectorAll('.pokemon-moves')];
+ editors.forEach((panel,side)=>{
+   const inputs=panel.querySelectorAll('.move-name');
+   const labels=summaries[side].querySelectorAll('.summary-move');
+   inputs.forEach((input,i)=>{
+     const sync=()=>{labels[i].textContent=input.value.trim()||('Movimiento '+(i+1));};
+     input.addEventListener('input',sync); sync();
+   });
+ });
+})();
+</script>
+<script>(()=>{const b=document.getElementById("menuToggle"),m=document.getElementById("mainMenu");if(b&&m){b.addEventListener("click",()=>{const o=m.classList.toggle("open");b.setAttribute("aria-expanded",String(o));});document.addEventListener("click",e=>{if(!e.target.closest(".menu-wrap")){m.classList.remove("open");b.setAttribute("aria-expanded","false");}});}})();</script><script src="calc/champions-engine.bundle.js"></script>
+<script src="calc/champions-pokedex.js"></script>
+<script>
+(()=>{
+ const dex=window.CHAMPIONS_POKEDEX||{};
+ const list=document.getElementById('champions-pokemon-list');
+ Object.values(dex).sort((a,b)=>a.name.localeCompare(b.name,'es')).forEach(p=>{const o=document.createElement('option');o.value=p.name;list.appendChild(o)});
+ const esTypes={Normal:'Normal',Fire:'Fuego',Water:'Agua',Electric:'Eléctrico',Grass:'Planta',Ice:'Hielo',Fighting:'Lucha',Poison:'Veneno',Ground:'Tierra',Flying:'Volador',Psychic:'Psíquico',Bug:'Bicho',Rock:'Roca',Ghost:'Fantasma',Dragon:'Dragón',Dark:'Siniestro',Steel:'Acero',Fairy:'Hada'};
+ function resetPanelForNewPokemon(panel){
+   // La configuración de combate pertenece al Pokémon anterior: limpiar antes de cargar el nuevo.
+   panel.querySelectorAll('.pokemon-moves .move').forEach(row=>{
+     const name=row.querySelector('.move-name'), power=row.querySelector('.move-power'), type=row.querySelector('.move-type'), category=row.querySelector('.move-category');
+     if(name){name.value='';name.title='';}
+     if(power)power.value='';
+     if(type)type.innerHTML='<option>Tipo</option>';
+     if(category)category.innerHTML='<option>Clase</option><option>Físico</option><option>Especial</option><option>Estado</option>';
+   });
+   const item=panel.querySelector('.item-select'); if(item)item.value='';
+   const status=[...panel.querySelectorAll('.field select')].find(el=>el.closest('.field')?.querySelector('label')?.textContent.trim()==='ESTADO'); if(status)status.value='Sano';
+   const nature=panel.querySelector('.nature-select'); if(nature){nature.value='Serious';nature.dispatchEvent(new Event('change',{bubbles:true}));}
+   panel.querySelectorAll('.stat-sp').forEach(el=>el.value='0');
+   panel.querySelectorAll('.stat-stage').forEach(el=>el.value='0');
+   const hpSlider=panel.querySelector('.hp-percent'),hpNumber=panel.querySelector('.hp-percent-number');
+   if(hpSlider)hpSlider.value='100'; if(hpNumber){hpNumber.value='100';hpNumber.dispatchEvent(new Event('input',{bubbles:true}));}
+   const level=panel.querySelector('.two input'); if(level)level.value='50';
+   const gender=panel.querySelectorAll('.two select')[0]; if(gender && [...gender.options].some(o=>o.value==='—'))gender.value='—';
+   panel.querySelectorAll('.triple .field select').forEach((sel,i)=>{if(i>0)sel.selectedIndex=0;});
+ }
+ function apply(panel,p){
+   if(!p)return;
+   const rows=panel.querySelectorAll('.stats-table tbody tr');
+   p.stats.forEach((v,i)=>{if(v==null)return;const input=rows[i]?.querySelector('.stat-base');if(input){input.value=v;input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}));}});
+   const typeSelects=panel.querySelectorAll('.triple .field select');
+   p.types.forEach((t,i)=>{const sel=typeSelects[i];if(sel){const value=esTypes[t]||t;sel.innerHTML='';const op=new Option(value,value);sel.add(op);sel.value=value;}});
+   const ability=panel.querySelector('.ability-select');
+   if(ability){
+     const abilities=[...new Set((p.abilities||[]).filter(Boolean))];
+     ability.innerHTML='';
+     if(abilities.length){
+       abilities.forEach((name,i)=>{const option=new Option(name,name,i===0,i===0);ability.add(option);});
+       ability.value=abilities[0];
+     }else{
+       ability.add(new Option('Sin habilidad registrada',''));
+       ability.value='';
+     }
+     ability.title=abilities.length?`Elige una de las ${abilities.length} habilidades disponibles`:'No hay habilidades registradas para esta entrada';
+     ability.disabled=abilities.length<2;
+   }
+   panel.querySelector('.pokemon-search').dataset.pokemonKey=p.key||Object.keys(dex).find(k=>dex[k]===p)||p.name;
+ }
+ document.querySelectorAll('.main-grid > .panel').forEach(panel=>{
+   const input=panel.querySelector('.pokemon-search'); if(!input)return;
+   input.addEventListener('change',()=>{
+     const q=input.value.trim().toLocaleLowerCase('es');
+     const p=Object.values(dex).find(x=>x.name.toLocaleLowerCase('es')===q || (x.key||x.name).toLocaleLowerCase('es')===q);
+     if(p){
+       const nextKey=p.key||Object.keys(dex).find(k=>dex[k]===p)||p.name;
+       const previousKey=input.dataset.pokemonKey||'';
+       if(previousKey!==nextKey) resetPanelForNewPokemon(panel);
+       apply(panel,p);
+       // Espera a que se actualicen estadísticas, tipos y habilidad antes de recalcular.
+       document.dispatchEvent(new CustomEvent('champions-pokemon-updated',{detail:{panel}}));
+     }
+   });
+   input.addEventListener('input',()=>{if(!input.value.trim()){delete input.dataset.pokemonKey;}});
+ });
+})();
+</script>
+<script>
+(()=>{
+ const natureInfo={"Adamant":{"name": "Firme", "up": "Ataque", "down": "Ataque Especial"},"Bashful":{"name": "Tímida", "up": "", "down": ""},"Bold":{"name": "Osada", "up": "Defensa", "down": "Ataque"},"Brave":{"name": "Audaz", "up": "Ataque", "down": "Velocidad"},"Calm":{"name": "Serena", "up": "Defensa Especial", "down": "Ataque"},"Careful":{"name": "Cauta", "up": "Defensa Especial", "down": "Ataque Especial"},"Docile":{"name": "Dócil", "up": "", "down": ""},"Gentle":{"name": "Amable", "up": "Defensa Especial", "down": "Defensa"},"Hardy":{"name": "Fuerte", "up": "", "down": ""},"Hasty":{"name": "Activa", "up": "Velocidad", "down": "Defensa"},"Impish":{"name": "Agitada", "up": "Defensa", "down": "Ataque Especial"},"Jolly":{"name": "Alegre", "up": "Velocidad", "down": "Ataque Especial"},"Lax":{"name": "Floja", "up": "Defensa", "down": "Defensa Especial"},"Lonely":{"name": "Huraña", "up": "Ataque", "down": "Defensa"},"Mild":{"name": "Afable", "up": "Ataque Especial", "down": "Defensa"},"Modest":{"name": "Modesta", "up": "Ataque Especial", "down": "Ataque"},"Naive":{"name": "Ingenua", "up": "Velocidad", "down": "Defensa Especial"},"Naughty":{"name": "Pícara", "up": "Ataque", "down": "Defensa Especial"},"Quiet":{"name": "Mansa", "up": "Ataque Especial", "down": "Velocidad"},"Quirky":{"name": "Rara", "up": "", "down": ""},"Rash":{"name": "Alocada", "up": "Ataque Especial", "down": "Defensa Especial"},"Relaxed":{"name": "Plácida", "up": "Defensa", "down": "Velocidad"},"Sassy":{"name": "Grosera", "up": "Defensa Especial", "down": "Velocidad"},"Serious":{"name": "Seria", "up": "", "down": ""},"Timid":{"name": "Miedosa", "up": "Velocidad", "down": "Ataque"} };
+ document.querySelectorAll('.nature-select').forEach(sel=>{sel.value='Timid';sel.addEventListener('change',()=>{const n=natureInfo[sel.value];sel.title=n?(n.up?`Aumenta ${n.up}; reduce ${n.down}`:'No modifica estadísticas'):'';const panel=sel.closest('.panel');panel?.querySelectorAll('.stats-table .stat-base,.stats-table .stat-sp,.stats-table .stat-stage').forEach(el=>el.dispatchEvent(new Event('input',{bubbles:true})));});sel.dispatchEvent(new Event('change'));});
+ document.querySelectorAll('.item-select').forEach(sel=>{sel.title='174 objetos disponibles en la Regulación M-D';});
+})();
+</script>
+<script src="calc/champions-moves.js"></script>
+<script>
+(()=>{
+ const moves=window.CHAMPIONS_MOVES||{};
+ const list=document.getElementById('champions-moves-list');
+ const typeNames={Normal:'Normal',Fire:'Fuego',Water:'Agua',Electric:'Eléctrico',Grass:'Planta',Ice:'Hielo',Fighting:'Lucha',Poison:'Veneno',Ground:'Tierra',Flying:'Volador',Psychic:'Psíquico',Bug:'Bicho',Rock:'Roca',Ghost:'Fantasma',Dragon:'Dragón',Dark:'Siniestro',Steel:'Acero',Fairy:'Hada'};
+ const catNames={Physical:'Físico',Special:'Especial',Status:'Estado'};
+ const names=Object.keys(moves).filter(n=>n!=='(No Move)').sort((a,b)=>a.localeCompare(b,'en'));
+ names.forEach(n=>{const o=document.createElement('option');o.value=n;list.appendChild(o);});
+ document.querySelectorAll('.pokemon-moves .move').forEach(row=>{
+   const name=row.querySelector('.move-name'),power=row.querySelector('.move-power'),type=row.querySelector('.move-type'),cat=row.querySelector('.move-category');
+   const apply=()=>{const m=moves[name.value];if(!m){power.value='';type.innerHTML='<option>Tipo</option>';cat.innerHTML='<option>Clase</option><option>Físico</option><option>Especial</option><option>Estado</option>';return;}
+     power.value=Number(m.bp)||0;const t=typeNames[m.type]||m.type||'—';type.innerHTML='';type.add(new Option(t,t));type.value=t;const c=catNames[m.category]||'Estado';cat.innerHTML='';cat.add(new Option(c,c));cat.value=c;name.title=`${name.value}: ${m.bp||0} de potencia · ${t} · ${c}`;};
+   name.addEventListener('change',apply);name.addEventListener('input',()=>{if(!moves[name.value]){power.value='';}});
+ });
+})();
+</script>
+<script>
+(()=>{
+ document.querySelectorAll('.main-grid > .panel').forEach(panel=>{
+   const slider=panel.querySelector('.hp-percent'),number=panel.querySelector('.hp-percent-number'),readout=panel.querySelector('.hp-current'),label=panel.querySelector('.hp-percent-label'),fill=panel.querySelector('.hp-fill'),track=panel.querySelector('.hp-track');
+   if(!slider||!number||!readout||!fill)return;
+   const getMax=()=>Math.max(1,Math.floor(Number(panel.querySelector('.stats-table tbody tr .total')?.textContent||0)));
+   const update=value=>{const pct=Math.max(0,Math.min(100,Math.round(Number(value)||0))),max=getMax(),current=Math.floor(max*pct/100);slider.value=number.value=String(pct);readout.textContent=`${current} / ${max} PS`;label.textContent=pct+'%';fill.style.width=pct+'%';fill.style.background=pct<=20?'#e35d6a':pct<=50?'#e7b64b':'var(--green)';track.setAttribute('aria-valuenow',String(pct));};
+   slider.addEventListener('input',()=>update(slider.value));number.addEventListener('input',()=>{if(number.value!=='')update(number.value)});number.addEventListener('change',()=>update(number.value));
+   panel.querySelectorAll('.stat-base,.stat-sp,.nature-select,.two input').forEach(el=>{el.addEventListener('input',()=>update(slider.value));el.addEventListener('change',()=>update(slider.value));});update(100);
+ });
+})();
+</script>
+
+<script>
+(()=>{
+ const notify=()=>document.dispatchEvent(new Event('champions-field-change'));
+ document.querySelectorAll('.field-reference-mode [data-group],.field-reference-row [data-group]').forEach(btn=>btn.addEventListener('click',()=>{
+  const group=btn.dataset.group;document.querySelectorAll(`[data-group="${group}"]`).forEach(x=>x.classList.remove('active'));btn.classList.add('active');notify();
+ }));
+ document.querySelectorAll('.field-side [data-toggle]').forEach(btn=>{btn.setAttribute('aria-pressed','false');btn.addEventListener('click',()=>{btn.classList.toggle('active');btn.setAttribute('aria-pressed',String(btn.classList.contains('active')));notify()})});
+ document.querySelectorAll('.field-side [data-spikes]').forEach(btn=>{btn.setAttribute('aria-pressed',String(btn.classList.contains('active')));btn.addEventListener('click',()=>{btn.parentElement.querySelectorAll('button').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false')});btn.classList.add('active');btn.setAttribute('aria-pressed','true');notify()})});
+ document.querySelectorAll('.field-side [data-boost]').forEach(btn=>{btn.setAttribute('aria-pressed',String(btn.classList.contains('active')));btn.addEventListener('click',()=>{btn.parentElement.querySelectorAll('button').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false')});btn.classList.add('active');btn.setAttribute('aria-pressed','true');notify()})});
+ document.querySelectorAll('.export-side').forEach(btn=>btn.addEventListener('click',()=>{const side=btn.closest('.field-side');const active=[...side.querySelectorAll('button.active')].map(x=>x.textContent.trim());const area=document.querySelector('.importbox textarea');area.value=active.join('\n');}));
+})();
+</script>
+
+
+<style>
+.damage-detail{display:none;margin:8px 2px 2px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#17181c}.damage-detail.open{display:block}.damage-detail h3{margin:0 0 7px;font-size:12px}.damage-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:7px 0}.damage-roll{background:#121316;border:1px solid #303339;border-radius:5px;padding:5px;text-align:center;font-size:10px}.damage-meta{color:var(--muted);font-size:10px;line-height:1.5}.summaryline .summary-move{cursor:pointer}.summaryline .summary-move.selected{border-color:var(--green);color:var(--green)}
+@media(max-width:700px){.damage-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+
+<script>
+(()=>{
+ const C=window.ChampionsDamage, dex=window.CHAMPIONS_POKEDEX||{}, moveDex=window.CHAMPIONS_MOVES||{};
+ if(!C)return;
+ const gen=C.Generations.get(9), statsKeys=['hp','atk','def','spa','spd','spe'];
+ const natureMods={
+  Adamant:[1,1.1,1,0.9,1,1], Bashful:[1,1,1,1,1,1], Bold:[1,0.9,1.1,1,1,1], Brave:[1,1.1,1,1,1,0.9], Calm:[1,0.9,1,1,1.1,1], Careful:[1,1,1,0.9,1.1,1], Docile:[1,1,1,1,1,1], Gentle:[1,1,0.9,1,1.1,1], Hardy:[1,1,1,1,1,1], Hasty:[1,1,0.9,1,1,1.1], Impish:[1,1,1.1,0.9,1,1], Jolly:[1,1,1,0.9,1,1.1], Lax:[1,1,1.1,1,0.9,1], Lonely:[1,1.1,0.9,1,1,1], Mild:[1,1,0.9,1.1,1,1], Modest:[1,0.9,1,1.1,1,1], Naive:[1,1,1,1,0.9,1.1], Naughty:[1,1.1,1,1,0.9,1], Quiet:[1,1,1,1.1,1,0.9], Quirky:[1,1,1,1,1,1], Rash:[1,1,1,1.1,0.9,1], Relaxed:[1,1,1.1,1,1,0.9], Sassy:[1,1,1,1,1.1,0.9], Serious:[1,1,1,1,1,1], Timid:[1,0.9,1,1,1,1.1]
+ };
+ const abilityMap={
+ 'Absorbe Fuego':'Flash Fire','Absorbe Agua':'Water Absorb','Absorbe Electricidad':'Volt Absorb','Adaptable':'Adaptability','Agallas':'Guts','Amor Filial':'Parental Bond','Anticipación':'Anticipation','Autoestima':'Moxie','Clorofila':'Chlorophyll','Cola Surf':'Surge Surfer','Competitivo':'Competitive','Cuerpo Puro':'Clear Body','Cuerpo Maldito':'Cursed Body','Descarga':'Download','Electrogénesis':'Electric Surge','Experto':'Technician','Garra Dura':'Tough Claws','Gran Encanto':'Cute Charm','Ignorante':'Unaware','Intimidación':'Intimidate','Levitación':'Levitate','Mar Llamas':'Blaze','Muro Mágico':'Magic Guard','Nevada':'Snow Warning','Pararrayos':'Lightning Rod','Piel Celeste':'Aerilate','Poder Solar':'Solar Power','Potencia':'Huge Power','Potencia Bruta':'Sheer Force','Presión':'Pressure','Rompemoldes':'Mold Breaker','Sebo':'Thick Fat','Sombra Trampa':'Shadow Tag','Torrente':'Torrent','Veleta':'Moody','Vista Lince':'Keen Eye','Enjambre':'Swarm','Espesura':'Overgrow','Francotirador':'Sniper','Fuerza Mental':'Inner Focus','Insonorizar':'Soundproof','Justiciero':'Justified','Mudar':'Shed Skin','Nerviosismo':'Unnerve','Rumia':'Cheek Pouch','Ritmo Propio':'Own Tempo','Sincronía':'Synchronize','Tenacidad':'Competitive','Tumbos':'Tangled Feet','Cálculo Final':'Analytic','Cura Lluvia':'Rain Dish','Pies Rápidos':'Quick Feet','Electricidad Estática':'Static','Gula':'Gluttony','Impasible':'Steadfast','Indefenso':'No Guard','Megadisparador':'Mega Launcher','Revés':'Contrary','Sacapecho':'Big Pecks','Mano Rápida':'Quick Draw','Cabeza Roca':'Rock Head','Impostor':'Imposter','Flexibilidad':'Limber','Pelaje Recio':'Fur Coat','Cobardía':'Rattled','Calco':'Trace','Caparazón':'Shell Armor','Sombra Trampa':'Shadow Tag','Garra Dura':'Tough Claws','Poder Solar':'Solar Power','Manto Níveo':'Snow Cloak','Filtro':'Filter','Corte Fuerte':'Hyper Cutter','Justiciero':'Justified','Irascible':'Anger Point','Potencia Bruta':'Sheer Force','Amor Filial':'Parental Bond','Indefenso':'No Guard','Sombra Trampa':'Shadow Tag','Aura Feérica':'Fairy Aura','Aura Oscura':'Dark Aura'
+ };
+ const statusMap={'Sano':'','Quemado':'brn','Envenenado':'psn','Gravemente envenenado':'tox','Paralizado':'par','Dormido':'slp','Congelado':'frz'};
+ // Construye equivalencias de habilidades en español a los nombres internos del motor usando las entradas del propio catálogo y sus especies correspondientes.
+ Object.entries(dex).forEach(([key,entry])=>{const sid=C.toID(entry.key||key);const sp=gen.species.get(sid);const english=sp?.abilities?Object.values(sp.abilities).filter(Boolean):[];const spanish=(entry.abilities||[]).filter(Boolean);if(english.length===spanish.length){spanish.forEach((name,i)=>{if(name&&!abilityMap[name])abilityMap[name]=english[i];});}});
+ const toEnglishAbility=x=>abilityMap[x]||x;
+ function getPanel(i){return document.querySelectorAll('.main-grid > .panel:not(.center-panel)')[i]}
+ function getMon(panel,sideIndex){
+  const inp=panel.querySelector('.pokemon-search'), q=(inp?.value||'').trim();
+  const found=Object.entries(dex).find(([k,p])=>p.name.toLowerCase()===q.toLowerCase()||k.toLowerCase()===q.toLowerCase()||(p.key||'').toLowerCase()===q.toLowerCase());
+  const dexEntry=found?.[1]; const key=dexEntry?.key||found?.[0]||q.replace(/[^a-z0-9]/gi,'');
+  // Champions usa nombres localizados/propios para formas que el motor Showdown
+  // guarda con otra convención. Resolver la especie base del motor y conservar
+  // las estadísticas, tipos y habilidad del catálogo Champions más abajo.
+  const speciesAliases={
+   'Indeedee-Hembra':'Indeedee-F','Indeedee-Macho':'Indeedee',
+   'Indeedee (Hembra)':'Indeedee-F','Indeedee (Macho)':'Indeedee',
+   'Basculegion-Macho':'Basculegion','Basculegion-Hembra':'Basculegion',
+   'Mega-Charizard-X':'Charizard-Mega-X','Mega-Charizard-Y':'Charizard-Mega-Y',
+   'Mega-Venusaur':'Venusaur-Mega','Mega-Blastoise':'Blastoise-Mega',
+   'Mega-Charizard-X':'Charizard-Mega-X','Mega-Charizard-Y':'Charizard-Mega-Y',
+   'Basculegion-Macho':'Basculegion','Basculegion-Hembra':'Basculegion',
+   'Indeedee-Hembra':'Indeedee-F','Indeedee-Macho':'Indeedee'
+  };
+  const rawCandidates=[speciesAliases[key],speciesAliases[q],speciesAliases[dexEntry?.name],key,q,dexEntry?.name].filter(Boolean);
+  const candidates=[...rawCandidates];
+  // El motor denomina las megaevoluciones como Especie-Mega-Forma.
+  for(const n of rawCandidates){
+   if(n.startsWith('Mega-')) candidates.push(n.slice(5).replace(/-(X|Y|Z)$/,'-Mega-$1'));
+   // Para formas de sexo/ornamento no presentes en el dex interno, usar la
+   // especie principal: los datos reales de Champions se aplican a continuación.
+   candidates.push(n.replace(/-(Macho|Hembra)$/i,''));
+   candidates.push(n.replace(/-(Forma-.*|Familia-de-.*|Plumaje-.*|Tamano-.*)$/i,''));
+  }
+  let species=candidates.find(n=>gen.species.get(C.toID(n)));
+  if(!species)return null;
+  const rows=[...panel.querySelectorAll('.stats-table tbody tr')];
+  const level=Math.max(1,Math.min(100,Number(panel.querySelector('.two input')?.value||50)));
+  if(rows.length!==6)return null;
+  const keys=['hp','atk','def','spa','spd','spe'];
+  const rawStats={}, boosts={};
+  rows.forEach((r,i)=>{
+   const base=Number(r.querySelector('.stat-base')?.value||0), sp=Number(r.querySelector('.stat-sp')?.value||0);
+   const core=Math.floor(((2*base+31)*level)/100);
+   const natureKey=panel.querySelector('.nature-select')?.value||'Serious';
+   const mod=i===0?1:(natureMods[natureKey]?.[i]||1);
+   rawStats[keys[i]]=i===0?core+level+10+sp:Math.floor((core+5+sp)*mod);
+   const sidePanel=document.querySelectorAll('.field-side')[sideIndex];
+   const boostBtn=sidePanel?.querySelector('[data-boost].active');
+   const fieldBoost=boostBtn&&i>0?Number(boostBtn.dataset.boost||0):0;
+   boosts[keys[i]]=i===0?0:Math.max(-6,Math.min(6,Number(r.querySelector('.stat-stage')?.value||0)+fieldBoost));
+  });
+  const stats={...rawStats};
+  const ability=toEnglishAbility(panel.querySelector('.ability-select')?.value||'');
+  const item=panel.querySelector('.item-select')?.value||'';
+  const nature=panel.querySelector('.nature-select')?.value||'Serious';
+  const hpText=panel.querySelector('.hp-current')?.textContent||'';
+  const current=Number((hpText.match(/^\s*(\d+)/)||[])[1]||stats.hp);
+  const statusSelect=[...panel.querySelectorAll('.field select')].find(el=>el.closest('.field')?.querySelector('label')?.textContent.trim()==='ESTADO');const status=statusMap[statusSelect?.value||'Sano']||'';
+  // En Champions, los tipos y estadísticas del catálogo propio son la fuente de verdad.
+  // El species genérico solo se utiliza como plantilla interna para el motor.
+  const championTypeMap={Normal:'Normal',Fuego:'Fire',Agua:'Water',Eléctrico:'Electric',Planta:'Grass',Hielo:'Ice',Lucha:'Fighting',Veneno:'Poison',Tierra:'Ground',Volador:'Flying',Psíquico:'Psychic',Bicho:'Bug',Roca:'Rock',Fantasma:'Ghost',Dragón:'Dragon',Siniestro:'Dark',Acero:'Steel',Hada:'Fairy'};
+  const types=(dexEntry?.types||[]).map(t=>championTypeMap[t]||t).filter(Boolean);
+  const mon=new C.Pokemon(gen,species,{level,ability,item,nature:'Serious',status,curHP:current});
+  mon.rawStats={...rawStats};mon.stats={...stats};mon.boosts={...boosts};mon.spValues=rows.map(r=>Number(r.querySelector('.stat-sp')?.value||0));mon.originalCurHP=Math.min(current,stats.hp);mon.types=types.length?types:mon.types;
+  return mon;
+ }
+ function getMoves(panel){return [...panel.querySelectorAll('.pokemon-moves .move')].map(row=>{
+  const name=row.querySelector('.move-name')?.value?.trim();if(!name)return null;
+  const meta=moveDex[name]||{};let move;
+  try{move=new C.Move(gen,name)}catch(e){console.warn('Movimiento no reconocido por el motor:',name,e);return null}
+  // El catálogo de Champions es la fuente de verdad: completa/sobrescribe los datos
+  // del dex genérico (algunos movimientos tienen categoría, tipo o potencia propios).
+  if(meta.bp!==undefined)move.bp=Number(meta.bp)||0;
+  else if(!move.bp&&Number(row.querySelector('.move-power')?.value)>0)move.bp=Number(row.querySelector('.move-power').value);
+  if(meta.type)move.type=meta.type;
+  if(meta.category)move.category=meta.category;
+  if(meta.priority!==undefined)move.priority=Number(meta.priority)||0;
+  if(meta.multihit!==undefined)move.hits=typeof meta.multihit==='number'?meta.multihit:move.hits;
+  return move;
+ });}
+ function pct(n,hp){return hp?((n/hp)*100):0}
+ function sideState(el){
+  const active=new Set([...el.querySelectorAll('[data-toggle].active')].map(b=>b.dataset.toggle));
+  return {spikes:Number(el.querySelector('[data-spikes].active')?.dataset.spikes||0),isSR:active.has('stealth-rock'),isReflect:active.has('reflect'),isLightScreen:active.has('light-screen'),isProtected:active.has('protect'),isSeeded:active.has('leech-seed'),isNightmared:active.has('nightmare'),isSaltCured:active.has('salt-cure'),isCharge:active.has('charge'),isFireBoost:active.has('flash-fire'),isHelpingHand:active.has('helping-hand'),isTailwind:active.has('tailwind'),isPowerTrick:active.has('power-trick'),isFriendGuard:active.has('friend-guard'),isAuroraVeil:active.has('aurora-veil'),isSwitching:active.has('switch-out')};
+ }
+ function makeField(attackingSide){
+  const mode=document.querySelector('[data-group="battle-mode"].active')?.textContent.trim()||'Singles';
+  const terrain=document.querySelector('[data-group="terrain"].active')?.textContent.trim();
+  const weather=document.querySelector('[data-group="weather"].active')?.textContent.trim();
+  const room=new Set([...document.querySelectorAll('[data-group="room"].active')].map(b=>b.textContent.trim()));
+  const left=sideState(document.querySelectorAll('.field-side')[0]),right=sideState(document.querySelectorAll('.field-side')[1]);
+  const attackerSide=attackingSide===0?left:right, defenderSide=attackingSide===0?right:left;
+  const terrainMap={Electric:'Electric',Grassy:'Grassy',Misty:'Misty','Psychic Terrain':'Psychic',Eléctrico:'Electric',Hierba:'Grassy',Niebla:'Misty','Campo Psíquico':'Psychic',Psíquico:'Psychic',Hada:'Misty'};
+  return new C.Field({gameType:mode,terrain:terrainMap[terrain],weather:!weather||weather==='None'||weather==='Ninguno'?undefined:({Sol:'Sun',Lluvia:'Rain','Tormenta de arena':'Sand',Nieve:'Snow'}[weather]||weather),isMagicRoom:room.has('Magic Room')||room.has('Zona Mágica'),isWonderRoom:room.has('Wonder Room')||room.has('Zona Extraña'),isGravity:!!document.querySelector('[data-group="gravity"].active'),attackerSide,defenderSide});
+ }
+ const summaries=[...document.querySelectorAll('.summary')], detail=document.getElementById('damage-detail');let selected=null, cache=[];
+ function calculate(){
+  const panels=[getPanel(0),getPanel(1)];if(!panels[0]||!panels[1])return;
+  // Vacía SIEMPRE la caché antes de validar: nunca se debe poder abrir el daño del Pokémon anterior.
+  cache=[[],[]];
+  const mons=panels.map((panel,i)=>getMon(panel,i));
+  if(!mons[0]||!mons[1]){
+   selected=null;
+   summaries.forEach(summary=>summary.querySelectorAll('.summaryline span:last-child').forEach(out=>out.textContent='—'));
+   renderEmpty('Selecciona dos Pokémon válidos para calcular el daño.');
+   return;
+  }
+  const moveLists=panels.map(getMoves);
+  for(let side=0;side<2;side++){
+   const attacker=mons[side],defender=mons[1-side],summary=summaries[side];
+   const lines=summary.querySelectorAll('.summaryline');
+   moveLists[side].forEach((move,i)=>{
+    const line=lines[i], label=line?.querySelector('.summary-move'), out=line?.querySelector('span:last-child');
+    if(!move){const typed=panels[side].querySelectorAll('.pokemon-moves .move-name')[i]?.value?.trim();if(out)out.textContent=typed?'No compatible con el motor':'—';return}
+    if(move.category==='Status'||!(Number(move.bp)>0)){if(out)out.textContent='Movimiento de estado';return}
+    let result,range,min,max,rolls,ko;try{
+      // Inmunidades de tipo: comprobarlas explícitamente con los tipos reales del catálogo Champions.
+      const typeImmunities={Psychic:['Dark'],Normal:['Ghost'],Fighting:['Ghost'],Electric:['Ground'],Ground:['Flying'],Poison:['Steel'],Ghost:['Normal'],Dragon:['Fairy']};
+      const ignoredBypass=['Mold Breaker','Teravolt','Turboblaze'];
+      const bypass=ignoredBypass.includes(attacker.ability);
+      const immune=!bypass && (typeImmunities[move.type]||[]).some(t=>defender.types?.includes(t));
+      if(immune){
+        range=[0,0];min=0;max=0;rolls=Array(16).fill(0);ko={text:'Inmune (0×)'};
+        result={range:()=>[0,0],damage:rolls,kochance:()=>ko};
+      } else {
+        result=C.calculateChampions(gen,attacker,defender,move,makeField(side));
+        range=result.range(); min=pct(range[0],defender.maxHP()); max=pct(range[1],defender.maxHP());
+        rolls=Array.isArray(result.damage)?result.damage.flat(Infinity):[result.damage]; ko=result.kochance();
+      }
+    }catch(e){console.warn('Damage calc',e);if(out)out.textContent='Error de cálculo';if(label){label.disabled=false;label.title=e?.message||'Error de cálculo';}return}
+
+    cache[side][i]={name:move.name,move,result,range,min,max,rolls,ko,attacker,defender,side};
+    if(out)out.textContent=`${min.toFixed(1)}–${max.toFixed(1)}% (${range[0]}–${range[1]} PS)`;
+    if(label){label.classList.toggle('selected',selected?.side===side&&selected?.index===i);label.disabled=false;}
+   });
+  }
+  if(selected&&cache[selected.side][selected.index])showDetail(selected.side,selected.index);else renderEmpty('Pulsa el nombre de un movimiento para ver sus 16 resultados de daño.');
+ }
+ function renderEmpty(t){detail.classList.remove('open');detail.textContent=t}
+ function showDetail(side,index){const x=cache[side]?.[index];if(!x)return;selected={side,index};summaries.forEach(s=>s.querySelectorAll('.summary-move').forEach(b=>b.classList.remove('selected')));summaries[side].querySelectorAll('.summary-move')[index]?.classList.add('selected');
+  const rolls=x.rolls.length===16?x.rolls:Array.from({length:16},(_,i)=>Math.floor(x.range[0]+(x.range[1]-x.range[0])*i/15));
+  const koText=x.ko?.text||'—';
+  const statName=x.move.category==='Physical'?'Atk':x.move.category==='Special'?'SpA':'—';
+  const atkStat=x.move.category==='Special'?x.attacker.rawStats.spa:x.attacker.rawStats.atk;
+  const atkStage=x.move.category==='Special'?x.attacker.boosts.spa:x.attacker.boosts.atk;
+  const atkLabel=atkStage?`${atkStat} (${atkStage>0?'+':''}${atkStage})`:String(atkStat);
+  const atkSP=x.attacker.spValues?.[x.move.category==='Special'?3:1]??0;
+  const defStat=x.move.category==='Physical'?x.defender.rawStats.def:x.defender.rawStats.spd;
+  const defName=x.move.category==='Physical'?'Def':'SpD';
+  const defStage=x.move.category==='Physical'?x.defender.boosts.def:x.defender.boosts.spd;
+  const defLabel=defStage?`${defStat} (${defStage>0?'+':''}${defStage})`:String(defStat);
+  const defHPsp=x.defender.spValues?.[0]??0, defSP=x.defender.spValues?.[x.move.category==='Physical'?2:4]??0;
+  const defenderSide=sideState(document.querySelectorAll('.field-side')[1-side]);
+  const maxHP=x.defender.maxHP();
+  const residual=[];
+  if(defenderSide.isSeeded) residual.push(`Drenadoras: ${Math.max(1,Math.floor(maxHP/8))} PS por turno (1/8)`);
+  if(defenderSide.isNightmared && ['slp','sleep','dormido'].includes(String(x.defender.status||'').toLowerCase())) residual.push(`Pesadilla: ${Math.max(1,Math.floor(maxHP/4))} PS por turno (1/4, si está dormido)`);
+  if(defenderSide.isSaltCured) { const extra=x.defender.types?.some(t=>['Water','Steel'].includes(t))?4:8; residual.push(`Salazón: ${Math.max(1,Math.floor(maxHP/extra))} PS por turno (${extra===4?'1/4':'1/8'})`); }
+  const residualHtml=residual.length?`<div class="damage-meta" style="margin-top:8px"><strong>Daño residual por turno (no incluido en el golpe):</strong><br>${residual.join('<br>')}</div>`:'';
+  detail.innerHTML=`<h3>${atkSP} ${statName} ${x.attacker.name} ${x.name} vs. ${defHPsp} HP / ${defSP} ${defName} ${x.defender.name}: ${x.range[0]}–${x.range[1]} (${x.min.toFixed(1)}–${x.max.toFixed(1)}%) — ${koText}</h3><div class="damage-meta">${x.move.type} · ${x.move.category==='Physical'?'Físico':x.move.category==='Special'?'Especial':'Estado'} · Potencia ${x.move.bp} · PS máximos del objetivo: ${maxHP}</div><div class="damage-meta" style="margin-top:5px"><strong>Posibles cantidades de daño:</strong> (${rolls.join(', ')})</div>${residualHtml}<div class="detail-save" style="margin-top:14px;padding:12px;border:2px solid #64763b;border-radius:9px;background:#202611"><strong style="display:block;color:#c9ff5c;margin-bottom:8px">¿Quieres conservar este enfrentamiento?</strong><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select id="detailSaveTeam" style="min-width:190px;padding:9px;background:#1c1c1d;color:#fff;border:1px solid #5c634d;border-radius:6px"><option value="">Selecciona un equipo…</option></select><button type="button" id="detailSaveBtn" style="padding:10px 14px;background:#42521c;color:#fff;border:1px solid #b0ff11;border-radius:7px;font-weight:900;cursor:pointer">＋ Guardar este cálculo</button><span id="detailSaveStatus" style="font-weight:800;color:#c9ff5c"></span></div></div>`;
+  detail.classList.add('open');
+ }
+ // Guardado de cálculos: almacena una instantánea independiente del Team Builder.
+ const SAVE_KEY='champions-saved-calculations-v1';
+ const teamStoreKey='champions-team-builder-v2';
+ const teamSelect=document.getElementById('saveCalcTeam'),saveBtn=document.getElementById('saveCalcBtn'),saveStatus=document.getElementById('saveCalcStatus');
+ function readTeams(){try{const d=JSON.parse(localStorage.getItem(teamStoreKey)||'null');return Array.isArray(d?.teams)?d.teams:[]}catch(e){return []}}
+ function refreshSaveTeams(){if(!teamSelect)return;const keep=teamSelect.value;const teams=readTeams();teamSelect.innerHTML='<option value="">Selecciona un equipo…</option>';teams.forEach((t,i)=>{const o=document.createElement('option');o.value=t.id||String(i);o.textContent=t.name||`Equipo ${i+1}`;teamSelect.appendChild(o)});if([...teamSelect.options].some(o=>o.value===keep))teamSelect.value=keep;}
+ refreshSaveTeams();window.addEventListener('focus',refreshSaveTeams);window.addEventListener('storage',refreshSaveTeams);
+ function fieldSnapshot(){
+  const panels=[getPanel(0),getPanel(1)];
+  const pokemon=panels.map((panel,i)=>{
+   const value=sel=>panel.querySelector(sel)?.value??'';
+   const rows=[...panel.querySelectorAll('.stats-table tbody tr')].map(r=>[...r.querySelectorAll('input,select')].map(x=>x.value));
+   const moves=[...panel.querySelectorAll('.pokemon-moves .move')].map(r=>[...r.querySelectorAll('input,select')].map(x=>x.value));
+   const fields=[...panel.querySelectorAll('.field')].map(f=>({label:f.querySelector('label')?.textContent?.trim()||'',value:[...f.querySelectorAll('input,select')].map(x=>x.value).join(' / ')}));
+   return {side:i===0?'Pokémon 1':'Pokémon 2',species:value('.pokemon-search'),item:value('.item-select'),ability:value('.ability-select'),nature:value('.nature-select'),fields,stats:rows,moves};
+  });
+  const active=[...document.querySelectorAll('.field-reference-mode .pill.active,.field-reference-row .pill.active,.field-side button.active,[data-group].active')].map(b=>({group:b.dataset.group||b.closest('.field-side')?.querySelector('.field-side-title')?.textContent?.trim()||'Campo',value:b.textContent.trim()}));
+  return {pokemon,activeFieldOptions:active,fieldButtons:[...document.querySelectorAll('.field-side')].map((el,i)=>({side:i,active:[...el.querySelectorAll('button.active')].map(b=>b.textContent.trim())}))};
+ }
+ function saveSelectedCalculation(){
+  if(!selected||!cache[selected.side]?.[selected.index]){saveStatus.textContent='Primero selecciona un movimiento calculado.';return}
+  const teamId=teamSelect.value;if(!teamId){saveStatus.textContent='Selecciona el equipo al que quieres asociarlo.';return}
+  const x=cache[selected.side][selected.index], attacker=x.attacker,defender=x.defender;
+  const team=readTeams().find((t,i)=>(t.id||String(i))===teamId);if(!team){saveStatus.textContent='No encuentro ese equipo. Actualiza la lista.';refreshSaveTeams();return}
+  const rollValues=Array.isArray(x.rolls)?x.rolls:[];
+  const record={id:(crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random())),teamId,teamName:team.name||'Equipo sin nombre',createdAt:new Date().toISOString(),attacker:{name:attacker.name,ability:attacker.ability,item:attacker.item,nature:attacker.nature,stats:attacker.rawStats,boosts:attacker.boosts,hp:attacker.maxHP()},defender:{name:defender.name,ability:defender.ability,item:defender.item,nature:defender.nature,stats:defender.rawStats,boosts:defender.boosts,hp:defender.maxHP()},move:{name:x.move.name,type:x.move.type,category:x.move.category,power:x.move.bp},result:{minDamage:x.range[0],maxDamage:x.range[1],minPercent:Number(x.min.toFixed(1)),maxPercent:Number(x.max.toFixed(1)),ko:x.ko?.text||'—',rolls:rollValues},configuration:fieldSnapshot()};
+  try{const saved=JSON.parse(localStorage.getItem(SAVE_KEY)||'[]');saved.push(record);localStorage.setItem(SAVE_KEY,JSON.stringify(saved));saveStatus.textContent='Cálculo guardado correctamente.';saveStatus.style.color='var(--green)';}
+  catch(e){saveStatus.textContent='No se pudo guardar. Comprueba el espacio del navegador.';saveStatus.style.color='var(--orange)';}
+ }
+ saveBtn?.addEventListener('click',saveSelectedCalculation);
+ function populateDetailTeam(){const target=document.getElementById('detailSaveTeam');if(!target)return;target.innerHTML=teamSelect.innerHTML;target.value=teamSelect.value;}
+ const detailSaveObserver=new MutationObserver(()=>{populateDetailTeam();const b=document.getElementById('detailSaveBtn');if(b&&!b.dataset.bound){b.dataset.bound='1';b.addEventListener('click',()=>{const pick=document.getElementById('detailSaveTeam');teamSelect.value=pick?.value||'';saveSelectedCalculation();const status=document.getElementById('detailSaveStatus');if(status)status.textContent=saveStatus.textContent;});}});
+ // Observar solo cambios directos del panel de detalle. Observar el subárbol provocaba
+ // un bucle infinito: populateDetailTeam() modifica el <select> y volvía a disparar
+ // el propio observer, congelando la página al seleccionar un movimiento.
+ detailSaveObserver.observe(detail,{childList:true,subtree:false});
+
+ // Los resúmenes son botones reales y mantienen su evento aunque se vuelva a calcular el daño.
+ summaries.forEach((summary,side)=>summary.querySelectorAll('.summary-move').forEach((button,index)=>{
+   button.type='button';
+   button.addEventListener('click',()=>{
+     try{
+       if(!cache[side]?.[index]) calculate();
+       if(cache[side]?.[index]) showDetail(side,index);
+       else { const typed=panels[side].querySelectorAll('.pokemon-moves .move-name')[index]?.value?.trim(); detail.textContent=typed?'El movimiento «'+typed+'» no ha podido calcularse. Comprueba que esté incluido en el catálogo de Champions y que ambos Pokémon sean compatibles con el motor.':'Selecciona un movimiento y dos Pokémon válidos para calcular el daño.'; detail.classList.add('open'); }
+     }catch(err){ console.error('Error al mostrar el daño:',err); detail.textContent='Error al calcular el daño: '+(err?.message||err); detail.classList.add('open'); }
+   });
+ }));
+ // Los campos normales recalculan al editarse, pero la búsqueda de Pokémon se procesa
+ // únicamente al confirmar una especie para evitar cálculos intermedios con sus stats anteriores.
+ document.querySelectorAll('.main-grid > .panel:not(.center-panel) input:not(.pokemon-search),.main-grid > .panel:not(.center-panel) select').forEach(el=>{
+  el.addEventListener('input',()=>{selected=null;calculate()});
+  el.addEventListener('change',()=>{selected=null;calculate()});
+ });
+ let recalcQueued=false;
+ const scheduleCalculate=()=>{
+  if(recalcQueued)return;
+  recalcQueued=true;
+  requestAnimationFrame(()=>{recalcQueued=false;selected=null;calculate()});
+ };
+ document.addEventListener('champions-pokemon-updated',scheduleCalculate);
+ document.addEventListener('champions-field-change',()=>{selected=null;calculate()});
+ document.querySelectorAll('.pokemon-search').forEach(el=>el.addEventListener('change',scheduleCalculate));
+ document.querySelectorAll('.move-name').forEach(el=>el.addEventListener('change',scheduleCalculate));
+ window.addEventListener('load',()=>setTimeout(calculate,100));
+})();
+</script>
+
+<script>
+(()=>{
+  const panels=[...document.querySelectorAll('.main-grid > .panel:not(.center-panel)')];
+  const scarfLabel='Choice Scarf';
+  function updateEffectiveSpeed(panel){
+    const row=panel.querySelectorAll('.stats-table tbody tr')[5]; if(!row)return;
+    const total=row.querySelector('.total'); if(!total)return;
+    // rawValue lo actualiza la fórmula de estadísticas cada vez que cambia
+    // especie, nivel, naturaleza, SP o etapa. Nunca tomar el valor visible,
+    // porque puede incluir ya el multiplicador del Pañuelo Elegido.
+    const base=Number(total.dataset.rawValue ?? total.textContent) || 0;
+    const item=panel.querySelector('.item-select')?.value||'';
+    const magicRoom=!!document.querySelector('[data-group="room"].active') && [...document.querySelectorAll('[data-group="room"].active')].some(b=>b.textContent.trim()==='Magic Room');
+    const sideIndex=panels.indexOf(panel);
+    const sideEl=document.querySelectorAll('.field-side')[sideIndex];
+    const tailwind=!!sideEl?.querySelector('[data-toggle="tailwind"].active');
+    const scarf=!magicRoom&&item===scarfLabel;
+    const effective=Math.floor(base*(tailwind?2:1)*(scarf?1.5:1));
+    const factors=[tailwind?'Viento Afín ×2':'',scarf?'Pañuelo Elegido ×1,5':''].filter(Boolean);
+    total.textContent=String(effective);
+    total.title=factors.length?`Velocidad efectiva: ${base} × ${factors.join(' × ')} = ${effective}`:`Velocidad calculada: ${base}`;
+    total.style.color=effective!==base?'#66d9a8':'';
+  }
+  panels.forEach(panel=>{
+    const row=panel.querySelectorAll('.stats-table tbody tr')[5];
+    panel.querySelectorAll('.stat-base,.stat-sp,.stat-stage,.nature-select,.item-select,.two input').forEach(el=>{
+      el.addEventListener('input',()=>{requestAnimationFrame(()=>updateEffectiveSpeed(panel));});
+      el.addEventListener('change',()=>{requestAnimationFrame(()=>updateEffectiveSpeed(panel));});
+    });
+    updateEffectiveSpeed(panel);
+  });
+  document.addEventListener('champions-field-change',()=>panels.forEach(updateEffectiveSpeed));
+})();
+</script>
+<script src="js/cx-shell.js"></script><script src="js/app-i18n.js"></script></body></html>

@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Pokémon Champions · Team Builder</title>
+<style>
+.team-analysis{margin-top:22px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 100% 0%,rgba(92,228,255,.13),transparent 38%),linear-gradient(145deg,#1e2025 0%,#17181c 72%);border-color:#3b3e44}.team-analysis:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#bcff36,#70e7ff)}.analysis-heading{display:flex;align-items:center;gap:12px}.analysis-emblem{width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:13px;background:linear-gradient(145deg,#353840,#272a30);border:1px solid #4b4e55;font-size:21px;box-shadow:inset 0 1px 0 #ffffff18}.analysis-title-wrap h2{font-size:18px;letter-spacing:-.02em}.analysis-kicker{display:block;color:var(--green);font-size:9px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;margin-bottom:3px}.analysis-intro{color:#c0bbb3;font-size:12px;line-height:1.55;margin:5px 0 16px 54px;max-width:760px}.analysis-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:15px 0 18px}.analysis-stat{position:relative;overflow:hidden;background:linear-gradient(145deg,#24262b,#181a1e);border:1px solid #3a3c42;border-radius:14px;padding:12px 13px;text-align:left;min-height:78px}.analysis-stat:after{content:"";position:absolute;right:-16px;bottom:-24px;width:65px;height:65px;border-radius:50%;background:currentColor;opacity:.055}.analysis-stat b{display:block;font-size:25px;line-height:1.15;font-weight:900;letter-spacing:-.04em;color:#f8f6f1;font-variant-numeric:tabular-nums}.analysis-stat b.bad{color:#ff8799}.analysis-stat b.good{color:#bbff34}.analysis-stat b.immune{color:#70e7ff}.analysis-stat span{display:block;margin-top:5px;color:#bcb7af;font-size:10px;font-weight:750;letter-spacing:.02em}.analysis-stat:nth-child(1){border-top:2px solid #f0788d}.analysis-stat:nth-child(2){border-top:2px solid #b3ff1b}.analysis-stat:nth-child(3){border-top:2px solid #70e7ff}.analysis-stat:nth-child(4){border-top:2px solid #a29b90}.analysis-table-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 9px}.analysis-table-head strong{font-size:12px;letter-spacing:.04em}.analysis-table-head span{font-size:10px;color:var(--muted)}.type-table-wrap{overflow-x:auto;border:1px solid #34373d;border-radius:14px;background:#141518;padding:5px}.type-table{width:100%;border-collapse:separate;border-spacing:0;font-size:12px;min-width:540px}.type-table th{color:#ada79d;font-size:9px;text-transform:uppercase;letter-spacing:.1em;padding:11px 8px;text-align:center;background:#1d1f23}.type-table th:first-child{text-align:left;padding-left:13px;border-radius:9px 0 0 9px}.type-table th:last-child{border-radius:0 9px 9px 0}.type-table td{padding:9px 8px;text-align:center;border-bottom:1px solid #24262a;color:#cac5bf;font-weight:750;font-variant-numeric:tabular-nums}.type-table tr:last-child td{border-bottom:0}.type-table tbody tr:hover td{background:#1f2126}.type-table td:first-child{text-align:left;padding-left:12px;width:25%}.type-table td:not(:first-child){width:15%}.type-chip{display:inline-flex;align-items:center;justify-content:center;min-width:74px;padding:5px 11px;border-radius:8px;font-size:10px;line-height:1;font-weight:900;letter-spacing:.02em;color:#141619;background:#ada79d;box-shadow:inset 0 1px 0 #ffffff55}.type-table .bad{color:#ff899b;background:#ff73851a}.type-table .good{color:#bbff34;background:#b2ff191a}.type-table .immune{color:#70e7ff;background:#6ce6ff1a}.type-table td:empty{color:#52545a}.analysis-warning{color:#bfbab2;font-size:10px;line-height:1.5;margin:10px 3px 0;padding-left:2px}.type-normal{background:#c5c6b8}.type-fuego{background:#ff9b65}.type-agua{background:#78baff}.type-electrico{background:#f6d96b}.type-planta{background:#83ce83}.type-hielo{background:#9be5ed}.type-lucha{background:#d88979}.type-veneno{background:#bd8bd0}.type-tierra{background:#d7b47a}.type-volador{background:#a9b8e9}.type-psiquico{background:#f18cb0}.type-bicho{background:#b7cc68}.type-roca{background:#c6b77a}.type-fantasma{background:#9b8bd0}.type-dragon{background:#8c9deb}.type-siniestro{background:#a99b91}.type-acero{background:#aebdca}.type-hada{background:#efafd5}@media(max-width:600px){.analysis-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.analysis-stat{padding:10px;min-height:72px}.analysis-stat b{font-size:22px}.analysis-intro{margin-left:0}.analysis-heading{align-items:flex-start}.analysis-table-head span{display:none}}
+
+:root{--bg:#0f1113;--panel:#191b1f;--panel2:#23252a;--line:#32343a;--text:#f9f7f3;--muted:#b3ada4;--green:#bbff32;--red:#ff7f91;--blue:#70e7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#292c33 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--panel2);color:var(--text);font-weight:650}button:hover{border-color:var(--green)}button.primary{background:var(--green);color:#151b09;border-color:transparent}button.ghost{background:transparent}
+input,select{width:100%;background:#141518;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 11px;outline:none;min-width:0}input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #70e7ff20}
+.app{max-width:1220px;margin:auto;padding:26px 18px 55px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#bdff3a,#6ce6ff);display:grid;place-items:center;color:#111215;font-size:25px;font-weight:900}.eyebrow{color:var(--green);font-size:11px;letter-spacing:.18em;font-weight:800}.title{font-size:clamp(23px,4vw,34px);font-weight:900;letter-spacing:-.04em;margin:1px 0}.sub,.muted{color:var(--muted);font-size:12px}.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr);gap:17px}.panel{background:linear-gradient(180deg,rgba(30,32,36,.97),rgba(23,24,28,.98));border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 16px 40px #0002}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.panel h2{font-size:17px;margin:0}.count{color:var(--muted);font-size:12px}.field{display:grid;gap:6px;margin-bottom:11px}.field label{font-size:11px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.07em}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.mon-card{position:relative;text-align:left;padding:9px;border:1px solid var(--line);border-radius:16px;background:#15161a;min-width:0}.mon-card.active{border:2px solid var(--green);background:#1d1f23;padding:8px}.mon-card .num{position:absolute;top:8px;left:9px;color:var(--muted);font-size:10px;font-weight:800}.mon-card img{display:block;width:100%;height:100px;object-fit:contain;background:transparent;filter:drop-shadow(0 8px 10px #0005)}.mon-name{display:block;font-weight:800;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mon-item{display:block;color:var(--muted);font-size:11px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list{display:grid;gap:7px}.list-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#15161a}.list-row img{width:48px;height:48px;object-fit:contain;background:transparent}.list-row .info{flex:1;min-width:0}.list-row small{display:block;color:var(--muted)}
+.tabs{display:flex;gap:7px;margin:0 0 13px}.tabs button{flex:1}.tabs button.active{border-color:var(--green);color:var(--green);background:#252b17}
+.picker{position:relative}.results{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 5px);max-height:340px;overflow:auto;background:#121316;border:1px solid #45484e;border-radius:13px;box-shadow:0 18px 35px #0008;padding:5px;display:none}.results.open{display:block}.result{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:7px;border:0;background:transparent;border-radius:9px}.result:hover{background:#24272c}.result img{width:48px;height:48px;object-fit:contain;background:transparent}.result strong{display:block}.result small{display:block;color:var(--muted);font-size:11px}
+.editor-top{display:flex;align-items:center;gap:14px;margin-bottom:15px}.editor-top img{width:100px;height:100px;object-fit:contain;background:transparent;border-radius:16px;border:0}.editor-top h3{margin:0 0 4px;font-size:22px}.editor-top p{margin:0;color:var(--muted);font-size:12px}
+.section-label{font-size:12px;font-weight:850;letter-spacing:.1em;color:var(--green);margin:18px 0 10px}.nature-effect{display:flex;gap:7px;flex-wrap:wrap;margin-top:3px}.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:800}.up{background:#283114;color:#c8ff59;border:1px solid #485529}.down{background:#421f2c;color:#ff9eaa;border:1px solid #713344}.neutral{background:#25272c;color:#cbc6c0;border:1px solid #3a3d42}
+.stats{display:grid;gap:10px}.stat-head{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}.stat-head strong{font-variant-numeric:tabular-nums}.stat-control{display:flex;align-items:center;gap:9px}.stat-control input[type=range]{padding:0;accent-color:var(--green);flex:1}.stat-control input[type=number]{width:60px;padding:6px;text-align:center}.bar{height:5px;border-radius:10px;background:#2c2e33;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#b1ff14,#70e7ff)}
+.total-row{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border-radius:12px;background:#15161a;margin-top:12px}.total-row strong{font-size:19px;color:var(--green);font-variant-numeric:tabular-nums}.moves{display:grid;grid-template-columns:1fr 1fr;gap:9px}.move-field{display:flex;align-items:center;gap:7px}.move-field b{font-size:11px;color:var(--muted);width:18px}
+.footer-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.note{font-size:11px;color:var(--muted);margin-top:12px}.status{min-height:20px;color:var(--green);font-size:12px;margin-top:9px}.reg-tag{border:1px solid #3c3f46;border-radius:99px;color:#cdc9c3;padding:5px 9px;font-size:11px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.app{padding:18px 12px 40px}.top{align-items:flex-start;flex-direction:column}}
+@media(max-width:430px){.cards{gap:7px}.mon-card{padding:7px}.mon-card img{height:80px}.moves,.two{grid-template-columns:1fr}.panel{padding:13px}}
+.champions-app-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.champions-app-nav a{display:inline-block;text-decoration:none;padding:9px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);font-weight:700}
+.champions-app-nav a.active{background:#252b17;border-color:var(--green);color:var(--green)}
+
+/* v11: aprovechar el ancho disponible sin deformar la interfaz */
+.app{width:100%;max-width:none;margin:0;padding:24px clamp(18px,2.5vw,48px) 56px}
+.layout{grid-template-columns:minmax(0,0.98fr) minmax(0,1.02fr);gap:clamp(16px,1.5vw,28px)}
+.panel{padding:clamp(18px,1.5vw,28px)}
+.cards{gap:clamp(10px,1vw,16px)}
+.mon-card{padding:clamp(10px,.9vw,16px)}
+.mon-card.active{padding:calc(clamp(10px,.9vw,16px) - 1px)}
+.mon-card img{height:clamp(110px,9vw,160px)}
+.editor-top img{width:clamp(100px,8vw,140px);height:clamp(100px,8vw,140px)}
+@media(min-width:1500px){.layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.panel{padding:26px 30px}}
+@media(max-width:850px){.app{padding:18px 12px 40px}.layout{grid-template-columns:1fr}}
+@media(max-width:430px){.mon-card img{height:80px}}
+
+/* v12: usar toda la pantalla, tanto a lo ancho como a lo alto */
+html, body { width:100%; min-height:100%; margin:0; }
+body { min-height:100vh; }
+.app { width:100% !important; max-width:none !important; min-height:100vh; margin:0 !important; padding:18px clamp(16px,2vw,36px) 18px !important; }
+.top, .champions-app-nav, .layout { width:100%; max-width:none !important; }
+.layout { min-height:calc(100vh - 150px); grid-template-columns:minmax(0, 1fr) minmax(0, 1fr) !important; align-items:stretch; gap:clamp(14px,1.2vw,24px); }
+.panel { min-width:0; min-height:calc(100vh - 170px); padding:clamp(18px,1.4vw,30px) !important; }
+@media (max-width:900px) { .layout { grid-template-columns:1fr !important; min-height:0; } .panel { min-height:0; } }
+
+
+/* v13: Team Builder compacto y equilibrado */
+.app { padding: clamp(12px,1.4vw,22px) clamp(14px,2.2vw,34px) 24px !important; }
+.top { margin-bottom: 14px !important; }
+.layout { grid-template-columns: minmax(340px, .88fr) minmax(0, 1.12fr) !important; align-items:start !important; gap: clamp(12px,1.2vw,20px) !important; min-height:0 !important; }
+.panel { min-height:0 !important; height:auto !important; padding: clamp(15px,1.35vw,22px) !important; border-radius:18px !important; }
+.panel-head { margin-bottom:10px !important; }
+.field { gap:5px !important; margin-bottom:9px !important; }
+input, select { padding:8px 10px !important; border-radius:9px !important; }
+.cards { gap:8px !important; }
+.mon-card { padding:7px !important; border-radius:13px !important; }
+.mon-card.active { padding:6px !important; }
+.mon-card img { height:clamp(72px,6.3vw,104px) !important; }
+.mon-name { font-size:13px !important; }
+.editor-top { gap:12px !important; margin-bottom:10px !important; }
+.editor-top img { width:clamp(72px,6.5vw,100px) !important; height:clamp(72px,6.5vw,100px) !important; }
+.editor-top h3 { font-size:20px !important; }
+.section-label { margin:12px 0 7px !important; }
+.stats { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap:7px 12px !important; }
+.stat-control { gap:6px !important; }
+.stat-control input[type=number] { width:52px !important; }
+.total-row { margin-top:9px !important; padding:9px 11px !important; }
+.total-row strong { font-size:17px !important; }
+.moves { gap:7px !important; }
+.moves input { min-width:0 !important; }
+.footer-actions { margin-top:11px !important; }
+.note { margin-top:8px !important; }
+@media (min-width:1450px) {
+  .layout { grid-template-columns:minmax(380px,.82fr) minmax(0,1.18fr) !important; }
+  .cards { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (max-width:900px) {
+  .layout { grid-template-columns:1fr !important; }
+  .stats { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+}
+@media (max-width:520px) {
+  .stats { grid-template-columns:1fr !important; }
+  .top { align-items:flex-start !important; flex-direction:column !important; }
+}
+
+
+/* v14 — Rediseño visual profesional del Team Builder */
+:root{
+ --bg:#0b0c0e;--panel:#16171a;--panel2:#1d1f23;--line:#2b2d32;
+ --text:#f7f5f1;--muted:#a8a197;--green:#b8ff29;--red:#ff788b;--blue:#70e7ff;
+}
+body{background:radial-gradient(ellipse at 50% -18%,#282a30 0,transparent 46%),linear-gradient(180deg,#0f1113 0%,#0b0c0e 70%);color:var(--text);font-size:14px}
+.app{padding:22px clamp(18px,2.4vw,42px) 30px!important;max-width:1920px!important;margin:0 auto!important}
+.top{padding:4px 2px 18px;border-bottom:1px solid #2b2d32;margin-bottom:20px!important}
+.logo{width:54px;height:54px;border-radius:17px;background:linear-gradient(145deg,#baff2f,#70e7ff);box-shadow:0 8px 26px #b7ff2725;font-size:27px}
+.eyebrow{letter-spacing:.22em;font-size:10px;color:#beff3b}
+.title{font-size:clamp(25px,2.4vw,34px);letter-spacing:-.055em;font-weight:850}
+.sub{font-size:12px;color:#b1aaa1}
+.reg-tag{background:#202514;border-color:#434e29;color:#c9ff5c;padding:7px 12px;font-weight:700}
+button{border-radius:10px;padding:9px 13px;background:#212327;border-color:#37393f;transition:background .16s,border-color .16s,transform .16s}
+button:hover{border-color:#b7ff26;background:#282a2f;transform:translateY(-1px)}
+button.primary{background:linear-gradient(135deg,#bcff37,#adff0a);color:#151b09;box-shadow:0 5px 16px #b0ff1322}
+input,select{background:#101114;border:1px solid #303237;border-radius:9px;color:#f8f6f3;padding:9px 11px}
+input:focus,select:focus{border-color:#b6ff25;box-shadow:0 0 0 3px #b6ff2518}
+.layout{grid-template-columns:minmax(350px,.88fr) minmax(0,1.12fr)!important;gap:18px!important;align-items:start!important}
+.panel{background:linear-gradient(155deg,rgba(26,27,31,.98),rgba(19,20,23,.99));border:1px solid #303237;border-radius:17px;padding:20px!important;box-shadow:0 18px 48px #0003,inset 0 1px #ffffff08}
+.panel-head{padding-bottom:13px;border-bottom:1px solid #2d2f34;margin-bottom:15px!important}
+.panel h2{font-size:16px;font-weight:800;letter-spacing:-.02em}
+.count{background:#212227;border:1px solid #35373c;padding:5px 9px;border-radius:20px;color:#c8c4be;font-weight:700}
+.field{gap:6px;margin-bottom:12px!important}
+.field label{font-size:10px;letter-spacing:.09em;color:#b9b4ac}
+.tabs{padding:4px;background:#101114;border:1px solid #2c2e33;border-radius:12px;gap:4px}
+.tabs button{border:0;background:transparent;color:#b0aaa0;border-radius:8px;padding:8px}
+.tabs button.active{background:#2c331c;color:#c8ff59;box-shadow:inset 0 0 0 1px #505d32}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px!important}
+.mon-card{background:linear-gradient(160deg,#1c1e22,#15171a);border:1px solid #313338;border-radius:14px;padding:9px!important;box-shadow:inset 0 1px #ffffff06;transition:all .16s}
+.mon-card:hover{border-color:#adff0a;background:#202226;transform:translateY(-2px)}
+.mon-card.active{background:linear-gradient(155deg,#2a3218,#1d1f23);border:1px solid #b8ff29;box-shadow:0 0 0 2px #b8ff291b,0 8px 22px #0002;padding:8px!important}
+.mon-card img{height:clamp(78px,7vw,112px)!important;filter:drop-shadow(0 7px 9px #0007)}
+.mon-card .num{background:#2c2e33;color:#d0ccc7;padding:3px 6px;border-radius:6px;top:7px;left:7px}
+.mon-name{font-size:13px;font-weight:800;margin-top:3px}
+.mon-item{font-size:10px;color:#a9a298}
+.list-row{background:#17181c;border:1px solid #2f3135;border-radius:12px;padding:8px 10px}
+.list-row:hover{background:#1f2126}
+.editor-top{background:linear-gradient(110deg,#1b1d21,#1e2024);border:1px solid #303237;border-radius:14px;padding:10px 14px;margin-bottom:14px!important}
+.editor-top img{width:92px!important;height:92px!important}
+.editor-top h3{font-size:21px;font-weight:850;letter-spacing:-.035em}
+.section-label{font-size:10px;letter-spacing:.14em;color:#bdff38;margin:15px 0 8px!important}
+.nature-effect{margin-top:7px}
+.pill{padding:5px 9px;font-size:10px}
+.stats{gap:9px 14px!important}
+.stats>div{background:#141518;border:1px solid #2c2e33;border-radius:11px;padding:9px 10px}
+.stat-head{font-size:11px;color:#d0cdc7}
+.stat-control input[type=range]{accent-color:#b7ff28}
+.stat-control input[type=number]{background:#1c1e23;border-color:#393c42;border-radius:7px;width:50px}
+.bar{height:5px;background:#2c2e33;margin-top:7px}
+.bar i{background:linear-gradient(90deg,#adff0a,#70e7ff);border-radius:10px}
+.total-row{background:linear-gradient(90deg,#242c13,#191b1f);border:1px solid #404a28;border-radius:11px;padding:10px 12px}
+.total-row strong{color:#c7ff56}
+.moves{gap:8px}
+.move-field{background:#141518;border:1px solid #2e3035;border-radius:9px;padding:5px 8px}
+.move-field input{border:0;background:transparent;padding:5px 3px;box-shadow:none!important}
+.footer-actions{gap:8px;margin-top:13px!important}
+.note{line-height:1.55;color:#a8a196}
+.status{color:#c2ff49}
+.results{background:#121316;border-color:#404349;border-radius:12px}
+.result:hover{background:#24262b}
+@media(min-width:1500px){.layout{grid-template-columns:minmax(410px,.88fr) minmax(0,1.12fr)!important}.panel{padding:22px 24px!important}}
+@media(max-width:900px){.layout{grid-template-columns:1fr!important}.panel{padding:16px!important}}
+@media(max-width:520px){.app{padding:12px!important}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.top-actions{width:100%}.top-actions button{flex:1}}
+
+
+/* v17 navigation drawer */
+.menu-wrap{position:relative;z-index:1000}.menu-button{width:46px;height:42px;border-radius:11px;background:#1f2126;border:1px solid #3f4248;color:#f9f7f3;font-size:23px;display:grid;place-items:center}.menu-drawer{display:none;position:absolute;right:0;top:50px;width:245px;padding:9px;background:#181a1d;border:1px solid #3b3d44;border-radius:14px;box-shadow:0 18px 45px #0009}.menu-drawer.open{display:grid;gap:6px}.menu-drawer a{display:flex;align-items:center;gap:10px;padding:12px;border-radius:9px;text-decoration:none;color:#f9f7f3;background:#212328;font-weight:750}.menu-drawer a:hover,.menu-drawer a.active{background:#293118;color:#c2ff48}.menu-drawer small{display:block;color:#b3ada4;font-weight:400;font-size:10px}.top{position:relative;display:grid;grid-template-columns:minmax(220px,1fr) auto auto;align-items:center;gap:14px}.top-actions{justify-content:flex-end;align-items:center}.menu-wrap{justify-self:end}.menu-button{flex:0 0 46px;min-width:46px;min-height:42px;position:relative;z-index:1001}.menu-drawer{z-index:1002}@media(max-width:850px){.top{grid-template-columns:1fr auto}.top-actions{grid-column:1/-1;grid-row:2;justify-content:flex-start}.menu-wrap{grid-column:2;grid-row:1}}
+
+/* Navegación principal siempre visible */
+@media(max-width:600px){}
+
+.menu-drawer{max-height:min(80vh,520px);overflow-y:auto;z-index:2000}
+.menu-drawer a{display:flex;align-items:center;gap:10px;min-height:48px}
+.menu-drawer .menu-icon{flex:0 0 22px;text-align:center}
+
+/* Mejoras reales del Team Builder */
+.stat-preview{margin:14px 0 16px;padding:14px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#181a1e,#202226)}
+.stat-preview-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+.stat-preview-head strong{font-size:14px}.stat-preview-head small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.stat-preview-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(210px,.95fr);gap:14px;align-items:center}
+.stat-preview-rows{display:grid;gap:8px}.stat-preview-row{display:grid;grid-template-columns:78px minmax(60px,1fr) 48px;gap:8px;align-items:center;font-size:11px}
+.stat-preview-row .name{color:#d5d1cc;font-weight:700}.stat-preview-row .vals{text-align:right;font-weight:850;font-variant-numeric:tabular-nums;color:#faf9f6}.stat-preview-row .vals small{display:block;font-size:9px;color:#ada69c;font-weight:500}
+.stat-preview-track{height:8px;border-radius:20px;background:#2c2e33;overflow:hidden}.stat-preview-track i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#6be6ff,#bd8aff)}
+.stat-radar{width:100%;max-width:290px;margin:auto}.stat-radar svg{display:block;width:100%;height:auto;overflow:visible}.stat-radar text{font-size:9px;fill:#eee9e0}
+.stat-preview-note{font-size:10px;color:var(--muted);margin-top:10px}
+.ability-picker,.move-picker{position:relative;min-width:0}.ability-results,.move-results{display:none;position:absolute;z-index:60;top:calc(100% + 3px);left:0;right:0;max-height:230px;overflow:auto;background:#17181c;border:1px solid #4f5259;border-radius:12px;padding:5px;box-shadow:0 12px 30px #0009}
+.ability-results.open,.move-results.open{display:block}.ability-result,.move-result{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;background:transparent;border:0;border-radius:8px;padding:9px 10px;color:var(--text);cursor:pointer}.ability-result:hover,.move-result:hover{background:#2f3239}.ability-result small,.move-result small{color:#b1aaa1;font-size:10px}
+.move-field{position:relative}.team-danger{border-color:#9c4a60!important;color:#ff9eae!important;background:#351d2b!important}.team-danger:hover{background:#522536!important}
+@media(max-width:600px){.stat-preview-layout{grid-template-columns:1fr}.stat-radar{max-width:255px}.stat-preview-row{grid-template-columns:72px minmax(50px,1fr) 44px}}
+
+
+/* v18 — diseño compacto a pantalla completa con colores originales */
+html,body{height:100%;min-height:0;margin:0}
+body{overflow:hidden;min-height:0}
+.app{height:100vh;height:100dvh;min-height:0;max-width:none!important;width:100%!important;margin:0!important;padding:10px clamp(12px,1.35vw,22px)!important;display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(132px,auto) minmax(0,1fr) auto;grid-template-areas:"top" "roster" "work" "analysis";gap:9px;overflow:hidden}
+.top{grid-area:top;min-height:58px;margin:0!important;padding:2px 0 8px!important;display:grid;grid-template-columns:minmax(220px,1fr) auto auto;gap:10px;align-items:center}
+.top .brand{min-width:0}.top .title{font-size:clamp(23px,2vw,30px)}.top .sub{font-size:11px}
+.top-actions{display:flex;gap:7px;align-items:center;justify-content:flex-end;flex-wrap:nowrap;min-width:0}
+.top-actions button{white-space:nowrap;padding:9px 11px;font-size:12px}
+.builder-layout.layout{display:contents!important}
+.roster-panel{grid-area:roster;min-height:0!important;height:auto!important;padding:10px 12px!important;display:grid;grid-template-columns:minmax(185px,230px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:5px 13px;overflow:visible}
+.roster-panel .panel-head{grid-column:1;grid-row:1;margin:0!important;padding:0 0 4px!important;border:0!important;align-self:center}
+.team-meta-row{grid-column:1;grid-row:2;display:grid;grid-template-columns:1fr;grid-template-rows:auto auto auto;gap:4px;min-width:0}
+.team-meta-row .field{margin:0!important;gap:3px!important}.team-meta-row label{font-size:9px!important}.team-meta-row input,.team-meta-row select{padding:6px 8px!important;font-size:11px}
+.team-meta-actions{display:flex;gap:6px}.team-meta-actions button{font-size:10px;padding:5px 8px;flex:1}
+.roster-panel .tabs{display:none!important}
+#roster{grid-column:2;grid-row:1 / span 2;min-width:0;min-height:0;display:flex;align-items:center}
+.cards{width:100%;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px!important}
+.mon-card{min-width:0;min-height:0;padding:5px!important;display:flex;align-items:center;justify-content:center;gap:2px}
+.mon-card img{height:clamp(52px,6.1vh,68px)!important;width:100%;object-fit:contain}
+.mon-name{font-size:clamp(10px,.8vw,12px)!important;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+.mon-card .num{top:5px;left:5px;font-size:10px;padding:2px 5px}
+.builder-workspace{grid-area:work;min-height:0!important;height:100%;display:grid!important;grid-template-columns:minmax(285px,.34fr) minmax(0,.66fr)!important;gap:9px!important;align-items:stretch!important;overflow:hidden}
+.config-panel,.stats-panel{height:100%!important;min-height:0!important;max-height:100%;overflow:hidden;padding:12px 14px!important}
+.config-panel .panel-head,.stats-panel .panel-head{margin:0 0 8px!important;padding:0 0 7px!important}
+.config-panel .field{margin-bottom:6px!important;gap:3px!important}.config-panel .field label{font-size:9px!important}
+.config-panel input,.config-panel select{padding:6px 8px!important;font-size:11px!important}
+.config-panel .two{grid-template-columns:1fr!important;gap:4px!important}
+.config-panel .nature-effect{margin-top:3px!important}
+.config-panel .section-label{margin:7px 0 5px!important}
+.config-panel .moves{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}
+.config-panel .move-field{padding:3px 6px!important;gap:4px!important}
+.config-panel .move-field b{font-size:10px!important}
+.config-panel .move-field input{padding:4px!important;font-size:10px!important}
+.config-panel .footer-actions{margin-top:6px!important}
+.config-panel .status{min-height:12px;margin:3px 0 0!important;font-size:10px}
+.stats-panel{display:grid!important;grid-template-columns:clamp(84px,8vw,112px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:7px 10px}
+.stats-panel>.panel-head{grid-column:1/-1;grid-row:1}
+.stats-panel>.editor-top{grid-column:1;grid-row:2;margin:0!important;padding:4px 2px!important;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-width:0;min-height:0;background:transparent;border:0}
+.stats-panel .editor-top img{width:clamp(72px,6vw,104px)!important;height:clamp(72px,6vw,104px)!important;object-fit:contain}
+.stats-panel .editor-top h3{font-size:clamp(12px,1vw,16px)!important;line-height:1.15;overflow-wrap:anywhere}
+.stats-panel .editor-top p{font-size:9px!important;line-height:1.25;margin:3px 0 0!important}
+.stats-panel>.detail-grid{grid-column:2;grid-row:2;min-height:0;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(190px,.62fr)!important;gap:8px!important;align-items:stretch}
+.stat-preview{margin:0!important;padding:8px!important;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.stat-preview-head{margin-bottom:5px!important}.stat-preview-head strong{font-size:11px!important}.stat-preview-head small{font-size:8px!important}
+.stat-preview-layout{grid-template-columns:minmax(0,1fr) minmax(150px,.8fr)!important;gap:5px!important;min-height:0}
+.stat-preview-rows{gap:4px!important}.stat-preview-row{grid-template-columns:64px minmax(36px,1fr) 42px!important;gap:5px!important;font-size:9px!important}.stat-preview-row .vals small{font-size:7px!important}.stat-preview-track{height:6px!important}
+.stat-radar{max-width:230px!important;max-height:100%;overflow:visible}
+.stat-preview-note{display:none!important}
+.sp-distribution-panel{min-width:0;min-height:0;overflow:hidden;padding:8px!important;border:1px solid var(--line);border-radius:13px;background:#141518;display:flex;flex-direction:column;justify-content:center}
+.sp-distribution-panel .section-label{margin:0 0 3px!important;font-size:9px!important}.sp-distribution-panel .sub{font-size:8px!important;margin-bottom:4px}
+.stats{display:grid!important;grid-template-columns:1fr!important;gap:3px!important;min-height:0}
+.stats>div{padding:4px 6px!important;border-radius:7px!important;background:transparent!important;border:0!important}
+.stat-head{font-size:9px!important;margin-bottom:2px!important}.stat-control{gap:4px!important}.stat-control input[type=range]{height:12px!important}.stat-control input[type=number]{width:40px!important;padding:3px!important;font-size:9px!important}
+.bar{height:3px!important;margin-top:3px!important}
+.total-row{margin-top:4px!important;padding:5px 7px!important;font-size:9px!important}.total-row strong{font-size:12px!important}
+.team-analysis{grid-area:analysis;margin:0!important;min-height:0!important;padding:8px 12px!important;overflow:hidden}
+.team-analysis .panel-head{margin:0 0 6px!important;padding:0 0 5px!important;border:0!important}.team-analysis .panel-head h2{font-size:13px!important}.team-analysis .analysis-heading{gap:7px!important}.team-analysis .analysis-emblem{width:28px!important;height:28px!important}.team-analysis .analysis-title-wrap small{display:block;color:var(--muted);font-size:8px}.team-analysis .count{font-size:8px}
+.compact-analysis{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px!important;margin:0!important}
+.analysis-card{min-width:0;display:flex;flex-direction:column;gap:3px;padding:7px 9px;border-radius:10px;border:1px solid var(--line);background:#16171b}
+.analysis-card-heading{display:flex;align-items:center;gap:6px;font-size:11px}.analysis-card-icon{font-size:13px}.analysis-card-types{font-size:9px;color:#eae4d9;line-height:1.25;overflow-wrap:anywhere}
+.analysis-card.resist{border-color:#515e32;background:#1f2512}.analysis-card.resist .analysis-card-heading{color:#c6ff53}
+.analysis-card.weak{border-color:#7e3e4c;background:#301c28}.analysis-card.weak .analysis-card-heading{color:#ff9eaa}
+.analysis-card.immune{border-color:#484c57;background:#1f2126}.analysis-card.immune .analysis-card-heading{color:#70e7ff}
+.analysis-warning{margin:3px 0 0!important;font-size:8px!important;line-height:1.2}
+.analysis-intro,.analysis-table-head,.type-table-wrap{display:none!important}
+.item-selected{display:flex;align-items:center;gap:6px;min-height:23px;margin-top:3px;padding:2px 6px;border-radius:7px;background:#15171a;border:1px solid #2c2e33;font-size:10px;color:#eae4d9}
+.item-selected img{width:24px;height:24px;object-fit:contain}.item-selected.empty{color:var(--muted)}
+.ability-role{display:inline-flex!important;padding:3px 6px;border-radius:99px;background:#2b321a;color:#c9ff5c!important;font-size:8px!important;white-space:nowrap}
+.ability-result{padding:6px 8px!important;font-size:11px}
+.showdown-dialog{width:min(720px,92vw);max-width:720px;border:1px solid #41444b;border-radius:16px;padding:0;background:#17191c;color:var(--text);box-shadow:0 24px 70px #000b}
+.showdown-dialog::backdrop{background:#08090ab8;backdrop-filter:blur(4px)}
+.showdown-dialog-panel{padding:18px}.showdown-dialog .panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.showdown-dialog .panel-head p{margin:3px 0 0;color:var(--muted);font-size:11px}
+#showdownText{display:block;width:100%;height:min(48vh,420px);resize:vertical;white-space:pre;font:12px/1.5 ui-monospace,Consolas,monospace}
+.showdown-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:10px}.showdown-spacer{flex:1}
+@media(max-height:790px) and (min-width:901px){body{overflow:auto}.app{height:auto;min-height:100vh;grid-template-rows:auto auto minmax(420px,1fr) auto;overflow:visible}.builder-workspace{min-height:420px}.stats-panel,.config-panel{overflow:visible}}
+@media(max-width:900px){body{overflow:auto}.app{height:auto;min-height:100vh;display:flex!important;flex-direction:column;overflow:visible}.builder-layout.layout{display:block!important}.roster-panel{display:block!important}.team-meta-row{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto}.team-meta-actions{grid-column:1/-1}.cards{grid-template-columns:repeat(3,minmax(0,1fr))!important}.builder-workspace{grid-template-columns:1fr!important;height:auto}.stats-panel{display:block!important}.stats-panel>.editor-top{display:flex;flex-direction:row}.stats-panel>.detail-grid{display:grid!important;grid-template-columns:1fr!important}.team-analysis{height:auto}.compact-analysis{grid-template-columns:1fr!important}}
+@media(max-width:560px){.top{display:flex!important;flex-wrap:wrap}.top-actions{width:100%;flex-wrap:wrap}.top-actions button{flex:1}.cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}.team-meta-row{grid-template-columns:1fr}.config-panel .two{grid-template-columns:1fr!important}.config-panel .moves{grid-template-columns:1fr!important}}
+
+
+/* Ajuste de lectura: barras = estadísticas base; radar = estadísticas finales con SP/naturaleza. */
+.stat-preview-head small{max-width:620px;line-height:1.35!important}
+.stats-panel .stat-preview-layout{grid-template-columns:minmax(0,.78fr) minmax(210px,1.22fr)!important;gap:8px!important}
+.stats-panel .stat-preview-row{grid-template-columns:72px minmax(38px,1fr) 38px!important;gap:6px!important}
+.stats-panel .stat-preview-row .vals{font-size:11px!important}
+.stats-panel .stat-radar{width:100%!important;max-width:340px!important;min-width:0!important;margin:auto!important}
+.stats-panel .stat-radar svg{width:100%!important;height:auto!important;display:block!important;overflow:visible!important}
+.stats-panel .stat-radar text{font-size:11px!important;fill:#eee9e0!important}
+@media(max-width:900px){.stats-panel .stat-preview-layout{grid-template-columns:minmax(0,1fr)!important}.stats-panel .stat-radar{max-width:360px!important}}
+
+
+/* Análisis de tipos: permite distinguir debilidades individuales y cobertura del equipo. */
+.analysis-mode-switch{display:flex;align-items:center;gap:4px;padding:3px;border:1px solid var(--line);border-radius:10px;background:#141518;flex:none}
+.analysis-mode-switch button{padding:5px 9px!important;border-radius:7px!important;font-size:9px!important;line-height:1.15!important;white-space:nowrap!important;background:transparent!important;color:var(--muted)!important;border-color:transparent!important}
+.analysis-mode-switch button.active{background:#293118!important;color:#c2ff48!important;border-color:#5b6b35!important}
+@media(max-width:600px){.analysis-mode-switch button{font-size:8px!important;padding:5px 6px!important}}
+
+</style>
+
+<style id="team-builder-layout-fix">
+/* Layout estable de una sola pantalla: colores originales azul/verde. */
+html, body { width:100%; height:100%; min-height:0; margin:0; }
+body { overflow:hidden; }
+.app {
+  width:100%!important; max-width:none!important; height:100vh!important; height:100dvh!important;
+  min-height:0!important; margin:0!important; padding:10px 16px 10px!important;
+  display:grid!important; grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto minmax(0,1fr) auto!important;
+  grid-template-areas:none!important; gap:9px!important; overflow:hidden!important;
+}
+.top {
+  grid-area:auto!important; min-width:0; min-height:62px; margin:0!important; padding:0 2px 6px!important;
+  display:grid!important; grid-template-columns:minmax(250px,1fr) auto auto!important;
+  align-items:center!important; gap:12px!important;
+}
+.top .brand { min-width:0; }
+.top .logo { flex:0 0 48px; }
+.top .title { font-size:clamp(23px,2vw,30px)!important; line-height:1.05; }
+.top .sub { font-size:11px!important; margin-top:3px; }
+.top-actions { display:flex!important; justify-content:flex-end; align-items:center; flex-wrap:nowrap!important; gap:7px!important; min-width:0; }
+.top-actions button { padding:9px 11px!important; font-size:11px!important; white-space:nowrap; }
+.menu-wrap { justify-self:end; }
+.menu-button { min-width:42px; min-height:40px; }
+
+/* Wrapper con dos filas reales. No se usa display:contents para evitar que los paneles se solapen. */
+.builder-layout.layout {
+  display:grid!important; grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto minmax(0,1fr)!important; gap:9px!important;
+  min-width:0!important; min-height:0!important; height:100%!important; overflow:hidden!important;
+  align-items:stretch!important;
+}
+.roster-panel {
+  grid-area:auto!important; width:100%!important; min-width:0!important; min-height:0!important;
+  height:auto!important; margin:0!important; padding:9px 12px 10px!important;
+  display:grid!important; grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto auto minmax(0,1fr)!important; gap:6px!important; overflow:hidden!important;
+}
+.roster-panel>.panel-head { grid-column:1!important; grid-row:1!important; margin:0!important; padding:0 0 3px!important; }
+.roster-panel>.panel-head h2 { font-size:14px!important; }
+.team-meta-row {
+  grid-column:1!important; grid-row:2!important; min-width:0!important;
+  display:grid!important; grid-template-columns:minmax(160px,220px) minmax(160px,220px) auto!important;
+  align-items:end!important; gap:8px!important;
+}
+.team-meta-row .field { min-width:0; margin:0!important; gap:3px!important; }
+.team-meta-row label { font-size:9px!important; }
+.team-meta-row input, .team-meta-row select { min-width:0; padding:6px 9px!important; font-size:11px!important; height:32px; }
+.team-meta-actions { display:flex!important; align-items:center; justify-content:flex-start; gap:6px!important; min-width:0; }
+.team-meta-actions button { padding:6px 10px!important; font-size:10px!important; white-space:nowrap; }
+.roster-panel .tabs { display:none!important; }
+#roster { grid-column:1!important; grid-row:3!important; min-width:0!important; min-height:0!important; width:100%!important; overflow:hidden!important; display:block!important; }
+#roster .cards { width:100%!important; height:100%; display:grid!important; grid-template-columns:repeat(6,minmax(0,1fr))!important; gap:9px!important; }
+#roster .mon-card {
+  min-width:0!important; min-height:0!important; height:100%; padding:5px 7px!important;
+  display:flex!important; flex-direction:column!important; align-items:center!important; justify-content:center!important;
+  gap:3px!important; overflow:hidden!important; text-align:center!important;
+}
+#roster .mon-card img { width:100%!important; height:clamp(48px,6.1vh,70px)!important; min-height:0!important; object-fit:contain!important; }
+#roster .mon-card .num { top:5px!important; left:6px!important; font-size:10px!important; }
+#roster .mon-card .mon-name { width:100%; font-size:clamp(10px,.82vw,12px)!important; line-height:1.12!important; white-space:normal!important; overflow-wrap:anywhere!important; text-align:center!important; }
+.mon-types { display:flex; flex-wrap:wrap; justify-content:center; gap:4px; max-width:100%; }
+.mon-types .type-chip { min-width:0!important; font-size:8px!important; padding:4px 7px!important; border-radius:999px!important; }
+
+.builder-workspace {
+  grid-area:auto!important; min-width:0!important; min-height:0!important; height:100%!important;
+  display:grid!important; grid-template-columns:minmax(300px,350px) minmax(0,1fr)!important;
+  align-items:stretch!important; gap:9px!important; overflow:hidden!important;
+}
+.builder-workspace>.panel {
+  min-width:0!important; min-height:0!important; max-height:100%!important; height:100%!important;
+  margin:0!important; padding:11px 13px!important; overflow:hidden!important;
+}
+.config-panel { display:flex!important; flex-direction:column!important; }
+.config-panel .panel-head, .stats-panel .panel-head { margin:0 0 7px!important; padding:0 0 6px!important; }
+.config-panel .panel-head h2, .stats-panel .panel-head h2 { font-size:14px!important; }
+.config-panel .field { margin:0 0 6px!important; gap:3px!important; }
+.config-panel .field label { font-size:9px!important; }
+.config-panel input, .config-panel select { min-width:0!important; padding:6px 8px!important; font-size:11px!important; height:31px; }
+.config-panel .two { display:grid!important; grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important; gap:7px!important; }
+.config-panel .item-selected { min-height:20px!important; margin-top:2px!important; padding:1px 5px!important; font-size:9px!important; }
+.config-panel .item-selected img { width:19px!important; height:19px!important; }
+.config-panel .nature-effect { margin:2px 0 0!important; gap:5px!important; }
+.config-panel .nature-effect .pill { font-size:9px!important; padding:3px 6px!important; }
+.config-panel .section-label { margin:7px 0 5px!important; font-size:10px!important; }
+.config-panel .moves { display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:5px!important; min-height:0; }
+.config-panel .move-field { min-width:0!important; margin:0!important; display:flex!important; align-items:center!important; gap:4px!important; padding:3px 5px!important; border:1px solid var(--line)!important; border-radius:9px!important; background:#15161a!important; }
+.config-panel .move-field b { flex:0 0 14px; font-size:9px!important; }
+.config-panel .move-field input { width:100%!important; min-width:0!important; padding:4px 5px!important; height:27px!important; font-size:10px!important; }
+.config-panel .footer-actions { margin-top:auto!important; padding-top:6px!important; }
+.config-panel .footer-actions button { padding:6px 8px!important; font-size:10px!important; }
+.config-panel .status { min-height:12px!important; margin:2px 0 0!important; font-size:9px!important; }
+
+.stats-panel {
+  display:grid!important; grid-template-columns:clamp(92px,9vw,124px) minmax(0,1fr)!important;
+  grid-template-rows:auto minmax(0,1fr)!important; gap:6px 10px!important;
+}
+.stats-panel>.panel-head { grid-column:1/-1!important; grid-row:1!important; }
+.stats-panel>.editor-top {
+  grid-column:1!important; grid-row:2!important; min-width:0!important; min-height:0!important;
+  margin:0!important; padding:4px 2px!important; display:flex!important; flex-direction:column!important;
+  justify-content:center!important; align-items:center!important; text-align:center!important;
+  background:transparent!important; border:0!important; gap:4px!important;
+}
+.stats-panel .editor-top img { width:clamp(70px,7vw,104px)!important; height:clamp(70px,7vw,104px)!important; flex:0 0 auto!important; object-fit:contain!important; }
+.stats-panel .editor-top h3 { margin:0!important; font-size:clamp(12px,1vw,16px)!important; line-height:1.12!important; overflow-wrap:anywhere!important; }
+.stats-panel .editor-top p { margin:0!important; font-size:9px!important; line-height:1.2!important; }
+.stats-panel>.detail-grid {
+  grid-column:2!important; grid-row:2!important; min-width:0!important; min-height:0!important;
+  display:grid!important; grid-template-columns:minmax(0,1.35fr) minmax(205px,.78fr)!important;
+  gap:8px!important; align-items:stretch!important;
+}
+.stats-panel .stat-preview { min-width:0!important; min-height:0!important; margin:0!important; padding:8px!important; display:flex!important; flex-direction:column!important; justify-content:center!important; overflow:hidden!important; }
+.stat-preview-head { display:flex; align-items:flex-start; justify-content:space-between; gap:6px; margin-bottom:5px!important; }
+.stat-preview-head strong { font-size:11px!important; }
+.stat-preview-head small { display:block; font-size:8px!important; line-height:1.2!important; }
+.stats-panel .stat-preview-layout { min-width:0!important; min-height:0!important; display:grid!important; grid-template-columns:minmax(0,1fr) minmax(145px,.8fr)!important; gap:5px!important; align-items:center!important; }
+.stats-panel .stat-preview-rows { min-width:0; display:grid; gap:5px!important; }
+.stats-panel .stat-preview-row { grid-template-columns:65px minmax(32px,1fr) 39px!important; gap:5px!important; font-size:9px!important; }
+.stats-panel .stat-preview-row .name { font-size:9px!important; }
+.stats-panel .stat-preview-row .vals { font-size:10px!important; }
+.stats-panel .stat-preview-row .vals small { font-size:7px!important; }
+.stats-panel .stat-preview-track { height:6px!important; }
+.stats-panel .stat-radar { width:100%!important; max-width:205px!important; max-height:100%!important; margin:auto!important; }
+.stats-panel .stat-preview-note { display:none!important; }
+.sp-distribution-panel {
+  min-width:0!important; min-height:0!important; overflow:hidden!important; padding:8px!important;
+  border:1px solid var(--line)!important; border-radius:13px!important; background:#141518!important;
+  display:flex!important; flex-direction:column!important; justify-content:center!important;
+}
+.sp-distribution-panel .section-label { margin:0 0 3px!important; font-size:9px!important; }
+.sp-distribution-panel>.sub { margin:0 0 5px!important; font-size:8px!important; line-height:1.2!important; }
+.sp-distribution-panel .stats { display:grid!important; grid-template-columns:1fr!important; gap:2px!important; min-height:0!important; }
+.sp-distribution-panel .stats>div { padding:3px 5px!important; border-radius:7px!important; background:transparent!important; border:0!important; }
+.sp-distribution-panel .stat-head { font-size:9px!important; margin-bottom:2px!important; }
+.sp-distribution-panel .stat-control { gap:4px!important; }
+.sp-distribution-panel .stat-control input[type=range] { height:12px!important; min-width:25px!important; padding:0!important; }
+.sp-distribution-panel .stat-control input[type=number] { width:38px!important; min-width:38px!important; padding:3px!important; font-size:9px!important; height:23px!important; }
+.sp-distribution-panel .bar { height:3px!important; margin-top:2px!important; }
+.sp-distribution-panel .total-row { margin-top:4px!important; padding:5px 7px!important; font-size:9px!important; }
+.sp-distribution-panel .total-row strong { font-size:11px!important; }
+
+.team-analysis {
+  grid-area:auto!important; width:100%!important; min-width:0!important; min-height:0!important;
+  height:auto!important; max-height:112px!important; margin:0!important; padding:8px 11px!important;
+  overflow:hidden!important;
+}
+.team-analysis .panel-head { margin:0 0 5px!important; padding:0!important; }
+.team-analysis .analysis-heading { align-items:center!important; gap:7px!important; }
+.team-analysis .analysis-emblem { width:28px!important; height:28px!important; font-size:15px!important; }
+.team-analysis .analysis-title-wrap h2 { font-size:12px!important; }
+.team-analysis .analysis-title-wrap small { display:block; font-size:8px!important; line-height:1.15!important; }
+.team-analysis .panel-head>.count { font-size:8px!important; }
+.team-analysis .compact-analysis { display:grid!important; grid-template-columns:repeat(3,minmax(0,1fr))!important; gap:7px!important; margin:0!important; }
+.team-analysis .analysis-card { min-width:0!important; padding:6px 8px!important; border-radius:9px!important; gap:2px!important; }
+.team-analysis .analysis-card-heading { font-size:10px!important; }
+.team-analysis .analysis-card-types { font-size:8px!important; line-height:1.2!important; }
+.team-analysis .analysis-warning { margin:2px 0 0!important; font-size:7px!important; line-height:1.1!important; }
+.team-analysis .analysis-intro,.team-analysis .analysis-table-head,.team-analysis .type-table-wrap { display:none!important; }
+
+/* Menús desplegables y diálogos por encima de los paneles compactos. */
+.results,.ability-results,.move-results { z-index:200!important; }
+.menu-drawer { z-index:1000!important; }
+.showdown-dialog { max-height:90dvh; overflow:auto; }
+
+/* Solo pantallas más pequeñas necesitan desplazamiento vertical; escritorio permanece en una hoja. */
+@media (max-width:850px) {
+  body { overflow:auto!important; }
+  .app { height:auto!important; min-height:100vh!important; display:flex!important; flex-direction:column!important; overflow:visible!important; }
+  .builder-layout.layout { display:grid!important; grid-template-columns:1fr!important; grid-template-rows:auto auto!important; height:auto!important; overflow:visible!important; }
+  .roster-panel { display:grid!important; grid-template-columns:1fr!important; grid-template-rows:auto auto auto!important; overflow:visible!important; }
+  #roster { overflow:visible!important; }
+  #roster .cards { grid-template-columns:repeat(3,minmax(0,1fr))!important; }
+  .builder-workspace { grid-template-columns:minmax(280px,.8fr) minmax(0,1.2fr)!important; height:auto!important; overflow:visible!important; }
+  .builder-workspace>.panel { height:auto!important; overflow:visible!important; }
+  .stats-panel>.detail-grid { grid-template-columns:1fr!important; }
+  .team-analysis { max-height:none!important; }
+}
+@media (max-width:760px) {
+  .top { display:flex!important; flex-wrap:wrap!important; }
+  .top-actions { width:100%; justify-content:flex-start!important; flex-wrap:wrap!important; }
+  .team-meta-row { grid-template-columns:1fr 1fr!important; }
+  .team-meta-actions { grid-column:1/-1!important; }
+  .builder-workspace { grid-template-columns:1fr!important; }
+  .stats-panel { display:block!important; }
+  .stats-panel>.editor-top { flex-direction:row!important; }
+  .stats-panel>.detail-grid { display:grid!important; grid-template-columns:1fr!important; }
+  .stats-panel .stat-preview-layout { grid-template-columns:1fr!important; }
+  .stats-panel .stat-radar { max-width:270px!important; }
+  .team-analysis .compact-analysis { grid-template-columns:1fr!important; }
+}
+@media (max-height:760px) and (min-width:1101px) {
+  .app { height:auto!important; min-height:100vh!important; overflow:visible!important; }
+  body { overflow:auto!important; }
+  .builder-layout.layout { height:auto!important; grid-template-rows:auto auto!important; overflow:visible!important; }
+  .builder-workspace { min-height:410px!important; }
+  .builder-workspace>.panel { overflow:visible!important; }
+  .team-analysis { max-height:none!important; }
+}
+
+/* Ajuste visual solicitado: tarjetas, sprites y análisis más grandes sin cambiar la paleta */
+@media (min-width: 901px) and (min-height: 791px) {
+  .roster-panel { padding: 11px 14px !important; }
+  .cards { gap: 10px !important; }
+  .mon-card {
+    min-height: 128px !important;
+    padding: 8px 7px 7px !important;
+    gap: 4px !important;
+  }
+  .mon-card.active { padding: 7px 6px 6px !important; }
+  .mon-card img {
+    height: clamp(76px, 8.4vh, 92px) !important;
+    max-height: 92px !important;
+    width: 100% !important;
+    object-fit: contain !important;
+  }
+  .mon-name { font-size: clamp(12px, .92vw, 14px) !important; line-height: 1.18 !important; }
+  .mon-item { font-size: 11px !important; }
+
+  .stats-panel { grid-template-columns: clamp(104px, 9.2vw, 132px) minmax(0,1fr) !important; }
+  .stats-panel .editor-top img {
+    width: clamp(100px, 7.6vw, 124px) !important;
+    height: clamp(100px, 7.6vw, 124px) !important;
+  }
+  .stats-panel .editor-top h3 { font-size: clamp(15px, 1.1vw, 18px) !important; }
+  .stats-panel .editor-top p { font-size: 10px !important; }
+  .stats-panel > .detail-grid { gap: 10px !important; }
+  .stat-preview { padding: 10px !important; }
+  .stat-preview-head strong { font-size: 13px !important; }
+  .stat-preview-head small { font-size: 9px !important; }
+  .stat-preview-layout {
+    grid-template-columns: minmax(0,1fr) minmax(165px,.82fr) !important;
+    gap: 8px !important;
+  }
+  .stat-preview-rows { gap: 6px !important; }
+  .stat-preview-row {
+    grid-template-columns: 72px minmax(44px,1fr) 46px !important;
+    gap: 7px !important;
+    font-size: 10px !important;
+  }
+  .stat-preview-row .vals small { font-size: 8px !important; }
+  .stat-preview-track { height: 7px !important; }
+  .stat-radar { max-width: 250px !important; }
+  .sp-distribution-panel { padding: 9px !important; }
+  .sp-distribution-panel .section-label { font-size: 10px !important; }
+  .sp-distribution-panel .sub { font-size: 9px !important; }
+  .stats { gap: 4px !important; }
+  .stat-head { font-size: 10px !important; }
+  .stat-control input[type=number] { width: 44px !important; font-size: 10px !important; }
+
+  .team-analysis { padding: 10px 14px !important; }
+  .team-analysis .panel-head { margin-bottom: 8px !important; }
+  .team-analysis .panel-head h2 { font-size: 15px !important; }
+  .team-analysis .analysis-emblem { width: 32px !important; height: 32px !important; font-size: 17px !important; }
+  .compact-analysis { gap: 9px !important; }
+  .analysis-card { padding: 9px 12px !important; gap: 5px !important; min-height: 60px !important; }
+  .analysis-card-heading { font-size: 12px !important; gap: 7px !important; }
+  .analysis-card-icon { font-size: 15px !important; }
+  .analysis-card-types { font-size: 10px !important; line-height: 1.35 !important; }
+}
+
+@media (min-width: 901px) and (max-height: 790px) {
+  .mon-card img { height: clamp(64px, 7vh, 78px) !important; }
+  .mon-card { min-height: 112px !important; }
+  .stats-panel .editor-top img { width: 92px !important; height: 92px !important; }
+  .analysis-card { padding: 7px 10px !important; }
+}
+
+
+/* FIX 150%: mostrar siempre las seis estadísticas del reparto, incluida Velocidad. */
+.sp-distribution-panel {
+  overflow: visible !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  justify-content: flex-start !important;
+}
+.sp-distribution-panel .stats {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) !important;
+  grid-auto-rows: minmax(0, auto) !important;
+  align-content: start !important;
+  min-height: max-content !important;
+  overflow: visible !important;
+  gap: 2px !important;
+}
+.sp-distribution-panel .stats > div { min-width: 0 !important; padding: 2px 4px !important; }
+.sp-distribution-panel .stat-head { line-height: 1.1 !important; margin-bottom: 1px !important; }
+.sp-distribution-panel .stat-control { min-width: 0 !important; gap: 4px !important; }
+.sp-distribution-panel .stat-control input[type="range"] { min-width: 20px !important; height: 10px !important; }
+.sp-distribution-panel .stat-control input[type="number"] { flex: 0 0 38px !important; width: 38px !important; min-width: 38px !important; height: 21px !important; padding: 2px !important; }
+.sp-distribution-panel .bar { margin-top: 1px !important; height: 2px !important; }
+.sp-distribution-panel .total-row { flex: 0 0 auto !important; margin-top: 3px !important; }
+/* Al aumentar el zoom, dos columnas reducen la altura necesaria y evitan que desaparezca Velocidad. */
+@media (max-width: 1350px), (max-height: 850px) {
+  .sp-distribution-panel .stats { grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 3px 7px !important; }
+  .sp-distribution-panel .stats > div { padding: 2px 3px !important; }
+  .sp-distribution-panel .stat-head { font-size: 8px !important; }
+  .sp-distribution-panel .stat-control { gap: 3px !important; }
+  .sp-distribution-panel .stat-control input[type="number"] { flex-basis: 34px !important; width: 34px !important; min-width: 34px !important; font-size: 8px !important; }
+  .sp-distribution-panel .stat-control input[type="range"] { height: 9px !important; }
+}
+@media (max-width: 760px) {
+  .sp-distribution-panel .stats { grid-template-columns: minmax(0,1fr) !important; }
+}
+
+</style>
+<style id="team-builder-reference-refresh">
+/* Diseño ampliado inspirado en la referencia, conservando el azul y verde de la app. */
+@media (min-width:851px) {
+  .builder-workspace { grid-template-columns:minmax(360px,24vw) minmax(0,1fr)!important; grid-template-rows:minmax(0,1fr) minmax(136px,.42fr)!important; gap:10px 12px!important; overflow:hidden!important; }
+  .config-panel { grid-column:1!important; grid-row:1 / 3!important; overflow-y:auto!important; scrollbar-width:thin!important; }
+  .stats-panel { grid-column:2!important; grid-row:1!important; min-height:0!important; }
+  .team-analysis { grid-column:2!important; grid-row:2!important; height:100%!important; max-height:none!important; min-height:0!important; overflow:hidden!important; margin:0!important; }
+  .builder-workspace>.panel { padding:14px 16px!important; }
+  .config-panel .field { margin-bottom:5px!important; gap:3px!important; }
+  .config-panel input, .config-panel select { height:32px!important; padding:6px 9px!important; }
+  .config-panel .section-label { margin:7px 0 5px!important; }
+  .config-panel .moves { grid-auto-rows:minmax(41px,auto)!important; gap:6px!important; }
+  .config-panel .panel-head h2, .stats-panel .panel-head h2 { font-size:16px!important; }
+  .config-panel .field { margin-bottom:8px!important; gap:5px!important; }
+  .config-panel .field label { font-size:10px!important; letter-spacing:.075em!important; }
+  .config-panel input, .config-panel select { height:35px!important; padding:7px 10px!important; font-size:12px!important; border-radius:11px!important; }
+  .config-panel .two { gap:9px!important; }
+  .config-panel .item-selected { display:none!important; }
+  .config-panel .nature-effect { margin-top:3px!important; }
+  .config-panel .nature-effect .pill { font-size:9px!important; padding:3px 6px!important; }
+  .config-panel .item-selected img { width:21px!important; height:21px!important; }
+  .config-panel .nature-effect .pill { font-size:10px!important; padding:4px 8px!important; }
+  .config-panel .section-label { margin:10px 0 7px!important; font-size:11px!important; letter-spacing:.13em!important; }
+  .config-panel .moves { display:grid!important; grid-template-columns:minmax(0,1fr)!important; grid-auto-rows:minmax(43px,auto)!important; gap:7px!important; }
+  .config-panel .move-field { min-height:41px!important; height:auto!important; margin:0!important; padding:4px 7px!important; display:grid!important; grid-template-columns:25px 63px minmax(0,1fr) 64px 26px!important; align-items:center!important; gap:7px!important; border:1px solid #33363c!important; border-radius:12px!important; background:linear-gradient(110deg,#1d1f23,#15161a 70%)!important; box-shadow:inset 0 1px 0 #ffffff08!important; }
+  .config-panel .move-number { display:grid!important; place-items:center!important; width:23px!important; height:23px!important; border-radius:8px!important; color:#d2cfc9!important; background:#2e3137!important; font-size:10px!important; font-weight:900!important; }
+  .config-panel .move-type-badge { display:inline-flex!important; align-items:center!important; justify-content:center!important; min-width:0!important; padding:6px 5px!important; border-radius:8px!important; color:#f7f4ef!important; background:#33353c!important; border:1px solid #4a4d54!important; font-size:9px!important; font-weight:900!important; letter-spacing:.03em!important; text-transform:uppercase!important; white-space:nowrap!important; }
+  .config-panel .move-type-badge.is-empty { color:#aaa49a!important; background:#202226!important; border-color:#313338!important; }
+  .config-panel .move-type-badge[data-type="Normal"] { background:#596273!important; border-color:#8993a3!important; }
+  .config-panel .move-type-badge[data-type="Fire"] { background:#75402e!important; border-color:#d77d55!important; }
+  .config-panel .move-type-badge[data-type="Water"] { background:#244f79!important; border-color:#64a9ed!important; }
+  .config-panel .move-type-badge[data-type="Electric"] { background:#65551e!important; border-color:#e4c64e!important; color:#fff1a7!important; }
+  .config-panel .move-type-badge[data-type="Grass"] { background:#24533b!important; border-color:#70c18d!important; }
+  .config-panel .move-type-badge[data-type="Ice"] { background:#315b69!important; border-color:#80cddd!important; }
+  .config-panel .move-type-badge[data-type="Fighting"] { background:#6b3932!important; border-color:#d17b67!important; }
+  .config-panel .move-type-badge[data-type="Poison"] { background:#54345e!important; border-color:#b78ad0!important; }
+  .config-panel .move-type-badge[data-type="Ground"] { background:#66512e!important; border-color:#c5a36d!important; }
+  .config-panel .move-type-badge[data-type="Flying"] { background:#3a4b70!important; border-color:#92a8df!important; }
+  .config-panel .move-type-badge[data-type="Psychic"] { background:#69364d!important; border-color:#df82ae!important; }
+  .config-panel .move-type-badge[data-type="Bug"] { background:#505a2c!important; border-color:#b6c66b!important; }
+  .config-panel .move-type-badge[data-type="Rock"] { background:#5a5134!important; border-color:#c3b078!important; }
+  .config-panel .move-type-badge[data-type="Ghost"] { background:#3e3a67!important; border-color:#9587d7!important; }
+  .config-panel .move-type-badge[data-type="Dragon"] { background:#344773!important; border-color:#879de9!important; }
+  .config-panel .move-type-badge[data-type="Dark"] { background:#4d4140!important; border-color:#ab9992!important; }
+  .config-panel .move-type-badge[data-type="Steel"] { background:#435260!important; border-color:#9cabb8!important; }
+  .config-panel .move-type-badge[data-type="Fairy"] { background:#69435a!important; border-color:#d795c4!important; }
+  .config-panel .move-input-wrap { position:relative!important; min-width:0!important; width:100%!important; }
+  .config-panel .move-field input { width:100%!important; min-width:0!important; height:31px!important; padding:5px 8px!important; border:1px solid transparent!important; border-radius:8px!important; background:#121316!important; box-shadow:none!important; font-size:12px!important; font-weight:700!important; }
+  .config-panel .move-field input:focus { border-color:#b1ff14!important; background:#181a1d!important; }
+  .config-panel .move-category { display:inline-flex!important; justify-content:center!important; padding:5px 6px!important; border-radius:7px!important; background:#202328!important; color:#c3beb7!important; font-size:9px!important; font-weight:800!important; white-space:nowrap!important; }
+  .config-panel .move-category.is-empty { opacity:.35!important; }
+  .config-panel .move-clear { display:none!important; width:25px!important; height:25px!important; min-width:25px!important; padding:0!important; border:1px solid #373a3f!important; border-radius:8px!important; color:#aca59b!important; background:#1e2024!important; font-size:18px!important; line-height:1!important; }
+  .config-panel .move-clear.is-visible { display:grid!important; place-items:center!important; }
+  .config-panel .move-clear:hover { color:#ffabb4!important; border-color:#a34e61!important; background:#3a202d!important; }
+  .config-panel .move-results { left:0!important; right:0!important; }
+  .config-panel .footer-actions { margin-top:auto!important; padding-top:7px!important; }
+  .config-panel .footer-actions button { padding:8px 10px!important; font-size:11px!important; }
+  .config-panel .status { font-size:10px!important; }
+  .roster-panel>.panel-head h2 { font-size:16px!important; }
+  .roster-panel .count { font-size:11px!important; }
+  #roster .mon-card { border-radius:17px!important; }
+  #roster .mon-card img { height:clamp(78px,8.8vh,100px)!important; }
+  #roster .mon-card .mon-name { font-size:clamp(12px,.95vw,15px)!important; }
+  #roster .mon-types .type-chip { font-size:9px!important; padding:4px 8px!important; }
+  .stats-panel .stat-preview-head strong { font-size:14px!important; }
+  .stats-panel .stat-preview-head small { font-size:10px!important; }
+  .stats-panel .stat-preview-row { font-size:11px!important; }
+  .sp-distribution-panel .section-label { font-size:11px!important; }
+  .sp-distribution-panel>.sub { font-size:9px!important; }
+  .sp-distribution-panel .stat-head { font-size:10px!important; }
+  .sp-distribution-panel .stat-control input[type=number] { width:44px!important; min-width:44px!important; font-size:10px!important; }
+  .team-analysis { max-height:130px!important; padding:11px 15px!important; }
+  .team-analysis .analysis-title-wrap h2 { font-size:15px!important; }
+  .team-analysis .analysis-title-wrap small { font-size:10px!important; }
+  .team-analysis .analysis-card-heading { font-size:12px!important; }
+  .team-analysis .analysis-card-types { font-size:10px!important; line-height:1.3!important; }
+}
+@media (max-width:1100px) {
+  .config-panel .moves { grid-template-columns:minmax(0,1fr)!important; gap:7px!important; }
+  .config-panel .move-field { display:grid!important; grid-template-columns:25px 58px minmax(0,1fr) 58px 25px!important; gap:6px!important; min-height:40px!important; }
+  .config-panel .move-type-badge { font-size:8px!important; }
+  .config-panel .move-field input { height:32px!important; }
+  .config-panel .move-clear { display:none!important; }
+  .config-panel .move-clear.is-visible { display:grid!important; }
+}
+@media (max-width:560px) {
+  .config-panel .move-field { grid-template-columns:22px 54px minmax(0,1fr) 50px 24px!important; gap:4px!important; }
+  .config-panel .move-category { font-size:8px!important; }
+}
+
+/* Prefer a consistent desktop layout on medium-sized displays; show the selected held item and clear nature effects. */
+@media (min-width:851px){.config-panel .item-selected{display:flex!important;align-items:center!important;gap:8px!important;min-height:30px!important;margin-top:4px!important;padding:3px 8px!important;font-size:11px!important}.config-panel .item-selected img{width:26px!important;height:26px!important}.config-panel .nature-effect .pill{font-size:10px!important;padding:5px 8px!important}}
+.app-language-control{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px;font-weight:750}
+.app-language-control label{white-space:nowrap}
+.app-language-control select{width:auto;min-width:105px;background:#141518;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:7px 9px;font:inherit}
+@media(max-width:760px){.home-language-control{margin-left:auto}.menu-language-control{display:flex!important}}
+</style>
+
+<style id="app-mobile-responsive">
+/* Responsive móvil/tablet: navegación táctil, columnas fluidas y sin desbordamiento horizontal. */
+*,*::before,*::after{box-sizing:border-box}
+html{width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{width:100%;max-width:100%;overflow-x:hidden}
+img,svg,canvas,video{max-width:100%;height:auto}
+input,select,textarea,button{max-width:100%;font-size:16px}
+button,a,[role="button"]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media(max-width:900px){
+  body{overflow-y:auto!important}
+  .app{width:100%!important;max-width:100%!important;height:auto!important;min-height:100vh!important;min-height:100dvh!important;overflow:visible!important;padding-left:clamp(10px,3vw,18px)!important;padding-right:clamp(10px,3vw,18px)!important}
+  .layout,.builder-layout,.builder-workspace,.dashboard-grid,.tool-grid,.content-grid{grid-template-columns:minmax(0,1fr)!important;min-width:0!important;height:auto!important;min-height:0!important;overflow:visible!important}
+  .panel,.card,.section,.config-panel,.stats-panel,.roster-panel{min-width:0!important;max-width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important}
+  .top{min-width:0!important;flex-wrap:wrap!important;gap:10px!important}
+  .top-actions{flex-wrap:wrap!important;max-width:100%}
+  .top-actions button{flex:1 1 auto}
+  .builder-workspace{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+  .roster-panel{display:block!important}
+  #roster{overflow:visible!important}
+  #roster .cards,.cards{grid-template-columns:repeat(3,minmax(0,1fr))!important;height:auto!important}
+  #roster .mon-card,.mon-card{height:auto!important;min-height:110px!important}
+  .team-meta-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .team-meta-actions{grid-column:1/-1!important;flex-wrap:wrap!important}
+  .config-panel .moves{grid-template-columns:minmax(0,1fr)!important}
+  .stat-preview-layout,.detail-grid,.analysis-grid,.two-column{grid-template-columns:minmax(0,1fr)!important}
+  .stat-radar{max-width:340px!important;margin:auto!important}
+  .table-wrap,.table-scroll,.results-table,.data-table-wrap{max-width:100%;overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+  table{min-width:560px}
+  .menu-drawer{position:absolute!important;max-width:calc(100vw - 24px)!important}
+  .nav,.champions-app-nav,.tabs{max-width:100%;overflow-x:auto!important;flex-wrap:nowrap!important;-webkit-overflow-scrolling:touch}
+  .nav a,.champions-app-nav a,.tabs button{flex:0 0 auto}
+}
+@media(max-width:600px){
+  .app{padding:10px 10px 24px!important;gap:10px!important}
+  .top{display:flex!important;align-items:center!important;justify-content:space-between!important}
+  .brand{min-width:0!important;flex:1 1 190px}
+  .brand .title,.top .title{font-size:clamp(20px,6vw,27px)!important;overflow-wrap:anywhere}
+  .top .sub{font-size:10px!important}
+  .logo{width:40px!important;height:40px!important;flex-basis:40px!important}
+  .top-actions{width:100%!important;display:flex!important;gap:7px!important}
+  .top-actions button{min-height:42px!important;padding:9px 10px!important}
+  .panel{padding:12px!important;border-radius:15px!important}
+  .panel-head{flex-wrap:wrap!important;align-items:flex-start!important}
+  .panel h2{font-size:16px!important}
+  input,select,textarea{min-height:42px!important;padding:9px 10px!important}
+  button{min-height:42px!important;padding:9px 12px!important}
+  .cards,#roster .cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  .mon-card,#roster .mon-card{min-height:104px!important;padding:8px!important}
+  .mon-card img,#roster .mon-card img{height:74px!important;max-height:74px!important}
+  .team-meta-row{grid-template-columns:minmax(0,1fr)!important}
+  .team-meta-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .team-meta-actions button{width:100%!important;white-space:normal!important}
+  .config-panel .move-field{grid-template-columns:22px 50px minmax(0,1fr) 46px 24px!important;gap:4px!important}
+  .config-panel .move-field input{min-width:0!important;font-size:16px!important}
+  .move-results,.ability-results,.results{max-width:calc(100vw - 48px)!important;max-height:40vh!important;overflow-y:auto!important}
+  .stat-preview-row{grid-template-columns:65px minmax(40px,1fr) 38px!important}
+  .analysis-summary{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .analysis-table,.data-table{font-size:11px!important}
+  .footer-actions{flex-wrap:wrap!important}
+  .footer-actions button{flex:1 1 130px}
+}
+@media(max-width:380px){
+  .app{padding-left:8px!important;padding-right:8px!important}
+  .panel{padding:10px!important}
+  .cards,#roster .cards{gap:6px!important}
+  .mon-card .mon-name{font-size:10px!important}
+  .config-panel .move-field{grid-template-columns:20px minmax(0,1fr) 42px 22px!important}
+  .config-panel .move-number{display:none!important}
+  .config-panel .move-category{font-size:8px!important}
+  .analysis-summary{grid-template-columns:1fr 1fr!important}
+}
+
+/* Rediseño de ficha y controles: conserva la paleta original azul/verde. */
+.config-panel .field>label{display:block;margin-bottom:7px;font-size:10px;font-weight:850;letter-spacing:.07em;color:var(--muted);text-transform:uppercase}
+.config-panel input,.config-panel select{min-height:40px;border-radius:11px!important;border:1px solid var(--line)!important;background:var(--surface-2,#121316)!important;padding:9px 12px!important;font-weight:650}
+.config-panel .two{gap:10px!important}
+.config-panel .nature-effect{margin-top:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2,#121316);font-size:11px;font-weight:700}
+.config-panel .moves{gap:8px!important}
+.config-panel .move-field,.config-panel .move-row,.config-panel .move-item{border:1px solid var(--line)!important;border-radius:12px!important;background:var(--surface-2,#121316)!important;padding:7px!important}
+.config-panel .move-field input{min-height:34px!important}
+.stats-panel .editor-top{border:1px solid var(--line);border-radius:14px;background:var(--surface-2,#121316);padding:12px!important}
+.stats-panel .detail-grid{gap:12px!important}
+.stat-preview,.sp-distribution-panel{border:1px solid var(--line)!important;border-radius:14px!important;background:var(--surface-2,#121316)!important;padding:14px!important}
+.stat-preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.stat-view-switch{display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--panel,#17181c)}
+.stat-view-switch button{border:0!important;border-radius:7px!important;padding:6px 13px!important;font-weight:800}
+.stat-view-switch button.active{background:var(--accent)!important;color:#0f1012!important}
+.stat-preview-row{min-height:29px;align-items:center}
+.stat-preview-track,.bar{border-radius:99px;overflow:hidden}
+.sp-distribution-panel .stats>div{padding:7px 0;border-bottom:1px solid var(--line)}
+.sp-distribution-panel .stat-control input[type=number]{width:48px;min-height:28px;border-radius:8px;background:var(--panel)!important}
+.team-analysis{border-radius:16px!important}
+.analysis-summary>*,.analysis-card{border-radius:12px!important}
+.mega-field{margin:10px 0 12px}
+.mega-field .sub{display:block;margin-top:5px;font-size:10px}
+@media(min-width:1050px){.stats-panel .detail-grid{grid-template-columns:minmax(0,1.55fr) minmax(280px,.9fr)!important}.stats-panel .stat-preview-layout{grid-template-columns:minmax(0,1fr) minmax(220px,.9fr)!important}}
+
+
+/* Componentes compactos con jerarquía visual inspirada en la referencia. */
+.roster-panel #roster .mon-card{border-radius:14px!important;border:1px solid var(--line)!important;overflow:hidden}
+.roster-panel #roster .mon-card.active,.roster-panel #roster .mon-card.selected{outline:2px solid var(--accent);outline-offset:1px}
+.config-panel .item-selected{display:flex;align-items:center;gap:8px;min-height:34px;padding:5px 8px;border:1px solid var(--line);border-radius:9px;background:var(--panel)}
+.config-panel .item-selected img{width:24px;height:24px;object-fit:contain}
+.config-panel .ability-picker input,.config-panel .item-picker input{padding-left:12px!important}
+.config-panel .nature-effect{display:flex;align-items:center;gap:7px;line-height:1.35}
+.config-panel .move-field{display:grid!important;grid-template-columns:28px 1fr 38px 28px;align-items:center;gap:7px!important}
+.config-panel .move-number{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:var(--line);font-size:10px}
+.config-panel .move-type-badge{display:none}
+.config-panel .move-category{display:inline-flex;justify-content:center;align-items:center;min-height:27px;padding:4px 7px;border-radius:8px;background:var(--line);font-size:9px;font-weight:850}
+.config-panel .move-clear{width:27px;height:27px;border-radius:8px!important;padding:0!important}
+.stats-panel .editor-top img{width:112px!important;height:112px!important;object-fit:contain}
+.stats-panel .stat-preview-head strong{font-size:14px}
+.stats-panel .stat-preview-note{padding:8px 10px;border-radius:9px;background:var(--panel);font-size:10px;line-height:1.45}
+.stats-panel .sp-distribution-panel .total-row{margin-top:10px;padding:10px;border-radius:10px;background:var(--panel);font-weight:800}
+.team-analysis .analysis-heading{display:flex;align-items:center;gap:10px}
+.team-analysis .analysis-emblem{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--line);font-size:18px}
+.team-analysis .analysis-title-wrap small{display:block;color:var(--muted);margin-top:3px}
+.team-analysis .analysis-summary{gap:9px!important}
+.team-analysis .analysis-summary>*{padding:12px!important;border-radius:12px!important}
+
+
+/* Fichas visuales dinámicas para objeto, habilidad, naturaleza y movimientos. */
+.ability-selected,.nature-selected{display:flex;align-items:center;gap:9px;min-height:42px;margin-top:7px;padding:7px 10px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2,#121316);font-size:12px;font-weight:800}
+.ability-selected .ability-symbol,.nature-selected .nature-symbol{display:grid;place-items:center;flex:none;width:29px;height:29px;border-radius:9px;background:var(--line);color:var(--accent);font-size:17px}
+.ability-selected .ability-symbol{background:rgba(177,255,20,.13);color:var(--green)}
+.nature-selected .nature-symbol{background:rgba(112,231,255,.13);color:#70e7ff}
+.nature-effect .pill{min-height:30px;padding:5px 9px}
+.nature-effect .stat-glyph{display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#ffffff12;font-size:12px}
+.config-panel .move-field{grid-template-columns:27px 24px minmax(0,1fr) 38px 28px!important}
+.config-panel .move-icon{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--line);color:var(--accent);font-size:15px;font-weight:900}
+.config-panel .move-field .move-type-badge{display:none!important}
+.config-panel .move-field .move-category{min-width:36px}
+.config-panel .item-selected{min-height:42px;margin-top:7px;padding:6px 10px;border-radius:11px}
+.config-panel .item-selected img{width:29px;height:29px;object-fit:contain}
+.config-panel .item-selected span{font-size:12px;font-weight:850}
+
+
+/* Los campos de búsqueda quedan libres; la selección persiste en la ficha inferior. */
+.config-panel .item-picker .item-selected,
+.config-panel .ability-picker .ability-selected,
+.config-panel .nature-selected{margin-top:8px;min-height:44px;border-radius:11px}
+.config-panel .item-picker #itemSearch,
+.config-panel .ability-picker #ability{margin-bottom:0}
+.config-panel .nature-selected{margin-top:8px}
+.config-panel .move-field .move-icon{font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif;font-size:17px}
+
+
+/* Ajuste compacto inspirado en la primera referencia: selección y búsqueda comparten espacio. */
+.config-panel .two{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;align-items:start}
+.config-panel .item-picker,.config-panel .ability-picker{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 42px;row-gap:0;min-width:0}
+.config-panel .item-picker>label,.config-panel .ability-picker>label{grid-row:1;align-self:center;margin-bottom:6px!important}
+.config-panel .item-picker>#itemSearch,.config-panel .ability-picker>#ability{grid-row:2;grid-column:1;z-index:2;width:100%;height:42px;min-height:42px!important;margin:0!important}
+.config-panel .item-picker>#itemSelected,.config-panel .ability-picker>#abilitySelected{grid-row:2;grid-column:1;z-index:3;height:42px;min-height:42px!important;margin:0!important;padding:5px 10px!important;border-radius:11px;cursor:text}
+.config-panel .item-picker:not(.is-editing)>#itemSearch,.config-panel .ability-picker:not(.is-editing)>#ability{opacity:0;pointer-events:none}
+.config-panel .item-picker.is-editing>#itemSelected,.config-panel .ability-picker.is-editing>#abilitySelected{visibility:hidden}
+.config-panel .item-picker>#itemResults,.config-panel .ability-picker>#abilityResults{grid-row:3;grid-column:1}
+.config-panel .item-picker .item-selected img{width:27px!important;height:27px!important}
+.config-panel .ability-selected .ability-symbol,.config-panel .nature-selected .nature-symbol{width:27px;height:27px}
+.config-panel .field:has(>#nature){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:9px;row-gap:6px;align-items:center}
+.config-panel .field:has(>#nature)>label{grid-column:1/-1;margin-bottom:0}
+.config-panel .field:has(>#nature)>#nature{grid-column:1;grid-row:2;width:100%;height:40px;min-height:40px!important}
+.config-panel .field:has(>#nature)>.nature-selected{grid-column:2;grid-row:2;min-width:112px;height:40px;min-height:40px!important;margin:0;padding:5px 8px!important;white-space:nowrap}
+.config-panel .field:has(>#nature)>.nature-effect{grid-column:1/-1;grid-row:3;display:flex;gap:6px;flex-wrap:wrap;margin:0}
+.config-panel .nature-effect .pill{min-height:27px;padding:4px 7px;font-size:10px}
+.config-panel .nature-effect .stat-glyph{width:17px;height:17px}
+.config-panel .move-field{grid-template-columns:23px 23px minmax(0,1fr) 48px 25px!important;gap:6px!important;min-height:42px!important;padding:5px 7px!important;border-radius:11px!important}
+.config-panel .move-field .move-number{width:22px;height:22px;font-size:9px}
+.config-panel .move-field .move-icon{width:22px;height:22px;font-size:14px}
+.config-panel .move-field .move-input-wrap input{height:31px;min-height:31px!important;padding:5px 8px!important;font-size:11px!important}
+.config-panel .move-field .move-category{min-width:42px;min-height:25px;padding:3px 5px;font-size:9px}
+.config-panel .move-field .move-clear{width:24px;height:24px;min-height:24px!important;font-size:15px}
+.config-panel .moves{gap:6px!important}
+.config-panel .mega-field{margin:8px 0 10px}
+.config-panel .mega-field select{height:38px;min-height:38px!important}
+@media(max-width:520px){.config-panel .two{grid-template-columns:1fr!important}.config-panel .field:has(>#nature)>.nature-selected{min-width:100px}}
+
+
+/* Naturaleza: un único control seleccionado, igual que objeto y habilidad. */
+.config-panel .nature-picker .nature-control{position:relative;display:grid;grid-template-columns:minmax(0,1fr);height:42px}
+.config-panel .nature-picker .nature-control>#nature,
+.config-panel .nature-picker .nature-control>#natureSelected{grid-column:1;grid-row:1;width:100%;height:42px;min-height:42px!important;margin:0!important;border-radius:11px!important}
+.config-panel .nature-picker .nature-control>#nature{z-index:2}
+.config-panel .nature-picker:not(.is-editing) .nature-control>#nature{opacity:0;pointer-events:none}
+.config-panel .nature-picker:not(.is-editing) .nature-control>#natureSelected{z-index:3;visibility:visible}
+.config-panel .nature-picker.is-editing .nature-control>#natureSelected{visibility:hidden}
+.config-panel .nature-control .nature-selected{display:flex;align-items:center;gap:9px;padding:6px 10px!important;border:1px solid var(--line);background:var(--surface-2,#121316);font-size:12px;font-weight:800;cursor:pointer}
+.config-panel .nature-control .nature-symbol{width:27px;height:27px;border-radius:8px}
+.config-panel .nature-picker .nature-effect{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.config-panel .move-field .move-icon{background:color-mix(in srgb,var(--move-type-color,#a7a095) 20%,#17181c)!important;color:var(--move-type-color,#a7a095)!important;border:1px solid color-mix(in srgb,var(--move-type-color,#a7a095) 55%,transparent);font-family:inherit;font-weight:900;font-size:15px}
+.config-panel .move-field .move-category{background:color-mix(in srgb,var(--move-type-color,#a7a095) 17%,#17181c)!important;color:var(--move-type-color,#a7a095)!important;border:1px solid color-mix(in srgb,var(--move-type-color,#a7a095) 35%,transparent)}
+.config-panel .move-field .move-type-badge{display:none!important}
+
+</style><link rel="icon" type="image/svg+xml" href="img/icon.svg"><link rel="alternate icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="css/cx-theme.css">
+</head>
+<body>
+<div class="app">
+<header class="top">
+<div class="brand"><div class="logo">◉</div><div><div class="eyebrow">POKÉMON CHAMPIONS</div><div class="title">TEAM BUILDER</div><div class="sub">Crea, edita y analiza tu equipo competitivo para Pokémon Champions.</div></div></div>
+<div class="top-actions">
+<button class="primary" id="newTeamBtn" type="button">＋ Nuevo equipo</button>
+<button class="ghost" id="loadShowdownBtn" type="button">↑ Cargar equipo</button>
+<button class="ghost" id="saveShowdownBtn" type="button">↓ Guardar equipo</button>
+<button class="ghost" id="shareTeamBtn" type="button">↗ Compartir</button>
+</div><div class="menu-wrap"><button aria-expanded="false" aria-label="Abrir menú" class="menu-button" id="menuToggle">☰</button><nav aria-label="Navegación principal" class="menu-drawer" id="mainMenu"><a href="inicio.html"><span class="menu-icon">⌂</span><span>Inicio<small>Portada principal</small></span></a><a aria-current="page" class="active" href="index.html"><span class="menu-icon">▦</span><span>Team Builder<small>Crear y editar equipos</small></span></a><a href="calculadora.html"><span class="menu-icon">⚔</span><span>Calculadora<small>Calcular daños y enfrentamientos</small></span></a><a href="analizador-combates.html"><span class="menu-icon">◈</span><span>Analizador de combates<small>Preparar enfrentamientos</small></span></a><a href="calculos-guardados.html"><span class="menu-icon">▤</span><span>Cálculos guardados<small>Consultar tus pruebas</small></span></a><a href="velocidades.html"><span class="menu-icon">⚡</span><span>Velocidades<small>Tabla y comparación</small></span></a></nav></div>
+</header>
+<div class="builder-layout layout">
+<section class="panel roster-panel">
+<div class="panel-head"><h2>Mi equipo</h2><span class="count" id="teamCount">6 / 6 Pokémon</span></div>
+<div class="team-meta-row">
+ <div class="field"><label for="teamName">Nombre del equipo</label><input id="teamName" value="Equipo principal"/></div>
+ <div class="field"><label for="teamSelect">Equipos guardados</label><select id="teamSelect"></select></div>
+ <div class="team-meta-actions"><button id="duplicateBtn" type="button">Duplicar</button><button class="team-danger" id="deleteTeamBtn" type="button">Eliminar</button></div>
+</div>
+<div class="tabs" aria-hidden="true" style="display:none"><button class="active" id="cardsTab">Tarjetas</button><button id="listTab">Lista</button></div>
+<div id="roster"></div>
+</section>
+<div class="builder-workspace"><section class="panel config-panel"><div class="panel-head"><h2>Configuración del Pokémon</h2></div><div class="field picker">
+<label for="pokemonSearch">POKÉMON</label>
+<input autocomplete="off" id="pokemonSearch" placeholder="Ej. Pika, Raichu, Garchomp Mega…"/>
+<div class="results" id="pokemonResults"></div>
+</div><div class="field mega-field"><label for="megaEvolution">MEGA EVOLUCIÓN</label><select id="megaEvolution"><option value="">Sin megaevolución</option></select><small class="sub">Al elegir una Mega, se actualizarán la forma, la ficha y el sprite.</small></div><div class="two">
+<div class="field picker item-picker"><label for="itemSearch">OBJETO EQUIPADO</label><input autocomplete="off" id="itemSearch" placeholder="Ej. Focus Sash, Life Orb…"/><div class="item-selected" id="itemSelected"><img id="itemSelectedImage" alt=""/><span id="itemSelectedName">Sin objeto</span></div><div class="results" id="itemResults"></div></div>
+<div class="field picker ability-picker"><label for="ability">HABILIDAD</label><input autocomplete="off" id="ability" placeholder="Ej. Flower Veil, Intimidate…"/><div class="ability-selected" id="abilitySelected"><span class="ability-symbol">✦</span><span id="abilitySelectedName">—</span></div><div class="ability-results" id="abilityResults"></div></div>
+</div><div class="field nature-picker">
+<label for="nature">Naturaleza</label>
+<div class="nature-control">
+<select id="nature"><option value="">Seleccionar naturaleza…</option></select>
+<div class="nature-selected" id="natureSelected"><span class="nature-symbol">❖</span><span id="natureSelectedName">—</span></div>
+</div>
+<div class="nature-effect" id="natureEffect"></div>
+</div><div class="section-label">MOVIMIENTOS</div><div class="moves" id="moves"></div><div class="footer-actions"><button class="ghost" id="resetMonBtn">Restaurar Pokémon original</button></div><div aria-live="polite" class="status" id="status"></div></section><section class="panel stats-panel"><div class="panel-head"><h2>Ficha del Pokémon</h2><span class="count" id="selectedIndex">01 / 06</span></div><div class="editor-top"><img alt="" id="portrait"/><div><h3 id="editorName">Regieleki</h3><p>Elige una especie, forma y configuración</p></div></div><div class="detail-grid"><section aria-live="polite" class="stat-preview">
+<div class="stat-preview-head"><div><strong>Estadísticas base</strong><small>Valores base de la especie, sin SP ni naturaleza · El rombo muestra el valor final con SP y naturaleza · Nivel 50</small></div><span class="count" id="statsSpeciesLabel"></span></div>
+<div class="stat-preview-layout"><div class="stat-preview-rows" id="statPreviewRows"></div><div aria-label="Gráfico de estadísticas" class="stat-radar" id="statRadar"></div></div>
+<div class="stat-preview-note">Los valores finales usan la fórmula de Pokémon Champions: PS = base + SP + 75; otras estadísticas = suelo((base + SP + 20) × naturaleza).</div>
+</section><div class="sp-distribution-panel"><div class="section-label">REPARTO DE SP</div><div class="sub">Máx. 32 por estadística · 66 SP en total</div><div class="stats" id="stats"></div><div class="total-row"><span>Total de SP utilizados</span><strong id="spTotal">66 / 66</strong></div></div></div></section>
+<section aria-labelledby="analysisTitle" class="panel team-analysis">
+ <div class="panel-head"><div class="analysis-heading"><div class="analysis-emblem">✦</div><div class="analysis-title-wrap"><h2 id="analysisTitle">Análisis de tipos del equipo</h2><small>Coberturas, debilidades y resistencias de tus seis Pokémon.</small></div></div><div class="analysis-mode-switch" role="group" aria-label="Ámbito del análisis"><button type="button" id="analysisScopeSelected" class="active">Pokémon seleccionado</button><button type="button" id="analysisScopeTeam">Equipo completo</button></div></div>
+ <div class="analysis-summary compact-analysis" id="analysisSummary"></div>
+ <div class="analysis-warning" id="analysisNote"></div>
+</section>
+</div>
+</div>
+
+<dialog id="showdownDialog" class="showdown-dialog">
+ <div class="showdown-dialog-panel">
+  <div class="panel-head"><div><h2 id="showdownTitle">Formato Showdown</h2><p id="showdownHelp">Pega los seis sets del equipo.</p></div><button id="closeShowdownBtn" type="button" aria-label="Cerrar">✕</button></div>
+  <textarea id="showdownText" spellcheck="false" placeholder="Floette-Eternal @ Leftovers&#10;Ability: Flower Veil&#10;Level: 50&#10;EVs: 32 HP / 32 SpA / 2 Spe&#10;Modest Nature&#10;- Moonblast&#10;- Protect"></textarea>
+  <input id="showdownFile" type="file" accept=".txt,text/plain" hidden />
+  <div class="showdown-actions">
+   <button id="showdownFileBtn" type="button">Abrir archivo .txt</button>
+   <span class="showdown-spacer"></span>
+   <button id="showdownCopyBtn" type="button">Copiar texto</button>
+   <button id="showdownDownloadBtn" type="button">Descargar .txt</button>
+   <button class="primary" id="showdownConfirmBtn" type="button">Cargar equipo</button>
+  </div>
+  <div class="status" id="showdownStatus" aria-live="polite"></div>
+ </div>
+</dialog>
+
+<script src="data/ability-options.js"></script>
+<script src="calc/champions-pokedex.js"></script>
+<script src="calc/champions-moves.js"></script>
+<script src="calc/champions-species.js"></script>
+<script>
+const TEAM_TYPE_CHART={"Normal": {"r": ["Roca", "Acero"], "i": ["Fantasma"]}, "Fuego": {"s": ["Planta", "Hielo", "Bicho", "Acero"], "r": ["Fuego", "Agua", "Roca", "Dragón"]}, "Agua": {"s": ["Fuego", "Tierra", "Roca"], "r": ["Agua", "Planta", "Dragón"]}, "Eléctrico": {"s": ["Agua", "Volador"], "r": ["Eléctrico", "Planta", "Dragón"], "i": ["Tierra"]}, "Planta": {"s": ["Agua", "Tierra", "Roca"], "r": ["Fuego", "Planta", "Veneno", "Volador", "Bicho", "Dragón", "Acero"]}, "Hielo": {"s": ["Planta", "Tierra", "Volador", "Dragón"], "r": ["Fuego", "Agua", "Hielo", "Acero"]}, "Lucha": {"s": ["Normal", "Hielo", "Roca", "Siniestro", "Acero"], "r": ["Veneno", "Volador", "Psíquico", "Bicho", "Hada"], "i": ["Fantasma"]}, "Veneno": {"s": ["Planta", "Hada"], "r": ["Veneno", "Tierra", "Roca", "Fantasma"], "i": ["Acero"]}, "Tierra": {"s": ["Fuego", "Eléctrico", "Veneno", "Roca", "Acero"], "r": ["Planta", "Bicho"], "i": ["Volador"]}, "Volador": {"s": ["Planta", "Lucha", "Bicho"], "r": ["Eléctrico", "Roca", "Acero"]}, "Psíquico": {"s": ["Lucha", "Veneno"], "r": ["Psíquico", "Acero"], "i": ["Siniestro"]}, "Bicho": {"s": ["Planta", "Psíquico", "Siniestro"], "r": ["Fuego", "Lucha", "Veneno", "Volador", "Fantasma", "Acero", "Hada"]}, "Roca": {"s": ["Fuego", "Hielo", "Volador", "Bicho"], "r": ["Lucha", "Tierra", "Acero"]}, "Fantasma": {"s": ["Psíquico", "Fantasma"], "r": ["Siniestro"], "i": ["Normal"]}, "Dragón": {"s": ["Dragón"], "r": ["Acero"], "i": ["Hada"]}, "Siniestro": {"s": ["Psíquico", "Fantasma"], "r": ["Lucha", "Siniestro", "Hada"]}, "Acero": {"s": ["Hielo", "Roca", "Hada"], "r": ["Fuego", "Agua", "Eléctrico", "Acero"]}, "Hada": {"s": ["Lucha", "Dragón", "Siniestro"], "r": ["Fuego", "Veneno", "Acero"]}};
+const CATALOG=["Abomasnow", "Absol", "Aegislash", "Aerodactyl", "Aggron", "Alakazam", "Alcremie", "Altaria", "Ampharos", "Annihilape", "Appletun", "Araquanid", "Arbok", "Arboliva", "Arcanine", "Arcanine-Hisui", "Archaludon", "Ariados", "Armarouge", "Aromatisse", "Audino", "Aurorus", "Avalugg", "Avalugg-Hisui", "Azumarill", "Banette", "Barbaracle", "Basculegion", "Bastiodon", "Baxcalibur", "Beartic", "Beedrill", "Bellibolt", "Blastoise", "Blaziken", "Camerupt", "Castform", "Ceruledge", "Chandelure", "Charizard", "Chesnaught", "Chimecho", "Cinderace", "Clawitzer", "Clefable", "Cobalion", "Cofagrigus", "Conkeldurr", "Corviknight", "Crabominable", "Cryogonal", "Decidueye", "Decidueye-Hisui", "Dedenne", "Delphox", "Diggersby", "Ditto", "Dondozo", "Dragalge", "Dragapult", "Dragonite", "Drampa", "Eelektross", "Emboar", "Emolga", "Empoleon", "Espathra", "Espeon", "Excadrill", "Falinks", "Farfetch'd", "Farigiraf", "Feraligatr", "Flamigo", "Flapple", "Flareon", "Florges", "Flygon", "Forretress", "Froslass", "Furfrou", "Gallade", "Garbodor", "Garchomp", "Gardevoir", "Garganacl", "Gengar", "Gholdengo", "Glaceon", "Glalie", "Glimmora", "Gliscor", "Gogoat", "Golisopod", "Golurk", "Goodra", "Goodra-Hisui", "Gourgeist", "Grafaiai", "Grapploct", "Greninja", "Grimmsnarl", "Grumpig", "Gyarados", "Hatterene", "Hawlucha", "Heatran", "Heliolisk", "Heracross", "Hippowdon", "Houndoom", "Houndstone", "Hydrapple", "Hydreigon", "Incineroar", "Indeedee", "Infernape", "Inteleon", "Jolteon", "Kangaskhan", "Kecleon", "Kingambit", "Kleavor", "Klefki", "Kommo-o", "Krookodile", "Latias", "Latios", "Leafeon", "Liepard", "Lopunny", "Lucario", "Luxray", "Lycanroc", "Mabosstiff", "Machamp", "Malamar", "Mamoswine", "Manectric", "Maushold", "Mawile", "Medicham", "Meganium", "Meowscarada", "Meowstic", "Metagross", "Milotic", "Mimikyu", "Morpeko", "Mr. Mime", "Mr. Rime", "Mudsdale", "Musharna", "Ninetales", "Ninetales-Alola", "Noivern", "Oranguru", "Orthworm", "Overqwil", "Palafin", "Pangoro", "Passimian", "Pawmot", "Pelipper", "Perrserker", "Persian", "Persian-Alola", "Pidgeot", "Pikachu", "Pincurchin", "Pinsir", "Politoed", "Polteageist", "Porygon-Z", "Primarina", "Pyroar", "Quaquaval", "Qwilfish", "Raichu", "Raichu-Alola", "Rampardos", "Regice", "Regidrago", "Regieleki", "Regigigas", "Regirock", "Registeel", "Reuniclus", "Rhyperior", "Rillaboom", "Roserade", "Rotom", "Runerigus", "Sableye", "Salamence", "Salazzle", "Samurott", "Samurott-Hisui", "Sandaconda", "Sceptile", "Scizor", "Scolipede", "Scovillain", "Scrafty", "Serperior", "Seviper", "Sharpedo", "Simipour", "Simisage", "Simisear", "Sinistcha", "Sirfetch'd", "Skarmory", "Skeledirge", "Slowbro", "Slowbro-Galar", "Slowking", "Slowking-Galar", "Slurpuff", "Sneasler", "Snorlax", "Spiritomb", "Squawkabilly", "Staraptor", "Starmie", "Steelix", "Stunfisk", "Stunfisk-Galar", "Swalot", "Swampert", "Sylveon", "Talonflame", "Tatsugiri", "Tauros", "Tauros-Paldea-Combat-Breed", "Terrakion", "Thievul", "Tinkaton", "Torkoal", "Torterra", "Toucannon", "Toxapex", "Toxicroak", "Toxtricity", "Trevenant", "Tsareena", "Typhlosion", "Typhlosion-Hisui", "Tyranitar", "Tyrantrum", "Umbreon", "Vanilluxe", "Vaporeon", "Venusaur", "Victreebel", "Vileplume", "Virizion", "Vivillon", "Volcarona", "Watchog", "Weavile", "Whimsicott", "Wigglytuff", "Wyrdeer", "Zangoose", "Zoroark", "Zoroark-Hisui", "Venusaur-Mega", "Charizard-Mega-X", "Charizard-Mega-Y", "Blastoise-Mega", "Beedrill-Mega", "Pidgeot-Mega", "Raichu-Mega-X", "Raichu-Mega-Y", "Clefable-Mega", "Alakazam-Mega", "Victreebel-Mega", "Slowbro-Mega", "Gengar-Mega", "Kangaskhan-Mega", "Starmie-Mega", "Pinsir-Mega", "Gyarados-Mega", "Aerodactyl-Mega", "Dragonite-Mega", "Meganium-Mega", "Feraligatr-Mega", "Ampharos-Mega", "Steelix-Mega", "Scizor-Mega", "Heracross-Mega", "Skarmory-Mega", "Houndoom-Mega", "Tyranitar-Mega", "Sceptile-Mega", "Blaziken-Mega", "Swampert-Mega", "Gardevoir-Mega", "Sableye-Mega", "Mawile-Mega", "Aggron-Mega", "Medicham-Mega", "Manectric-Mega", "Sharpedo-Mega", "Camerupt-Mega", "Altaria-Mega", "Banette-Mega", "Chimecho-Mega", "Absol-Mega", "Absol-Mega-Z", "Glalie-Mega", "Salamence-Mega", "Metagross-Mega", "Latias-Mega", "Latios-Mega", "Staraptor-Mega", "Lopunny-Mega", "Garchomp-Mega", "Garchomp-Mega-Z", "Lucario-Mega", "Lucario-Mega-Z", "Abomasnow-Mega", "Gallade-Mega", "Froslass-Mega", "Heatran-Mega", "Emboar-Mega", "Excadrill-Mega", "Audino-Mega", "Scolipede-Mega", "Scrafty-Mega", "Eelektross-Mega", "Chandelure-Mega", "Golurk-Mega", "Chesnaught-Mega", "Delphox-Mega", "Greninja-Mega", "Pyroar-Mega", "Floette Flor Eterna", "Meowstic-Male-Mega", "Malamar-Mega", "Barbaracle-Mega", "Dragalge-Mega", "Hawlucha-Mega", "Crabominable-Mega", "Golisopod-Mega", "Drampa-Mega", "Falinks-Mega", "Scovillain-Mega", "Glimmora-Mega", "Tatsugiri-Curly-Mega", "Tatsugiri-Droopy-Mega", "Tatsugiri-Stretchy-Mega", "Baxcalibur-Mega", "Greninja-Battle-Bond", "Tatsugiri-Droopy-Form", "Tatsugiri-Stretchy-Form", "Basculegion-Hembra", "Hippowdon-Hembra", "Indeedee-Hembra", "Meowstic-Hembra", "Pyroar-Hembra", "Staraptor-Hembra", "Vileplume-Hembra", "Blaziken-Hembra", "Tauros-Paldea-Blaze-Breed", "Tauros-Paldea-Aqua-Breed"];
+const ITEMS=["Cheri Berry", "Chesto Berry", "Pecha Berry", "Rawst Berry", "Aspear Berry", "Leppa Berry", "Oran Berry", "Persim Berry", "Lum Berry", "Sitrus Berry", "Occa Berry", "Passho Berry", "Wacan Berry", "Rindo Berry", "Yache Berry", "Chople Berry", "Kebia Berry", "Shuca Berry", "Coba Berry", "Payapa Berry", "Tanga Berry", "Charti Berry", "Kasib Berry", "Haban Berry", "Colbur Berry", "Babiri Berry", "Chilan Berry", "Bright Powder", "White Herb", "Quick Claw", "Mental Herb", "Choice Band", "King's Rock", "Silver Powder", "Focus Band", "Scope Lens", "Metal Coat", "Leftovers", "Light Ball", "Soft Sand", "Hard Stone", "Miracle Seed", "Black Glasses", "Black Belt", "Magnet", "Mystic Water", "Sharp Beak", "Poison Barb", "Never-Melt Ice", "Spell Tag", "Twisted Spoon", "Charcoal", "Dragon Fang", "Silk Scarf", "Shell Bell", "Leek", "Wide Lens", "Muscle Band", "Wise Glasses", "Expert Belt", "Light Clay", "Life Orb", "Toxic Orb", "Flame Orb", "Focus Sash", "Zoom Lens", "Metronome", "Iron Ball", "Icy Rock", "Smooth Rock", "Heat Rock", "Damp Rock", "Choice Scarf", "Shed Shell", "Big Root", "Choice Specs", "Rocky Helmet", "Air Balloon", "Red Card", "Binding Band", "Eject Button", "Normal Gem", "Weakness Policy", "Assault Vest", "Gengarite", "Gardevoirite", "Ampharosite", "Venusaurite", "Charizardite X", "Blastoisinite", "Blazikenite", "Medichamite", "Houndoominite", "Aggronite", "Banettite", "Tyranitarite", "Scizorite", "Pinsirite", "Aerodactylite", "Lucarionite", "Abomasite", "Kangaskhanite", "Gyaradosite", "Absolite", "Charizardite Y", "Alakazite", "Heracronite", "Mawilite", "Manectite", "Garchompite", "Latiasite", "Latiosite", "Roseli Berry", "Swampertite", "Sceptilite", "Sablenite", "Altarianite", "Galladite", "Audinite", "Metagrossite", "Sharpedonite", "Slowbronite", "Steelixite", "Pidgeotite", "Glalitite", "Cameruptite", "Lopunnite", "Salamencite", "Beedrillite", "Adrenaline Orb", "Terrain Extender", "Electric Seed", "Psychic Seed", "Misty Seed", "Grassy Seed", "Mirror Herb", "Fairy Feather", "Clefablite", "Victreebelite", "Starminite", "Dragoninite", "Meganiumite", "Feraligite", "Skarmorite", "Froslassite", "Heatranite", "Emboarite", "Excadrite", "Scolipite", "Scraftinite", "Eelektrossite", "Chandelurite", "Chesnaughtite", "Delphoxite", "Greninjite", "Pyroarite", "Floettite", "Malamarite", "Barbaracite", "Dragalgite", "Hawluchanite", "Drampanite", "Falinksite", "Raichunite X", "Raichunite Y", "Chimechite", "Absolite Z", "Staraptite", "Garchompite Z", "Lucarionite Z", "Golurkite", "Meowsticite", "Crabominite", "Golisopite", "Scovillainite", "Baxcalibrite", "Tatsugirinite", "Glimmoranite"];
+const NATURES={"Hardy": [null, null], "Lonely": ["Ataque", "Defensa"], "Brave": ["Ataque", "Velocidad"], "Adamant": ["Ataque", "At. Especial"], "Naughty": ["Ataque", "Def. Especial"], "Bold": ["Defensa", "Ataque"], "Docile": [null, null], "Relaxed": ["Defensa", "Velocidad"], "Impish": ["Defensa", "At. Especial"], "Lax": ["Defensa", "Def. Especial"], "Timid": ["Velocidad", "Ataque"], "Hasty": ["Velocidad", "Defensa"], "Serious": [null, null], "Jolly": ["Velocidad", "At. Especial"], "Naive": ["Velocidad", "Def. Especial"], "Modest": ["At. Especial", "Ataque"], "Mild": ["At. Especial", "Defensa"], "Quiet": ["At. Especial", "Velocidad"], "Bashful": [null, null], "Rash": ["At. Especial", "Def. Especial"], "Calm": ["Def. Especial", "Ataque"], "Gentle": ["Def. Especial", "Defensa"], "Sassy": ["Def. Especial", "Velocidad"], "Careful": ["Def. Especial", "At. Especial"], "Quirky": [null, null]};
+const ORIGINAL=[{"name": "Regieleki", "item": "Life Orb", "ability": "Transistor", "nature": "Modest", "sp": [2, 0, 0, 32, 0, 32], "moves": ["Protect", "Thunderbolt", "Electroweb", "Volt Switch"], "sprite": 894}, {"name": "Garchomp", "item": "Choice Scarf", "ability": "Rough Skin", "nature": "Jolly", "sp": [2, 32, 0, 0, 0, 32], "moves": ["Dragon Claw", "Stomping Tantrum", "Rock Slide", "Poison Jab"], "sprite": 445}, {"name": "Froslass", "item": "Froslassite", "ability": "Snow Warning", "nature": "Timid", "sp": [26, 0, 0, 16, 0, 24], "moves": ["Protect", "Blizzard", "Aurora Veil", "Shadow Ball"], "sprite": 478}, {"name": "Sneasler", "item": "Grassy Seed", "ability": "Unburden", "nature": "Adamant", "sp": [32, 10, 6, 0, 1, 17], "moves": ["Protect", "Close Combat", "Dire Claw", "Rock Slide"], "sprite": 903}, {"name": "Rillaboom", "item": "Assault Vest", "ability": "Grassy Surge", "nature": "Adamant", "sp": [32, 5, 1, 0, 20, 8], "moves": ["Fake Out", "Grassy Glide", "High Horsepower", "Wood Hammer"], "sprite": 812}, {"name": "Heatran", "item": "Leftovers", "ability": "Flash Fire", "nature": "Modest", "sp": [32, 0, 28, 0, 0, 6], "moves": ["Protect", "Heat Wave", "Substitute", "Earth Power"], "sprite": 485}];
+const STAT_NAMES=["PS","Ataque","Defensa","At. Especial","Def. Especial","Velocidad"];
+const clone=x=>JSON.parse(JSON.stringify(x));
+const $=id=>document.getElementById(id);
+let teams=[makeTeam("Equipo principal",ORIGINAL)],activeTeam=0,selected=0,mode="cards",searchFocus=-1,analysisScope="selected";
+function makeTeam(name,mons){return {id:(crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random())),name,mons:clone(mons)}}
+function currentTeam(){return teams[activeTeam]}
+function currentMon(){return currentTeam().mons[selected]}
+function persist(){try{localStorage.setItem("champions-team-builder-v2",JSON.stringify({teams,activeTeam,selected}))}catch(e){}}
+function norm(s){return (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"")}
+function slug(s){return (s||"").toLowerCase().replace(/['’]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+function imageUrl(name){return `https://play.pokemonshowdown.com/sprites/home/${slug(name)}.png`}
+function setPokemonImage(img,name){
+ if(norm(name)==="floettefloreterna"){img.onerror=null;img.src="img/floette-flor-eterna.png";img.style.visibility="visible";img.style.opacity="1";return;}
+ const genderSprite={
+  "Basculegion-Hembra":"basculegion-f",
+  "Hippowdon-Hembra":"hippowdon-f",
+  "Indeedee-Hembra":"indeedee-f",
+  "Meowstic-Hembra":"meowstic-f",
+  "Pyroar-Hembra":"pyroar-f",
+  "Tauros-Paldea-Combat-Breed":"tauros-paldea-combat",
+  "Tauros-Paldea-Blaze-Breed":"tauros-paldea-blaze",
+  "Tauros-Paldea-Aqua-Breed":"tauros-paldea-aqua"
+ };
+ const spriteName=genderSprite[name]||slug(name);
+ const candidates=[spriteName,slug(name).replace(/-mega-([xyz])$/,"-mega$1"),slug(name).replace(/-mega$/,"-mega"),slug(name).replace(/-battle-bond$/,""),slug(name).replace(/-(?:curly|droopy|stretchy)-form$/,"")];
+ const unique=[...new Set(candidates)];let n=0;
+ img.style.opacity="1";img.style.visibility="visible";
+ img.onerror=()=>{n++;if(n<unique.length){img.src=`https://play.pokemonshowdown.com/sprites/home/${unique[n]}.png`}else{img.onerror=null;img.style.visibility="hidden"}};
+ img.src=`https://play.pokemonshowdown.com/sprites/home/${unique[0]}.png`;
+}
+function itemImageCandidates(item){
+ const base=slug(item);
+ const compact=base.replace(/-/g,"");
+ const special=norm(item)==="raichunitey"?["https://www.serebii.net/itemdex/sprites/raichunitey.png"]:[];
+ const candidates=[
+  ...special,
+  `https://play.pokemonshowdown.com/sprites/itemicons/${base}.png`,
+  `https://play.pokemonshowdown.com/sprites/itemicons/${compact}.png`,
+  `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/${base}.png`,
+  `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/mega-stones/${base}.png`,
+  `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/${compact}.png`
+ ];
+ return [...new Set(candidates)];
+}
+function setItemImage(img,item){
+ const candidates=itemImageCandidates(item);let index=0;
+ img.style.visibility="visible";img.style.opacity="1";
+ img.onerror=()=>{
+  index++;
+  if(index<candidates.length)img.src=candidates[index];
+  else{img.onerror=null;img.src="img/item-placeholder.svg";img.style.visibility="visible";}
+ };
+ img.src=candidates[0];
+}
+function renderRoster(){
+ const root=$("roster");root.innerHTML="";
+ if(mode==="cards"){const grid=document.createElement("div");grid.className="cards";currentTeam().mons.forEach((m,i)=>{const b=document.createElement("button");b.className="mon-card"+(i===selected?" active":"");const img=document.createElement("img");img.alt=m.name;setPokemonImage(img,m.name);const num=document.createElement("span");num.className="num";num.textContent="0"+(i+1);const name=document.createElement("span");name.className="mon-name";name.textContent=displaySpeciesName(m.name);b.append(num,img,name);const typeList=getPokemonTypes(m.name);if(typeList.length){const types=document.createElement("span");types.className="mon-types";typeList.forEach(type=>{const chip=document.createElement("i");chip.className="type-chip type-"+norm(type);chip.textContent=type;types.appendChild(chip)});b.appendChild(types)}b.onclick=()=>selectMon(i);grid.appendChild(b)});root.appendChild(grid)}
+ else{const list=document.createElement("div");list.className="list";currentTeam().mons.forEach((m,i)=>{const b=document.createElement("button");b.className="list-row";const img=document.createElement("img");setPokemonImage(img,m.name);const info=document.createElement("span");info.className="info";const strong=document.createElement("strong");strong.textContent=`0${i+1} · ${m.name}`;const small=document.createElement("small");small.textContent=m.nature;info.append(strong,small);b.append(img,info,document.createTextNode("›"));b.onclick=()=>selectMon(i);list.appendChild(b)});root.appendChild(list)}
+ $("teamCount").textContent=`${currentTeam().mons.length} / 6 Pokémon`;$("teamName").value=currentTeam().name;renderTeams();renderTypeAnalysis();
+}
+function selectMon(i){selected=i;renderRoster();renderEditor();persist()}
+
+const BUILDER_POKEDEX_ALIASES={
+ "Basculegion":"Basculegion-Macho",
+ "Ninetales-Alola":"Ninetales-de-Alola",
+ "Arcanine-Hisui":"Arcanine-de-Hisui",
+ "Tauros-Paldea-Combat-Breed":"Tauros-de-Paldea-Raza-Combate",
+ "Tauros-Paldea-Blaze-Breed":"Tauros-de-Paldea-Raza-Ardiente",
+ "Tauros-Paldea-Aqua-Breed":"Tauros-de-Paldea-Raza-Acuatica"
+};
+const BUILDER_DISPLAY_NAMES={
+ "Ninetales-Alola":"Ninetales de Alola",
+ "Arcanine-Hisui":"Arcanine de Hisui",
+ "Tauros-Paldea-Combat-Breed":"Tauros de Paldea (Raza Combate)",
+ "Tauros-Paldea-Blaze-Breed":"Tauros de Paldea (Raza Ardiente)",
+ "Tauros-Paldea-Aqua-Breed":"Tauros de Paldea (Raza Acuática)"
+};
+function displaySpeciesName(name){return BUILDER_DISPLAY_NAMES[name]||name;}
+function getBuilderPokedexEntry(name){
+ const dex=window.CHAMPIONS_POKEDEX||{};
+ const alias=BUILDER_POKEDEX_ALIASES[name]||name;
+ if(dex[alias])return dex[alias];
+ const target=norm(alias);
+ return Object.entries(dex).find(([k,v])=>norm(k)===target||norm(v.name)===target)?.[1]||null;
+}
+const TYPE_DISPLAY_ES={
+ "normal":"Normal","fire":"Fuego","water":"Agua","electric":"Eléctrico","grass":"Planta","ice":"Hielo","fighting":"Lucha","poison":"Veneno","ground":"Tierra","flying":"Volador","psychic":"Psíquico","bug":"Bicho","rock":"Roca","ghost":"Fantasma","dragon":"Dragón","dark":"Siniestro","steel":"Acero","fairy":"Hada"
+};
+const TYPE_DISPLAY_NORMALIZED=Object.fromEntries(Object.entries(TYPE_DISPLAY_ES).map(([en,es])=>[norm(es),es]));
+function getPokemonTypes(name){
+ const entry=getBuilderPokedexEntry(name);
+ if(!entry||!Array.isArray(entry.types))return [];
+ return entry.types.map(type=>{
+  const es=TYPE_DISPLAY_ES[String(type).toLowerCase()]||TYPE_DISPLAY_NORMALIZED[norm(type)]||type;
+  return es;
+ });
+}
+function renderTypeAnalysis(){
+ const all=currentTeam().mons.map(m=>({name:m.name,types:getPokemonTypes(m.name)}));
+ const valid=analysisScope==="team"?all:[{name:currentMon().name,types:getPokemonTypes(currentMon().name)}];
+ const box=document.getElementById('analysisSummary');if(!box)return;box.innerHTML='';
+ const isTeam=analysisScope==="team";
+ const title=document.getElementById('analysisTitle');
+ const en=window.appLanguage&&window.appLanguage()==="en";
+ if(title)title.textContent=isTeam?(en?"Team Type Analysis":"Análisis de tipos del equipo"):`${en?"Type Analysis":"Análisis de tipos"} · ${displaySpeciesName(currentMon().name)}`;
+ const selectedBtn=document.getElementById('analysisScopeSelected'),teamBtn=document.getElementById('analysisScopeTeam');
+ if(selectedBtn)selectedBtn.classList.toggle('active',!isTeam);
+ if(teamBtn)teamBtn.classList.toggle('active',isTeam);
+ const buckets={weak:[],resist:[],immune:[]};
+ Object.entries(TEAM_TYPE_CHART).forEach(([attack,chart])=>{
+  let weak=0,resist=0,immune=0;
+  valid.forEach(mon=>{
+   if(!mon.types.length)return;
+   let mult=1;
+   mon.types.forEach(def=>{
+    if(chart.i?.includes(def))mult=0;
+    else if(mult!==0&&chart.s?.includes(def))mult*=2;
+    else if(mult!==0&&chart.r?.includes(def))mult*=0.5;
+   });
+   if(mult>=2)weak++;else if(mult===0)immune++;else if(mult<1)resist++;
+  });
+  if(weak)buckets.weak.push(isTeam?`${attack} (${weak})`:attack);
+  if(resist)buckets.resist.push(isTeam?`${attack} (${resist})`:attack);
+  if(immune)buckets.immune.push(isTeam?`${attack} (${immune})`:attack);
+ });
+ const configs=en?[['Weaknesses','weak','⚠'],['Resistances','resist','▣'],['Immunities','immune','✦']]:[['Debilidades','weak','⚠'],['Resistencias','resist','▣'],['Inmunidades','immune','✦']];
+ configs.forEach(([label,key,icon])=>{
+  const card=document.createElement('div');card.className=`analysis-card ${key}`;
+  const heading=document.createElement('div');heading.className='analysis-card-heading';
+  const mark=document.createElement('span');mark.className='analysis-card-icon';mark.textContent=icon;
+  const title=document.createElement('strong');title.textContent=`${label} (${buckets[key].length})`;
+  heading.append(mark,title);
+  const text=document.createElement('div');text.className='analysis-card-types';
+  const typeEnglish={"Normal":"Normal","Fuego":"Fire","Agua":"Water","Eléctrico":"Electric","Planta":"Grass","Hielo":"Ice","Lucha":"Fighting","Veneno":"Poison","Tierra":"Ground","Volador":"Flying","Psíquico":"Psychic","Bicho":"Bug","Roca":"Rock","Fantasma":"Ghost","Dragón":"Dragon","Siniestro":"Dark","Acero":"Steel","Hada":"Fairy"};
+  const labels=en?buckets[key].map(v=>v.replace(/([^(]+)(\s\(\d+\))?/,(_,t,n)=>typeEnglish[t.trim()]||t.trim()+(n||""))):buckets[key];
+  text.textContent=labels.length?labels.join(' · '):(en?"No types":"Ningún tipo");
+  card.append(heading,text);box.appendChild(card);
+ });
+ const unknown=valid.filter(m=>!m.types.length).map(m=>m.name);
+ document.getElementById('analysisNote').textContent=unknown.length?(en?'Types unavailable for: ':'Tipos no disponibles para: ')+unknown.join(', '):'';
+}
+function statGlyph(stat){return ({'PS':'♥','HP':'♥','Ataque':'⚔','Attack':'⚔','Defensa':'⬟','Defense':'⬟','At. Esp.':'✦','Sp. Atk':'✦','Def. Esp.':'◈','Sp. Def':'◈','Velocidad':'➤','Speed':'➤'})[stat]||'✦';}
+function showNature(){
+ const m=currentMon(),effect=NATURES[m.nature]||[null,null],box=$("natureEffect");
+ const natureName=$("natureSelectedName");if(natureName)natureName.textContent=m.nature||"Serious";
+ box.innerHTML="";
+ if(effect[0]){const up=document.createElement("span");up.className="pill up";up.innerHTML=`<span class="stat-glyph">${statGlyph(effect[0])}</span><span>▲ Sube +10% ${effect[0]}</span>`;box.appendChild(up)}
+ if(effect[1]){const down=document.createElement("span");down.className="pill down";down.innerHTML=`<span class="stat-glyph">${statGlyph(effect[1])}</span><span>▼ Baja −10% ${effect[1]}</span>`;box.appendChild(down)}
+ if(!effect[0]){const neutral=document.createElement("span");neutral.className="pill neutral";neutral.textContent="Sin cambios en estadísticas";box.appendChild(neutral)}
+}
+function speciesKeyForBuilder(name){
+ const aliases={"Floette Flor Eterna":"Floette-Eternal"};if(aliases[name])return aliases[name];
+ const source=window.CHAMPIONS_SPECIES||{};if(source[name])return name;
+ const n=norm(name);const exact=Object.keys(source).find(k=>norm(k)===n);if(exact)return exact;
+ const m=name.match(/^(.+)-Mega(?:-([XYZ]))?$/i);if(m){const key=m[2]?`Mega-${m[1]}-${m[2].toUpperCase()}`:`${m[1]}-Mega`;if(source[key])return key;}
+ return name;
+}
+function getBuilderSpeciesData(name){const source=window.CHAMPIONS_SPECIES||{};return source[speciesKeyForBuilder(name)]||getBuilderPokedexEntry(name)||null;}
+function calculateChampionsStats(mon){
+ const entry=getBuilderSpeciesData(mon.name);if(!entry||!Array.isArray(entry.stats))return null;
+ const sp=Array.isArray(mon.sp)?mon.sp:[0,0,0,0,0,0];const nature=NATURES[mon.nature]||[null,null];
+ return entry.stats.map((base,i)=>{const points=Number(sp[i])||0;if(i===0)return base===1?1:base+points+75;let mult=1;if(nature[0]===STAT_NAMES[i])mult=1.1;else if(nature[1]===STAT_NAMES[i])mult=0.9;return Math.floor((base+points+20)*mult);});
+}
+function renderStatPreview(mon){
+ const rows=$("statPreviewRows"),radar=$("statRadar"),label=$("statsSpeciesLabel");if(!rows||!radar)return;
+ const entry=getBuilderSpeciesData(mon.name),finalStats=calculateChampionsStats(mon);rows.innerHTML="";radar.innerHTML="";if(label)label.textContent=entry?displaySpeciesName(mon.name):"Datos no disponibles";
+ if(!entry||!finalStats){rows.innerHTML='<div class="sub">No hay estadísticas base disponibles para esta forma.</div>';return;}
+ const baseStats=entry.stats,baseMax=Math.max(150,...baseStats);
+ // Las barras y los números muestran la vista elegida: base o final.
+ baseStats.forEach((v,i)=>{const row=document.createElement("div");row.className="stat-preview-row";const name=document.createElement("span");name.className="name";name.textContent=STAT_NAMES[i];const track=document.createElement("div");track.className="stat-preview-track";const fill=document.createElement("i");fill.style.width=`${Math.max(2,Math.min(100,v/baseMax*100))}%`;track.appendChild(fill);const value=document.createElement("span");value.className="vals";value.textContent=String(v);row.append(name,track,value);rows.appendChild(row);});
+ // El radar sí utiliza los valores finales calculados con SP y naturaleza.
+ const maxVal=Math.max(180,...finalStats),cx=180,cy=160,r=100;
+ const points=finalStats.map((v,i)=>{const a=-Math.PI/2+i*Math.PI/3;return [cx+Math.cos(a)*r*(v/maxVal),cy+Math.sin(a)*r*(v/maxVal)];});
+ let grid="";[.25,.5,.75,1].forEach(scale=>{const ps=Array.from({length:6},(_,i)=>{const a=-Math.PI/2+i*Math.PI/3;return `${cx+Math.cos(a)*r*scale},${cy+Math.sin(a)*r*scale}`;}).join(" ");grid+=`<polygon points="${ps}" fill="none" stroke="#43516d" stroke-width="1.2"/>`;});
+ const labels=["PS","Ataque","Defensa","At. Esp.","Def. Esp.","Velocidad"];let axes="";labels.forEach((t,i)=>{const a=-Math.PI/2+i*Math.PI/3,x=cx+Math.cos(a)*(r+31),y=cy+Math.sin(a)*(r+31);axes+=`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle">${t} ${finalStats[i]}</text>`;});
+ radar.innerHTML=`<svg viewBox="0 0 360 320" role="img" aria-label="Estadísticas finales con SP y naturaleza: ${finalStats.join(", ")}"><g>${grid}<polygon points="${points.map(p=>p.join(",")).join(" ")}" fill="#9c72ff" fill-opacity=".26" stroke="#bb91ff" stroke-width="3"/>${points.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#e3c9ff"/>`).join("")}${axes}</g></svg>`;
+}
+
+function megaBaseName(name){return String(name||'').replace(/-Mega(?:-[XYZ])?$/i,'');}
+function renderMegaEvolution(){
+ const select=$('megaEvolution');if(!select)return;const current=currentMon().name;const base=megaBaseName(current);
+ const forms=CATALOG.filter(n=>n.toLowerCase().startsWith((base+'-Mega').toLowerCase()));
+ select.innerHTML='<option value="">Sin megaevolución</option>';
+ forms.forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=displaySpeciesName(name).replace(/^.*?Mega/i,'Mega');select.appendChild(o);});
+ select.value=current.toLowerCase().includes('-mega')?current:'';
+ select.disabled=forms.length===0;select.title=forms.length?'Selecciona una forma Mega':'Este Pokémon no tiene una forma Mega en el catálogo';
+}
+$('megaEvolution')?.addEventListener('change',e=>{const target=e.target.value;if(target)selectSpecies(target);else{const current=currentMon().name;if(current.toLowerCase().includes('-mega'))selectSpecies(megaBaseName(current));else renderMegaEvolution();}});
+function renderEditor(){
+ const m=currentMon();renderMegaEvolution();$("selectedIndex").textContent=`0${selected+1} / 06`;$("editorName").textContent=displaySpeciesName(m.name);setPokemonImage($("portrait"),m.name);$("portrait").style.background="transparent";$("portrait").style.border="0";
+ $("pokemonSearch").value=m.name;$("itemSearch").value="";renderSelectedItem(m);$("ability").value="";
+ const abilityName=$("abilitySelectedName");if(abilityName)abilityName.textContent=m.ability?displayCompetitiveName(m.ability):"Sin habilidad seleccionada";
+ $("nature").value="";showNature();
+ renderStatPreview(m);
+ const stats=$("stats");stats.innerHTML="";
+ m.sp.forEach((value,i)=>{const row=document.createElement("div");row.innerHTML=`<div class="stat-head"><span>${STAT_NAMES[i]}</span><strong>${value} / 32 SP</strong></div><div class="stat-control"><input type="range" min="0" max="32" step="1" value="${value}"><input type="number" min="0" max="32" step="1" value="${value}"></div><div class="bar"><i style="width:${value/32*100}%"></i></div>`;const [range,num]=row.querySelectorAll("input");const change=v=>{const others=m.sp.reduce((a,x,j)=>a+(j===i?0:x),0);const next=Math.max(0,Math.min(32,66-others,Math.round(Number(v)||0)));m.sp[i]=next;persist();renderEditor();renderRoster()};range.oninput=()=>change(range.value);num.onchange=()=>change(num.value);stats.appendChild(row)});
+ const total=m.sp.reduce((a,b)=>a+b,0);$("spTotal").textContent=`${total} / 66`;$("spTotal").style.color=total===66?"var(--green)":"#ffcf78";
+ const moves=$("moves");moves.innerHTML="";m.moves.forEach((move,i)=>{const canonicalMove=window.appCanonicalCompetitiveName?window.appCanonicalCompetitiveName(move):move;m.moves[i]=canonicalMove;const f=document.createElement("div");f.className="field move-field move-picker picker";f.dataset.moveIndex=String(i);const label=document.createElement("b");label.className="move-number";label.textContent=String(i+1).padStart(2,"0");const badge=document.createElement("span");badge.className="move-type-badge";badge.textContent="TIPO";const moveIcon=document.createElement("span");moveIcon.className="move-icon";moveIcon.textContent="✦";const wrap=document.createElement("div");wrap.className="move-input-wrap";const input=document.createElement("input");input.value=window.appDisplayCompetitiveName?window.appDisplayCompetitiveName(canonicalMove):canonicalMove;input.placeholder="Buscar movimiento…";input.autocomplete="off";input.setAttribute("aria-label",`Buscar movimiento ${i+1}`);const results=document.createElement("div");results.className="move-results";results.id=`moveResults${i}`;const category=document.createElement("span");category.className="move-category";const clear=document.createElement("button");clear.type="button";clear.className="move-clear";clear.textContent="×";clear.title=`Vaciar movimiento ${i+1}`;clear.setAttribute("aria-label",`Vaciar movimiento ${i+1}`);clear.onclick=()=>{m.moves[i]="";input.value="";results.classList.remove("open");updateMoveDecorations(f,"");persist();$("status").textContent=`Movimiento ${i+1} vaciado.`};input.oninput=()=>{renderMoveResults(i,input.value,results)};input.onfocus=()=>renderMoveResults(i,input.value,results);input.onkeydown=e=>{if(e.key==="Escape")results.classList.remove("open");if(e.key==="Enter"){const first=results.querySelector("button");if(first){e.preventDefault();first.click()}}};wrap.append(input,results);f.append(label,moveIcon,badge,wrap,category,clear);moves.appendChild(f);updateMoveDecorations(f,canonicalMove)});
+}
+function getBuilderAbilityOptions(mon){
+ const name=mon.name,key=speciesKeyForBuilder(name),roleSource=window.SHOWDOWN_ABILITY_OPTIONS||{};
+ let speciesKey=Object.keys(roleSource).find(k=>norm(k)===norm(key))||Object.keys(roleSource).find(k=>norm(k)===norm(name));
+ let opts=speciesKey?(roleSource[speciesKey]||[]).map(x=>({name:x.name,role:x.role||"Normal"})):[];
+ const champ=getBuilderSpeciesData(name),champAbilities=champ&&Array.isArray(champ.abilities)?champ.abilities:[];
+ champAbilities.forEach(a=>{if(!opts.some(x=>norm(x.name)===norm(a)))opts.unshift({name:a,role:"Pokémon Champions"});});
+ const localEntry=getBuilderPokedexEntry(name);
+ const localizedAbilities=localEntry&&Array.isArray(localEntry.abilities)?localEntry.abilities:[];
+ localizedAbilities.forEach(a=>{if(!opts.some(x=>norm(x.name)===norm(a))){const alreadyHasChampionAbility=champAbilities.some(c=>opts.some(x=>norm(x.name)===norm(c)));if(!alreadyHasChampionAbility||localizedAbilities.length>1)opts.push({name:a,role:"Habilidad alternativa"});}});
+ if(mon.ability&&!opts.some(x=>norm(canonicalCompetitiveName(x.name))===norm(canonicalCompetitiveName(mon.ability))))opts.unshift({name:mon.ability,role:"Personalizada"});
+ return opts;
+}
+function renderAbilityResults(query){
+ const box=$("abilityResults");if(!box)return;box.innerHTML="";const opts=getBuilderAbilityOptions(currentMon());const q=norm(query||"");const matches=opts.filter(a=>!q||norm(a.name).includes(q)||norm(displayCompetitiveName(canonicalCompetitiveName(a.name))).includes(q));
+ if(!matches.length){const p=document.createElement("div");p.className="sub";p.style.padding="10px";p.textContent="No hay habilidades coincidentes para este Pokémon.";box.appendChild(p);}
+ matches.forEach(a=>{const b=document.createElement("button");b.type="button";b.className="ability-result";const name=document.createElement("strong");name.textContent=displayCompetitiveName(canonicalCompetitiveName(a.name));const tag=document.createElement("small");tag.className="ability-role";tag.textContent=a.role;b.append(name,tag);b.onclick=()=>{const canonical=canonicalCompetitiveName(a.name);currentMon().ability=canonical;$("ability").value="";const selectedAbility=$("abilitySelectedName");if(selectedAbility)selectedAbility.textContent=displayCompetitiveName(canonical);box.classList.remove("open");$("ability").blur();persist();$("status").textContent=(window.appLanguage&&window.appLanguage()==="en"?"Ability selected: ":"Habilidad seleccionada: ")+displayCompetitiveName(canonical);renderRoster();};box.appendChild(b);});
+ box.classList.toggle("open",document.activeElement===$("ability")&&matches.length>0);
+}
+function renderSelectedItem(mon){
+ const row=$("itemSelected"),img=$("itemSelectedImage"),name=$("itemSelectedName");if(!row||!img||!name)return;
+ const item=(mon&&mon.item||"").trim();row.classList.toggle("empty",!item);name.textContent=item?displayCompetitiveName(item):((window.appLanguage&&window.appLanguage()==="en")?"No item":"Sin objeto");
+ if(item){img.style.display="block";setItemImage(img,item);}else{img.removeAttribute("src");img.style.display="none";}
+}
+function updateMoveDecorations(row,moveName){
+ const data=(window.CHAMPIONS_MOVES||{})[moveName]||{};
+ const en=window.appLanguage&&window.appLanguage()==="en";const typeNames=en?{Normal:"Normal",Fire:"Fire",Water:"Water",Electric:"Electric",Grass:"Grass",Ice:"Ice",Fighting:"Fighting",Poison:"Poison",Ground:"Ground",Flying:"Flying",Psychic:"Psychic",Bug:"Bug",Rock:"Rock",Ghost:"Ghost",Dragon:"Dragon",Dark:"Dark",Steel:"Steel",Fairy:"Fairy"}:{Normal:"Normal",Fire:"Fuego",Water:"Agua",Electric:"Eléctrico",Grass:"Planta",Ice:"Hielo",Fighting:"Lucha",Poison:"Veneno",Ground:"Tierra",Flying:"Volador",Psychic:"Psíquico",Bug:"Bicho",Rock:"Roca",Ghost:"Fantasma",Dragon:"Dragón",Dark:"Siniestro",Steel:"Acero",Fairy:"Hada"};
+ const categoryNames=en?{Physical:"Physical",Special:"Special",Status:"Status"}:{Physical:"Físico",Special:"Especial",Status:"Estado"};
+ const badge=row.querySelector(".move-type-badge"),category=row.querySelector(".move-category"),clear=row.querySelector(".move-clear"),icon=row.querySelector(".move-icon");
+ const moveIcons={Normal:"◎",Fire:"♨",Water:"◒",Electric:"ϟ",Grass:"❋",Ice:"❄",Fighting:"✊",Poison:"☣",Ground:"⌁",Flying:"≋",Psychic:"✦",Bug:"⬡",Rock:"◆",Ghost:"◌",Dragon:"⟠",Dark:"◐",Steel:"⛭",Fairy:"✧"};
+ const moveTypeColors={Normal:"#A8A878",Fire:"#F08030",Water:"#6890F0",Electric:"#F8D030",Grass:"#78C850",Ice:"#98D8D8",Fighting:"#C03028",Poison:"#A040A0",Ground:"#E0C068",Flying:"#A890F0",Psychic:"#F85888",Bug:"#A8B820",Rock:"#B8A038",Ghost:"#705898",Dragon:"#4860A8",Dark:"#705848",Steel:"#B8B8D0",Fairy:"#EE99AC"};
+ if(icon){icon.textContent=moveIcons[data.type]||"✦";icon.title=typeNames[data.type]||data.type||"Movimiento";icon.style.setProperty("--move-type-color",moveTypeColors[data.type]||"#a7a095");icon.dataset.type=data.type||"";}
+ const type=data.type||"";badge.textContent=typeNames[type]||(type?type:"TIPO");badge.dataset.type=type;badge.classList.toggle("is-empty",!type);
+ category.textContent=categoryNames[data.category]||"";category.classList.toggle("is-empty",!data.category);
+ clear.classList.toggle("is-visible",!!(moveName||"").trim());
+}
+function renderMoveResults(index,query,box){
+ box.innerHTML="";const all=Object.keys(window.CHAMPIONS_MOVES||{}).filter(x=>x!=="(No Move)");const q=norm(query||"");if(!q){box.classList.remove("open");return;}
+ const matches=all.filter(x=>norm(x).includes(q)||norm(window.appDisplayCompetitiveName?window.appDisplayCompetitiveName(x):x).includes(q)).slice(0,12);
+ if(!matches.length){const p=document.createElement("div");p.className="sub";p.style.padding="10px";p.textContent="No hay movimientos coincidentes.";box.appendChild(p);}
+ matches.forEach(name=>{const b=document.createElement("button");b.type="button";b.className="move-result";const data=window.CHAMPIONS_MOVES[name]||{};const left=document.createElement("span");left.textContent=window.appDisplayCompetitiveName?window.appDisplayCompetitiveName(name):name;const right=document.createElement("small");const en=window.appLanguage&&window.appLanguage()==="en";const typeLabel=en?(data.type||""):(data.type==="Fire"?"Fuego":data.type==="Water"?"Agua":data.type==="Electric"?"Eléctrico":data.type==="Grass"?"Planta":data.type==="Ice"?"Hielo":data.type==="Fighting"?"Lucha":data.type==="Poison"?"Veneno":data.type==="Ground"?"Tierra":data.type==="Flying"?"Volador":data.type==="Psychic"?"Psíquico":data.type==="Bug"?"Bicho":data.type==="Rock"?"Roca":data.type==="Ghost"?"Fantasma":data.type==="Dragon"?"Dragón":data.type==="Dark"?"Siniestro":data.type==="Steel"?"Acero":data.type==="Fairy"?"Hada":data.type||"");const catLabel=en?(data.category||""):(data.category==="Physical"?"Físico":data.category==="Special"?"Especial":data.category==="Status"?"Estado":data.category||"");right.textContent=[typeLabel,catLabel,data.bp?(en?`${data.bp} power`:`${data.bp} potencia`):""].filter(Boolean).join(" · ");b.append(left,right);b.onclick=()=>{currentMon().moves[index]=name;const row=box.closest(".move-field");const input=row.querySelector("input");input.value=window.appDisplayCompetitiveName?window.appDisplayCompetitiveName(name):name;updateMoveDecorations(row,name);box.classList.remove("open");persist();$("status").textContent="Movimiento seleccionado: "+input.value;};box.appendChild(b);});
+ box.classList.add("open");
+}
+document.addEventListener("app-language-changed",()=>{renderEditor();renderRoster();renderTypeAnalysis();});
+function renderTeams(){const s=$("teamSelect");s.innerHTML="";teams.forEach((t,i)=>{const o=document.createElement("option");o.value=i;o.textContent=t.name||`Equipo ${i+1}`;s.appendChild(o)});s.value=activeTeam}
+function save(){persist();$("status").textContent="Cambios guardados automáticamente."}
+function selectSpecies(name){const m=currentMon();m.name=name;m.sprite=null;renderEditor();renderRoster();$("pokemonResults").classList.remove("open");$("pokemonSearch").value=name;persist();$("status").textContent=name+" seleccionado."}
+function renderPokemonResults(query){
+ const box=$("pokemonResults");box.innerHTML="";const q=norm(query);if(!q){box.classList.remove("open");return}
+ const matches=CATALOG.filter(n=>norm(n).includes(q)).slice(0,12);
+ if(!matches.length){const p=document.createElement("div");p.className="sub";p.style.padding="12px";p.textContent="No hay coincidencias en el catálogo M-D.";box.appendChild(p)}
+ matches.forEach(name=>{const b=document.createElement("button");b.className="result";const img=document.createElement("img");img.alt="";setPokemonImage(img,name);const txt=document.createElement("span");const strong=document.createElement("strong");strong.textContent=displaySpeciesName(name);const small=document.createElement("small");small.textContent=name.toLowerCase().includes("mega")?"Forma Mega disponible":"Disponible en el catálogo M-D";txt.append(strong,small);b.append(img,txt);b.onclick=()=>selectSpecies(name);box.appendChild(b)});
+ box.classList.add("open");
+}
+$("pokemonSearch").addEventListener("input",e=>renderPokemonResults(e.target.value));
+$("pokemonSearch").addEventListener("focus",e=>{if(e.target.value!==currentMon().name)e.target.select();renderPokemonResults(e.target.value)});
+$("pokemonSearch").addEventListener("keydown",e=>{if(e.key==="Escape")$("pokemonResults").classList.remove("open");if(e.key==="Enter"){const first=$("pokemonResults").querySelector("button.result");if(first){e.preventDefault();first.click()}}});
+document.addEventListener("click",e=>{if(!e.target.closest(".picker"))$("pokemonResults").classList.remove("open")});
+function canonicalCompetitiveName(value){
+ return window.appCanonicalCompetitiveName?window.appCanonicalCompetitiveName(value):value;
+}
+function displayCompetitiveName(value){
+ return window.appDisplayCompetitiveName?window.appDisplayCompetitiveName(value):value;
+}
+function selectItem(item){
+ const canonical=canonicalCompetitiveName(item);
+ currentMon().item=canonical;
+ $("itemSearch").value="";
+ $("itemResults").classList.remove("open");$("itemSearch").blur();
+ renderSelectedItem(currentMon());renderRoster();persist();$("status").textContent=displayCompetitiveName(canonical)+" "+(window.appLanguage&&window.appLanguage()==="en"?"selected.":"seleccionado.");
+}
+function normalizeItemQuery(query){
+ const canonical=canonicalCompetitiveName(String(query||"").trim());
+ const raw=norm(canonical);
+ const aliases={rechui:"raichu",rechuitai:"raichunitey",raichunitei:"raichunitey",raichunitai:"raichunitey"};
+ return aliases[raw]||raw;
+}
+function renderItemResults(query){
+ const box=$("itemResults");box.innerHTML="";const q=normalizeItemQuery(query);
+ if(!q){box.classList.remove("open");return}
+ const matches=ITEMS.filter(item=>norm(item).includes(q)||norm(displayCompetitiveName(item)).includes(q)).sort((a,b)=>{
+  const an=norm(a),bn=norm(b);
+  const score=x=>x===q?0:(x.startsWith(q)?1:2);
+  const raichuPriority=x=>(q==="raichu"||q==="raichunite")?(x==="raichunitey"?0:(x==="raichunitex"?1:2)):0;
+  return score(an)-score(bn)||raichuPriority(an)-raichuPriority(bn)||an.length-bn.length||a.localeCompare(b);
+ }).slice(0,14);
+ if(!matches.length){const p=document.createElement("div");p.className="sub";p.style.padding="12px";p.textContent=(window.appLanguage&&window.appLanguage()==="en")?"No matching items.":"No hay objetos que coincidan.";box.appendChild(p)}
+ matches.forEach(item=>{
+  const b=document.createElement("button");b.className="result";
+  const icon=document.createElement("img");icon.alt="";icon.style.cssText="width:48px;height:48px;object-fit:contain;background:transparent;flex:none";setItemImage(icon,item);
+  const txt=document.createElement("span");const strong=document.createElement("strong");strong.textContent=displayCompetitiveName(item);
+  const small=document.createElement("small");small.textContent=(window.appLanguage&&window.appLanguage()==="en")?"Item available in catalogue":"Objeto disponible en el catálogo";
+  txt.append(strong,small);b.append(icon,txt);b.onclick=()=>selectItem(item);box.appendChild(b);
+ });
+ box.classList.add("open");
+}
+$("itemSelected").addEventListener("click",()=>{$("itemSearch").focus();});
+$("natureSelected").addEventListener("click",()=>{$("nature").focus();});
+$("abilitySelected").addEventListener("click",()=>{$("ability").focus();});
+$("itemSearch").addEventListener("input",e=>{
+ $("itemSearch").closest(".item-picker")?.classList.add("is-editing");
+ renderItemResults(e.target.value);
+});
+$("itemSearch").addEventListener("blur",()=>{$("itemSearch").closest(".item-picker")?.classList.remove("is-editing");});
+$("itemSearch").addEventListener("focus",e=>{$("itemSearch").closest(".item-picker")?.classList.add("is-editing");e.target.value="";renderItemResults(e.target.value)});
+$("itemSearch").addEventListener("keydown",e=>{
+ if(e.key==="Escape")$("itemResults").classList.remove("open");
+ if(e.key==="Enter"){
+  const q=normalizeItemQuery(e.target.value);
+  const buttons=[...$("itemResults").querySelectorAll("button.result")];
+  const exact=buttons.find(b=>norm(b.querySelector("strong")?.textContent||"")===q);
+  const raichuniteY=(q==="raichu"||q==="raichunite")?buttons.find(b=>norm(b.querySelector("strong")?.textContent||"")==="raichunitey"):null;
+  const starts=buttons.find(b=>norm(b.querySelector("strong")?.textContent||"").startsWith(q));
+  const chosen=exact||raichuniteY||starts||buttons[0];
+  if(chosen){e.preventDefault();chosen.click();}
+ }
+});
+document.addEventListener("click",e=>{
+ if(!e.target.closest(".picker")){$("pokemonResults").classList.remove("open");$("itemResults").classList.remove("open")}
+});
+Object.keys(NATURES).forEach(n=>{const o=document.createElement("option");o.value=n;o.textContent=n;$("nature").appendChild(o)});
+$("nature").addEventListener("focus",()=>{$("nature").closest(".nature-picker")?.classList.add("is-editing");});
+$("nature").addEventListener("change",e=>{if(!e.target.value)return;currentMon().nature=e.target.value;showNature();e.target.value="";$("nature").blur();renderStatPreview(currentMon());persist();save()});
+$("nature").addEventListener("blur",()=>{$("nature").closest(".nature-picker")?.classList.remove("is-editing");});
+$("ability").addEventListener("input",e=>{$("ability").closest(".ability-picker")?.classList.add("is-editing");renderAbilityResults(e.target.value);});
+$("ability").addEventListener("focus",e=>{$("ability").closest(".ability-picker")?.classList.add("is-editing");e.target.value="";renderAbilityResults(e.target.value);});
+$("ability").addEventListener("blur",()=>{$("ability").closest(".ability-picker")?.classList.remove("is-editing");});
+$("ability").addEventListener("keydown",e=>{if(e.key==="Escape")$("abilityResults").classList.remove("open");if(e.key==="Enter"){const first=$("abilityResults").querySelector("button");if(first){e.preventDefault();first.click();}}});
+document.addEventListener("click",e=>{if(!e.target.closest(".ability-picker"))$("abilityResults").classList.remove("open");if(!e.target.closest(".move-picker"))document.querySelectorAll(".move-results.open").forEach(x=>x.classList.remove("open"));});
+$("teamName").addEventListener("input",e=>{currentTeam().name=e.target.value;renderTeams();persist()});
+$("analysisScopeSelected").onclick=()=>{analysisScope="selected";renderTypeAnalysis()};
+$("analysisScopeTeam").onclick=()=>{analysisScope="team";renderTypeAnalysis()};
+$("cardsTab").onclick=()=>{mode="cards";$("cardsTab").classList.add("active");$("listTab").classList.remove("active");renderRoster()};
+$("listTab").onclick=()=>{mode="list";$("listTab").classList.add("active");$("cardsTab").classList.remove("active");renderRoster()};
+$("duplicateBtn").onclick=()=>{teams.push(makeTeam(currentTeam().name+" (copia)",currentTeam().mons));switchTeam(teams.length-1);$("status").textContent="Equipo duplicado."};
+$("newTeamBtn").onclick=()=>{const blank=Array.from({length:6},()=>({name:"Pikachu",item:"",ability:"",nature:"Serious",sp:[0,0,0,0,0,0],moves:["","","",""]}));teams.push(makeTeam("Nuevo equipo",blank));switchTeam(teams.length-1);$("status").textContent="Equipo nuevo creado. Edita cada uno de sus seis espacios."};
+$("teamSelect").onchange=e=>switchTeam(Number(e.target.value));
+$("deleteTeamBtn").onclick=()=>{
+ if(teams.length<=1){alert("No puedes eliminar el último equipo. Crea otro antes.");return;}
+ const teamName=currentTeam().name||`Equipo ${activeTeam+1}`;
+ if(!confirm(`¿Seguro que quieres eliminar "${teamName}"? No se puede deshacer.`))return;
+ teams.splice(activeTeam,1);activeTeam=Math.max(0,Math.min(activeTeam,teams.length-1));selected=0;renderTeams();renderRoster();renderEditor();persist();$("status").textContent="Equipo eliminado.";
+};
+function switchTeam(i){activeTeam=i;selected=0;renderRoster();renderEditor();persist()}
+$("resetMonBtn").onclick=()=>{if(confirm("¿Restaurar este espacio a los datos originales del Excel?")){currentTeam().mons[selected]=clone(ORIGINAL[selected]);renderRoster();renderEditor();persist();$("status").textContent="Pokémon restaurado."}};
+const showdownDialog=$("showdownDialog"),showdownText=$("showdownText");let showdownMode="import";
+function buildShowdownText(){
+ const statLabels=["HP","Atk","Def","SpA","SpD","Spe"];
+ const toShowdownName=name=>norm(name)==="floettefloreterna"?"Floette-Eternal":name;
+ return currentTeam().mons.map(mon=>{
+  const lines=[`${toShowdownName(mon.name||"Pikachu")}${mon.item?` @ ${mon.item}`:""}`];
+  if(mon.ability)lines.push(`Ability: ${mon.ability}`);
+  lines.push("Level: 50");
+  const evs=(mon.sp||[0,0,0,0,0,0]).map((v,i)=>({v:Number(v)||0,label:statLabels[i]})).filter(x=>x.v>0);
+  if(evs.length)lines.push("EVs: "+evs.map(x=>`${x.v} ${x.label}`).join(" / "));
+  if(mon.nature)lines.push(`${mon.nature} Nature`);
+  (mon.moves||[]).filter(Boolean).forEach(move=>lines.push(`- ${move}`));
+  return lines.join("\n");
+ }).join("\n\n");
+}
+function openShowdown(mode){
+ showdownMode=mode;$("showdownStatus").textContent="";$("showdownFileBtn").style.display=mode==="import"?"inline-flex":"none";$("showdownConfirmBtn").style.display=mode==="import"?"inline-flex":"none";$("showdownCopyBtn").style.display=mode==="export"?"inline-flex":"none";$("showdownDownloadBtn").style.display=mode==="export"?"inline-flex":"none";
+ $("showdownTitle").textContent=mode==="import"?"Cargar equipo · Showdown / Poképaste":"Guardar equipo · Formato Showdown";
+ $("showdownHelp").textContent=mode==="import"?"Pega el texto de un equipo de seis Pokémon o abre un archivo .txt exportado desde Showdown.":"Este texto contiene tu equipo actual en formato Showdown. Cópialo o descárgalo como .txt para pegarlo en Poképaste.";
+ showdownText.value=mode==="import"?"":buildShowdownText();showdownText.readOnly=mode==="export";showdownDialog.showModal();
+}
+function normaliseImportedSpecies(name){
+ const raw=(name||"").trim();const aliases={"floette-eternal":"Floette Flor Eterna","floette flor eterna":"Floette Flor Eterna","floette eternal":"Floette Flor Eterna"};
+ const found=Object.keys(aliases).find(k=>norm(k)===norm(raw));if(found)return aliases[found];
+ return CATALOG.find(x=>norm(x)===norm(raw))||raw;
+}
+function parseShowdownTeam(text){
+ const clean=String(text||"").replace(/\r/g,"").split("\n");const blocks=[];let current=[];
+ for(const line of clean){const t=line.trim();if(/^={2,}.*={2,}$/.test(t))continue;if(!t){if(current.length){blocks.push(current);current=[];}continue;}current.push(t);}
+ if(current.length)blocks.push(current);
+ const result=[];
+ for(const lines of blocks){
+  const first=lines.find(x=>!x.startsWith("-")&&!/^Ability:/i.test(x)&&!/^Level:/i.test(x)&&!/^EVs:/i.test(x)&&!/Nature$/i.test(x));if(!first)continue;
+  const base=first.split(" @ ");let species=base[0].trim();const nick=species.match(/\(([^)]+)\)/);if(nick)species=nick[1];
+  const mon={name:normaliseImportedSpecies(species),item:base[1]||"",ability:"",nature:"Serious",sp:[0,0,0,0,0,0],moves:["","","",""],level:50};
+  const labels={hp:0,atk:1,def:2,spa:3,spc:3,spd:4,spe:5};
+  lines.slice(1).forEach(line=>{
+   let m;if((m=line.match(/^Ability:\s*(.+)$/i)))mon.ability=m[1].trim();
+   else if((m=line.match(/^Level:\s*(\d+)/i)))mon.level=Number(m[1]);
+   else if((m=line.match(/^EVs:\s*(.+)$/i))){m[1].split("/").forEach(part=>{const p=part.trim().match(/^(\d+)\s+([A-Za-z]+)/);if(p){const ix=labels[p[2].toLowerCase()];if(ix!==undefined)mon.sp[ix]=Math.max(0,Math.min(32,Number(p[1])));}});}
+   else if((m=line.match(/^([A-Za-z]+) Nature$/i))){if(NATURES[m[1]])mon.nature=m[1];}
+   else if(line.startsWith("- ")){const ix=mon.moves.findIndex(x=>!x);if(ix>=0)mon.moves[ix]=line.slice(2).trim();}
+  });
+  const total=mon.sp.reduce((a,b)=>a+b,0);if(total>66){let remaining=66;mon.sp=mon.sp.map(v=>{const n=Math.min(v,remaining);remaining-=n;return n;});}
+  result.push(mon);
+ }
+ return result;
+}
+$("loadShowdownBtn").onclick=()=>openShowdown("import");
+$("saveShowdownBtn").onclick=()=>openShowdown("export");
+$("shareTeamBtn").onclick=async()=>{const text=buildShowdownText();try{if(navigator.share){await navigator.share({title:currentTeam().name||"Equipo Pokémon",text});$("status").textContent="Equipo compartido.";}else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);$("status").textContent="Equipo copiado en formato Showdown. Ya puedes pegarlo en Poképaste.";}else{openShowdown("export");}}catch(e){if(e.name!=="AbortError")openShowdown("export");}};
+$("closeShowdownBtn").onclick=()=>showdownDialog.close();
+showdownDialog.addEventListener("click",e=>{if(e.target===showdownDialog)showdownDialog.close();});
+$("showdownFileBtn").onclick=()=>$("showdownFile").click();
+$("showdownFile").onchange=async e=>{const f=e.target.files[0];if(f){showdownText.value=await f.text();$("showdownStatus").textContent="Archivo cargado. Comprueba los seis Pokémon y pulsa Cargar equipo.";}e.target.value="";};
+$("showdownConfirmBtn").onclick=()=>{
+ const imported=parseShowdownTeam(showdownText.value);if(imported.length!==6){$("showdownStatus").textContent=`He encontrado ${imported.length} Pokémon. El equipo debe tener exactamente seis.`;return;}
+ const label=(currentTeam().name||"Equipo")+" · Showdown";teams.push(makeTeam(label,imported));switchTeam(teams.length-1);showdownDialog.close();$("status").textContent="Equipo Showdown importado. Se ha guardado como un equipo nuevo.";
+};
+$("showdownCopyBtn").onclick=async()=>{try{await navigator.clipboard.writeText(showdownText.value);$("showdownStatus").textContent="Texto Showdown copiado.";}catch(e){showdownText.select();document.execCommand("copy");$("showdownStatus").textContent="Texto seleccionado/copied.";}};
+$("showdownDownloadBtn").onclick=()=>{const blob=new Blob([showdownText.value],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=(currentTeam().name||"equipo").replace(/[^a-z0-9-_]/gi,"-")+".txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+try{const d=JSON.parse(localStorage.getItem("champions-team-builder-v2")||"null");if(d&&Array.isArray(d.teams)&&d.teams.length){teams=d.teams;activeTeam=Math.min(d.activeTeam||0,teams.length-1);selected=Math.min(d.selected||0,5);teams.forEach(t=>t.mons.forEach(m=>{if(m.name==="Floette-Mega")m.name="Floette Flor Eterna"}))}}catch(e){}
+renderTeams();renderRoster();renderEditor();
+</script>
+<script>
+(()=>{const b=document.getElementById("menuToggle"),m=document.getElementById("mainMenu");if(b&&m){b.addEventListener("click",()=>{const o=m.classList.toggle("open");b.setAttribute("aria-expanded",String(o));});document.addEventListener("click",e=>{if(!e.target.closest(".menu-wrap")){m.classList.remove("open");b.setAttribute("aria-expanded","false");}});}})();
+</script><script src="js/cx-shell.js"></script><script src="js/app-i18n.js"></script></body></html>
