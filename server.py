@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Servidor local de Pokémon Champions App + importador M-D de hasta 100 equipos."""
+"""Servidor local de Pikatom + importador M-D de hasta 100 equipos."""
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs, urljoin, urlencode
 from html.parser import HTMLParser
@@ -473,6 +473,6 @@ class Handler(SimpleHTTPRequestHandler):
         return super().do_GET()
 
 if __name__=='__main__':
-    print('Pokemon Champions local server: http://127.0.0.1:8798')
+    print('Pikatom local server: http://127.0.0.1:8798')
     print('Importador local MetaVGC M-D: disponible en /api/metavgc-md-import/start')
     ThreadingHTTPServer(('127.0.0.1',8798),Handler).serve_forever()
